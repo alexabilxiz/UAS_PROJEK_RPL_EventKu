@@ -1260,7 +1260,7 @@ Status Done pada daftar tugas dokumen dan rancangan tidak menunjukkan bahwa apli
 \page{Pembaruan Frontend, Integrasi, dan Deployment Produksi (Minggu 14--15)}
 \textbf{Kelompok IV} \textbar{} \textbf{Kontribusi:} Bambang Herlambang \textbar{} \textbf{NRP:} 5803024019
 
-Pembaruan per 24--27 November 2026. Lampiran ini mencatat perkembangan implementasi, pengujian integrasi, dan deployment produksi setelah UTS serta melengkapi laporan kelompok pada bagian sebelumnya.
+Pembaruan per 24--28 November 2026. Lampiran ini mencatat perkembangan implementasi, pengujian integrasi, dan deployment produksi setelah UTS serta melengkapi laporan kelompok pada bagian sebelumnya.
 
 \subsection*{Perbaikan, Pengujian, dan Deployment Produksi}
 \begin{itemize}
@@ -1268,7 +1268,8 @@ Pembaruan per 24--27 November 2026. Lampiran ini mencatat perkembangan implement
 \item \textbf{Tampilan responsif.} Tautan Daftar tersedia pada navigasi ponsel. Tombol pengajuan tersusun selebar kartu di layar sempit dan sejajar di desktop.
 \item \textbf{Integrasi API asli \& perbaikan pasca-QA.} Menambahkan \texttt{POST /api/v1/auth/logout} (BUG-01, \texttt{SCRUM-127}), status \texttt{pending} penyelenggara baru + UI verifikasi admin (BUG-02, \texttt{SCRUM-128}), serta memperbaiki validator \texttt{userRow} pada \texttt{workspaceService.js} agar menerima status \texttt{pending} dan mengurutkannya di bagian atas daftar admin.
 \item \textbf{Pengujian lokal.} 73 tes unit Vitest, 64 tes Jest backend (9 suite termasuk \texttt{docs.test.js}; coverage 86,08\% Statements / 91,25\% Lines melampaui \texttt{NFR-MAINT-02} $\ge 60\%$), 36 tes browser regresi, 4 tes browser end-to-end demo, 6/6 uji integrasi penuh lokal (\textbf{Frontend Vite + Backend Express asli + PostgreSQL 18.1}, termasuk uji konkurensi nyata 8 RSVP paralel untuk 1 kursi), serta uji runtime \texttt{wrangler dev} (\texttt{workerd}) lulus tanpa error.
-\item \textbf{Deployment produksi live (Cloudflare Workers + Neon PostgreSQL + Swagger UI Live).} Aplikasi dikonsolidasikan dari rencana awal UTS (Vercel + Render) ke satu Worker terpadu \texttt{uas-projek-rpl-eventku} pada \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev} (Version ID \texttt{f4879fc2-106c-420f-b43e-f94914a02fc9}, commit \texttt{de1e74f}) dengan Workers Static Assets (\texttt{frontend/dist}, SPA fallback, serta Swagger UI self-hosted pada \texttt{/api-docs/}), adapter Express \texttt{cloudflare:node} (\texttt{backend/src/worker.js}), \texttt{@neondatabase/serverless} (\texttt{poolQueryViaFetch: true} + pool per-request \texttt{AsyncLocalStorage}), Web Crypto PBKDF2-SHA256 untuk batas CPU Workers Free Plan, Smart Placement, dan Cron Trigger tiap 5 menit. Verifikasi live lulus (Bukti QA-04, Bukti QA-05, dan \texttt{docs/implementation/bambang/week15/evidence/}).
+\item \textbf{Deployment produksi live (Cloudflare Workers + Neon PostgreSQL + Swagger UI Live).} Aplikasi dikonsolidasikan dari rencana awal UTS (Vercel + Render) ke satu Worker terpadu \texttt{uas-projek-rpl-eventku} pada \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev} (Version ID \texttt{f4879fc2-106c-420f-b43e-f94914a02fc9}, commit \texttt{de1e74f}) dengan Workers Static Assets (\texttt{frontend/dist}, SPA fallback, serta Swagger UI self-hosted pada \texttt{/api-docs/}), adapter Express \texttt{cloudflare:node} (\texttt{backend/src/worker.js}), \texttt{@neondatabase/serverless} (\texttt{poolQueryViaFetch: true} serta pool per-request melalui \texttt{AsyncLocalStorage}), Web Crypto PBKDF2-SHA256 untuk batas CPU Workers Free Plan, Smart Placement, dan Cron Trigger tiap 5 menit. Verifikasi live lulus (Bukti QA-04, Bukti QA-05, dan \texttt{docs/implementation/bambang/week15/evidence/}).
+\item \textbf{Pembaruan diagram Lucidchart (\emph{As-Built}, Minggu 15).} Menambahkan dokumen Lucidchart khusus kondisi produksi akhir berisi Tab 13 (arsitektur Cloudflare Workers + Static Assets/Swagger UI + Cron Trigger + Neon PostgreSQL) dan Tab 14 (ERD aktual 17 tabel sesuai \texttt{backend/db/schema.sql}) tanpa mengubah tab \texttt{00}--\texttt{12} perancangan UTS (lihat Bukti BK-13 dan Bukti BK-14).
 \end{itemize}
 
 \subsection*{Status Pekerjaan di Jira}
@@ -1276,16 +1277,25 @@ Pembaruan per 24--27 November 2026. Lampiran ini mencatat perkembangan implement
 SCRUM-17 & \textbf{DONE} & Perbaikan UI frontend dan verifikasi demo lokal selesai. Bukti commit serta hasil uji dicatat pada tiket.\\
 SCRUM-16 & \textbf{DONE} & Uji integrasi penuh Frontend Vite terhadap Backend Express asli Audrey dan PostgreSQL 18.1 lulus (6/6 skenario, 0 error JS, Bukti QA-03) serta diverifikasi live pada Cloudflare Workers + Neon (Bukti QA-04 dan QA-05).\\
 SCRUM-127 / 128 & \textbf{DONE} & Perbaikan BUG-01 (logout server) dan BUG-02 (verifikasi akun penyelenggara) selesai dan terverifikasi ulang.\\
-SCRUM-129 & \textbf{DONE} & Pelacakan tugas Minggu 15: build produksi static assets, deployment Cloudflare Workers + Swagger UI Live, serta dokumentasi teknis arsitektur \& frontend.\\}
+SCRUM-129 & \textbf{DONE} & Pelacakan tugas Minggu 15: build produksi static assets, deployment Cloudflare Workers + Swagger UI Live, dokumentasi teknis arsitektur \& frontend, serta diagram Lucidchart \emph{As-Built}.\\}
 
 \subsection*{Bukti yang Dapat Dibuka}
 \begin{itemize}
-\item \href{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}{Aplikasi Produksi Live -- Cloudflare Workers + Neon PostgreSQL (\texttt{uas-projek-rpl-eventku.yuhugelo4.workers.dev})}
+\item \href{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}{Aplikasi Produksi Live -- Cloudflare Workers + Neon PostgreSQL}\\ \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}
 \item \href{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/}{Swagger UI Live -- Dokumentasi Interaktif OpenAPI 3.0 (\texttt{/api-docs/})}
+\item \href{https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120}{Lucidchart -- Diagram Arsitektur Produksi Final \& ERD Aktual 17 Tabel (\emph{As-Built}, Tab 13--14)}
 \item \href{https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/de1e74f}{GitHub -- commit \texttt{de1e74f} (Swagger UI Static Assets di Cloudflare Workers)}
-\item \href{https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week15}{GitHub -- dokumentasi teknis arsitektur, frontend, dan bukti live Minggu 15}
+\item \href{https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week15}{GitHub -- dokumentasi teknis arsitektur, frontend, diagram \emph{As-Built}, dan bukti live Minggu 15}
 \item \href{https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/073e7a47f7ff0b133c53c3442cb7521f314482b1/docs/implementation/bambang/week14}{GitHub -- dokumentasi dan tangkapan layar Minggu 14}
 \item Jira -- \href{https://eventku.atlassian.net/browse/SCRUM-17}{SCRUM-17} \textbar{} \href{https://eventku.atlassian.net/browse/SCRUM-16}{SCRUM-16} \textbar{} \href{https://eventku.atlassian.net/browse/SCRUM-127}{SCRUM-127} \textbar{} \href{https://eventku.atlassian.net/browse/SCRUM-128}{SCRUM-128} \textbar{} \href{https://eventku.atlassian.net/browse/SCRUM-129}{SCRUM-129} (seluruh 30 tiket Bambang berstatus Done, 0 terbuka)
 \end{itemize}
+
+\clearpage\subsection*{Diagram Arsitektur Produksi dan ERD Aktual (As-Built)}
+Dua diagram berikut diekspor pada resolusi 300 PPI dari dokumen Lucidchart \emph{As-Built} untuk merekam arsitektur deployment produksi dan skema basis data aktual pada Minggu 15. Dokumen Lucidchart UTS (tab \texttt{00}--\texttt{12}) tetap dipertahankan utuh sebagai riwayat perancangan awal.
+
+\par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{figures/arsitektur_produksi_final.png}\par\small Bukti BK-13. Arsitektur Produksi Final EventKu pada Cloudflare Workers (Static Assets SPA, Swagger UI, Express API Worker, Cron Trigger) dan Neon PostgreSQL (tab 13 Lucidchart \emph{As-Built}).\par\footnotesize Sumber: ekspor PNG 300 PPI Lucidchart \emph{As-Built}. \url{https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120}.\end{minipage}\end{center}\par
+
+\clearpage
+\par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[angle=90,width=.96\linewidth,height=.82\textheight,keepaspectratio]{figures/erd_aktual_17_tabel.png}\par\small Bukti BK-14. ERD Aktual EventKu terdiri atas 17 tabel dan 23 relasi kunci asing sesuai \texttt{backend/db/schema.sql} pada Neon PostgreSQL, diputar 90 derajat agar terbaca optimal (tab 14 Lucidchart \emph{As-Built}).\par\footnotesize Sumber: ekspor PNG 300 PPI Lucidchart \emph{As-Built}. \url{https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120}.\end{minipage}\end{center}\par
 
 \end{document}
