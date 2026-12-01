@@ -126,6 +126,12 @@ h1, h2, h3, p { margin-top: 0; }
   .story-content { margin: 0; padding: 16px 0 0; }
   .story-title { font-size: 24px; letter-spacing: -.5px; margin: 0; }
   .story-eyebrow, .story-copy, .campus-photo, .story-footer { display: none; }
+  .auth-layout--mobile-photo .campus-photo {
+    display: block;
+    height: 88px;
+    margin-top: 12px;
+    border-radius: 12px;
+  }
   .brand { font-size: 19px; }
   .auth-main { padding: 20px 24px 35px; }
   .auth-card { padding-top: 28px; }

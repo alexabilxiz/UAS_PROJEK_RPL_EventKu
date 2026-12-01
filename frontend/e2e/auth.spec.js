@@ -111,15 +111,21 @@ test('login uses the Auth contract and restores the session through /me', async 
   expect(requests.filter((r) => r.path.endsWith('/me')).length).toBeGreaterThan(1);
 });
 
-test('remembered session persists and logout clears both token stores', async ({ page }) => {
+test('logout clears a remembered session in both tabs', async ({ page, context }) => {
   await mockAuth(page);
   await page.goto('/login');
   await enterLogin(page, { remember: true });
   await page.getByRole('button', { name: 'Masuk', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Beranda akun', exact: true })).toBeVisible();
   expect(Object.values((await readStorage(page)).local)).toContain(TOKEN);
+  const otherTab = await context.newPage();
+  await mockAuth(otherTab);
+  await otherTab.goto('/dashboard');
+  await expect(otherTab.getByRole('heading', { name: 'Beranda akun', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Keluar', exact: true }).click();
   await expect(page).not.toHaveURL(/\/dashboard/);
+  await expect(otherTab).toHaveURL(/\/login/);
+  await expect(otherTab.getByRole('heading', { name: 'Masuk ke EventKu' })).toBeVisible();
   const storage = await readStorage(page);
   expect(Object.values(storage.local)).not.toContain(TOKEN);
   expect(Object.values(storage.session)).not.toContain(TOKEN);
@@ -311,6 +317,13 @@ test('auth screens fit desktop and 360px mobile layouts', async ({ page }, testI
     for (const route of ['login', 'register']) {
       await page.goto(`/${route}`);
       await expect(page.getByRole('button', { name: route === 'login' ? 'Masuk' : 'Buat akun', exact: true })).toBeVisible();
+      const photo = page.locator('.campus-photo');
+      if (route === 'login' || name === 'desktop') {
+        await expect(photo).toBeVisible();
+        await expect.poll(() => photo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+      } else {
+        await expect(photo).toBeHidden();
+      }
       const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
       expect(fits, `${route} should not overflow at ${width}px`).toBe(true);
       await page.screenshot({ path: testInfo.outputPath(`${route}-${name}.png`), fullPage: true });

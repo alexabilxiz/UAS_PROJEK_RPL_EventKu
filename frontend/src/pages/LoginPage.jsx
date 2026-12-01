@@ -42,7 +42,7 @@ export default function LoginPage() {
   }
 
   if (user && !loading) return <Navigate to={safeReturnPath(params.get('redirect'))} replace />;
-  return <AuthLayout>
+  return <AuthLayout showPhotoOnMobile>
     <div className="form-eyebrow">SELAMAT DATANG KEMBALI</div>
     <h1>Masuk ke EventKu</h1>
     <p className="form-intro">Lanjutkan pengalaman kampusmu dalam satu akun.</p>

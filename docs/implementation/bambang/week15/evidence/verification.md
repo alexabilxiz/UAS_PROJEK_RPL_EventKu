@@ -50,3 +50,10 @@
 ## Batas Verifikasi
 
 Verifikasi live di atas bersifat *read-only* terhadap data produksi agar tidak mencemari database Neon yang sedang digunakan tim. Pengujian skenario tulis penuh (penyelenggara ajukan event → admin setujui → mahasiswa RSVP/batal → ekspor CSV) bersama 3–5 penguji nyata menjadi cakupan sesi simulasi end-to-end & UAT kelompok (koordinasi Dustin & Alexa, menggunakan [PANDUAN_UAT_PENGGUNA_EVENTKU.md](../../../reports/PANDUAN_UAT_PENGGUNA_EVENTKU.md)).
+
+## Tindak lanjut temuan frontend (1 Desember 2026)
+
+- **DEF-03 — Logout lintas tab.** Lulus di Chromium lokal dengan API simulasi. Setelah mahasiswa masuk dengan **Ingat saya** dan membuka dasbor pada tab kedua, tombol **Keluar** di tab pertama mengarahkan tab kedua ke halaman login. Perilaku ini sudah didukung kode frontend dan sekarang diperiksa langsung oleh tes Playwright.
+- **DEF-04 — Foto kampus di halaman login.** Foto kini tampil sebagai banner ringkas pada layar hingga 680 px. Playwright memverifikasi foto terlihat dan termuat pada desktop 1440 px dan mobile 360 px, serta halaman tidak bergulir horizontal. [Bukti mobile](def-04-login-mobile-360.png) · [Bukti desktop](def-04-login-desktop-1440.png)
+
+Verifikasi lokal mencatat 73 tes Vitest dan 36 tes Playwright lulus, serta build produksi frontend berhasil. Bukti di atas berasal dari perubahan lokal, sebelum deployment.

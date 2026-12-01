@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import Brand from './Brand';
 import Icon from './Icon';
 
-export default function AuthLayout({ children }) {
+export default function AuthLayout({ children, showPhotoOnMobile = false }) {
   return (
-    <main className="auth-layout" id="main-content">
+    <main className={showPhotoOnMobile ? 'auth-layout auth-layout--mobile-photo' : 'auth-layout'} id="main-content">
       <aside className="auth-story" aria-label="Tentang EventKu">
         <Brand />
         <div className="story-content">
