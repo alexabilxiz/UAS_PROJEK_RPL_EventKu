@@ -226,7 +226,7 @@ Versi keputusan mencegah notifikasi moderasi berikutnya hilang karena deduplikas
 \subsection{Modular Monolith}
 Satu backend Express.js memiliki empat modul. Pilihan ini mengurangi beban operasional tim kecil dan memungkinkan transaksi database bersama, sekaligus menjaga batas tanggung jawab. Frontend React/Tailwind berkomunikasi melalui HTTP/JSON.
 \lucidfig{arsitektur_modular}{.48\textheight}{Gambar 3. Arsitektur modular EventKu (ekspor Lucidchart).}
-\note{Database yang dipilih adalah PostgreSQL, sesuai konfirmasi Bambang dan README yang menggunakan Neon PostgreSQL. Rencana hosting tetap Vercel untuk frontend dan Render untuk backend. Pilihan tipe ID UUID/BIGINT masih perlu ditetapkan sebelum migrasi dibuat.}
+\note{\textbf{Rancangan UTS:} PostgreSQL sebagai basis data, Vercel untuk frontend, dan Render untuk backend. Pilihan UUID atau BIGINT saat itu masih terbuka. \textbf{Implementasi Minggu 15:} frontend dan API berjalan pada Cloudflare Workers dengan Neon PostgreSQL dan ID utama bertipe UUID (Bukti BK-13--BK-14).}
 
 \page{Rancangan Antarmuka Figma}
 Rancangan UI dibuat Audrey pada Minggu 7 dan digunakan sebagai acuan visual awal. Sembilan tampilan yang tersedia mencakup Home, Login, Register, Dashboard Mahasiswa, Detail Event, Calendar, Kelola Event, Tambah Event dan Edit Event. Gambar diambil tanpa mengubah isi dari dokumen UI kelompok.
@@ -679,8 +679,10 @@ Registration & Event, mahasiswa, status, waktu daftar/batal; pasangan event--mah
 Category\-Subscription & Mahasiswa, kategori; pasangan unik.\\
 Notification & Penerima, tipe, pesan, baca; event opsional; sumber/versi deduplikasi.\\
 ModerationHistory & Event, admin, keputusan, alasan, versi/waktu; Should.\\}
-\clearpage\subsection*{ERD Final EventKu}\lucidfig{erd_final}{.78\textheight}{Gambar 6. ERD final EventKu (ekspor Lucidchart).}
-ERD hasil ekspor memuat relasi organisasi, pembuat event, kategori, RSVP, notifikasi dan minat. Constraint: akhir sesudah mulai, kuota positif, $0\leq\mathrm{reserved\_seats}\leq\mathrm{quota}$. Pilihan tipe ID fisik tetap perlu ditetapkan tim.
+\clearpage\subsection*{ERD Rancangan UTS}
+\lucidfig{erd_final}{.72\textheight}{Gambar 6. ERD rancangan UTS EventKu dengan delapan entitas.}
+Skema hasil implementasi tercantum pada ERD \emph{as-built} Minggu 15 (Bukti BK-14, halaman~\pageref{fig:erd-as-built}).
+ERD rancangan memuat relasi organisasi, pembuat event, kategori, RSVP, notifikasi, dan minat. Aturan rancangan mencakup akhir sesudah mulai, kuota positif, dan $0\leq\mathrm{reserved\_seats}\leq\mathrm{quota}$. Pada tahap UTS, tipe ID fisik masih terbuka. Implementasi menggunakan UUID untuk ID utama.
 
 \page{Diagram Pendukung dari Lucidchart}
 \subsection*{Algoritma Pencarian dan Filter}
@@ -992,7 +994,7 @@ Dua belas materi berikut mengikuti tab 01--12 pada paket Lucidchart yang diekspo
 
 \clearpage\subsection*{Bukti Visual Bambang -- 02}
 
-\bambangexport{02}{.76\textheight}{Bukti BK-02. ERD final -- EventKu (tab 02 Lucidchart).}
+\bambangexport{02}{.76\textheight}{Bukti BK-02. ERD rancangan UTS EventKu (tab 02 Lucidchart).}
 
 \clearpage\subsection*{Bukti Visual Bambang -- 03}
 
@@ -1295,7 +1297,9 @@ Dua diagram berikut diekspor pada resolusi 300 PPI dari dokumen Lucidchart \emph
 
 \par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{figures/arsitektur_produksi_final.png}\par\small Bukti BK-13. Arsitektur Produksi Final EventKu pada Cloudflare Workers (Static Assets SPA, Swagger UI, Express API Worker, Cron Trigger) dan Neon PostgreSQL (tab 13 Lucidchart \emph{As-Built}).\par\footnotesize Sumber: ekspor PNG 300 PPI Lucidchart \emph{As-Built}. \url{https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120}.\end{minipage}\end{center}\par
 
-\clearpage
-\par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[angle=90,width=.96\linewidth,height=.82\textheight,keepaspectratio]{figures/erd_aktual_17_tabel.png}\par\small Bukti BK-14. ERD Aktual EventKu terdiri atas 17 tabel dan 23 relasi kunci asing sesuai \texttt{backend/db/schema.sql} pada Neon PostgreSQL, diputar 90 derajat agar terbaca optimal (tab 14 Lucidchart \emph{As-Built}).\par\footnotesize Sumber: ekspor PNG 300 PPI Lucidchart \emph{As-Built}. \url{https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120}.\end{minipage}\end{center}\par
+\clearpage\subsection*{ERD As-Built Minggu 15}
+\phantomsection\label{fig:erd-as-built}
+Rancangan UTS memuat delapan entitas. Setelah iterasi implementasi, skema memuat 17 tabel dan 23 kunci asing. Entitas \texttt{Notification} berkembang menjadi \texttt{student\_notifications}, \texttt{organizer\_notifications}, dan \texttt{organizer\_notification\_reads}. Skema juga menambah tabel untuk sesi login, reset kata sandi, dan unggahan poster.
+\par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[angle=90,width=.96\linewidth,height=.72\textheight,keepaspectratio]{figures/erd_aktual_17_tabel_revisi.pdf}\par\small Bukti BK-14. ERD \emph{as-built} Minggu 15 berdasarkan \texttt{backend/db/schema.sql}. Pengguna dapat terhubung ke nol atau satu organisasi. Satu organisasi dapat terhubung ke nol atau banyak pengguna.\par\footnotesize Sumber: ekspor Tab 14 Lucidchart dengan koreksi kardinalitas pada salinan laporan.\end{minipage}\end{center}\par
 
 \end{document}

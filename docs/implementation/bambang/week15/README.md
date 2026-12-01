@@ -25,7 +25,7 @@ Rincian lengkap tersedia di [evidence/verification.md](evidence/verification.md)
 | Pemeriksaan | Hasil |
 |---|---|
 | `cd frontend && npm test` | 73 tes unit lulus di 7 file. |
-| `cd frontend && npm run build && npm run build:swagger` | Build produksi frontend (`index-*.js` 114,70 kB gzip) + 9 berkas aset Swagger UI di `frontend/dist/api-docs/` berhasil. |
+| Dari root repo, jalankan `npm --prefix frontend run build` lalu `npm run build:swagger` | Build produksi frontend (`index-*.js` 114,70 kB gzip) dan 9 berkas aset Swagger UI di `frontend/dist/api-docs/` berhasil. |
 | `cd frontend && npx playwright test --workers=2` | 36 tes regresi Chromium lulus. |
 | `cd frontend && npx playwright test -c playwright.demo.config.js` | 4 tes E2E demo Chromium lulus. |
 | `cd backend && npm test` | 64 tes Jest lulus di 9 suite (termasuk `docs.test.js`, 61/61 UAT API, dan 17/17 `uat-retest` pada `pg-mem`; coverage 86,08% Stmts / 91,25% Lines). |
@@ -41,7 +41,7 @@ Rincian lengkap tersedia di [evidence/verification.md](evidence/verification.md)
 - [Kalender event bulanan live (`/events/calendar`)](evidence/produksi-kalender-desktop-1440.png)
 - [Swagger UI Live (`/api-docs/`) & Try it out `GET /health`](evidence/produksi-swagger-live-1440.png)
 - [Diagram Arsitektur Produksi Final — Ekspor Lucidchart 300 PPI (Tab 13)](evidence/arsitektur-produksi-final-lucidchart.png)
-- [Diagram ERD Aktual 17 Tabel — Ekspor Lucidchart 300 PPI (Tab 14)](evidence/erd-aktual-17-tabel-lucidchart.png)
+- [ERD as-built 17 tabel dengan kardinalitas yang telah dikoreksi (PDF)](../../../reports/figures/erd_aktual_17_tabel_revisi.pdf)
 - [Dokumen Lucidchart Final (*As-Built*, View only)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120)
 
 ## Tindak Lanjut Menuju Minggu 16
