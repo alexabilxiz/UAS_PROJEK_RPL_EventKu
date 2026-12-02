@@ -49,3 +49,9 @@ Tes Minggu 12 mencakup pencarian, filter dan paginasi katalog, rentang tanggal W
 Screenshot dari pengujian dengan data simulasi tersedia untuk [katalog](evidence/katalog-event.png), [pengajuan](evidence/pengajuan-event.png), dan [RSVP](evidence/rsvp-event.png).
 
 Pemeriksaan GitHub pada 9 November 2026 menemukan frontend pada `main`, sedangkan branch `develop` dan `feature/qa-testing` berisi dokumentasi. Alur browser menggunakan fixture API. Pengujian dengan server Auth/Event nyata masih menunggu akses API, termasuk uji izin, pemetaan DTO, dan konsistensi kuota saat beberapa mahasiswa mendaftar bersamaan.
+
+## Pemeriksaan bukti review GitHub (2 Desember 2026)
+
+Daftar pull request GitHub untuk seluruh status hanya memuat [PR #1, Improve Bearer Authentication](https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/pull/1), dari `feature/week-12-code-review` ke `main`. PR tersebut membahas autentikasi Bearer di backend. Bukti review PR untuk katalog, pengajuan, dan RSVP belum ditemukan di repositori GitHub ini.
+
+Riwayat Git mencatat penggabungan katalog (`6a5c689`), pengajuan (`b0791a1`), dan RSVP (`9693937`) ke branch integrasi, serta integrasi Week 12 pada commit `6939013`.

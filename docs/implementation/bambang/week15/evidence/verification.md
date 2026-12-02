@@ -57,3 +57,13 @@ Verifikasi live di atas bersifat *read-only* terhadap data produksi agar tidak m
 - **DEF-04 — Foto kampus di halaman login.** Foto kini tampil sebagai banner ringkas pada layar hingga 680 px. Playwright memverifikasi foto terlihat dan termuat pada desktop 1440 px dan mobile 360 px, serta halaman tidak bergulir horizontal. [Bukti mobile](def-04-login-mobile-360.png) · [Bukti desktop](def-04-login-desktop-1440.png)
 
 Verifikasi lokal mencatat 73 tes Vitest dan 36 tes Playwright lulus, serta build produksi frontend berhasil. Bukti di atas berasal dari perubahan lokal, sebelum deployment.
+
+## Pemeriksaan ulang frontend (2 Desember 2026)
+
+| Lingkungan | Cakupan | Hasil |
+|---|---|---|
+| Produksi, Chromium 360 px dan 1440 px | Buka katalog, kalender, dan login langsung. Cek heading halaman, tata letak, dan foto kampus di halaman login. | 6/6 pemeriksaan lulus. Semua halaman merespons HTTP 200. Foto kampus terlihat dan termuat pada kedua ukuran. Tidak ada gulir horizontal atau error JavaScript pada halaman yang diperiksa. |
+| Demo lokal, Chromium | `npx playwright test --config playwright.demo.config.js`, termasuk pengajuan, persetujuan, dan RSVP lintas peran. | 4/4 tes lulus. |
+| Lokal dengan API simulasi, Chromium | `npx playwright test e2e/events.spec.js`, termasuk filter katalog, pengajuan, RSVP, dan pembatalan RSVP. | 13/13 tes lulus. |
+
+Alur tulis produksi lengkap dan hasil UAT pengguna masih terbuka. Pemeriksaan produksi pada tanggal ini mencakup halaman publik.
