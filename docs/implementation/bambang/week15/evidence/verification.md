@@ -99,7 +99,12 @@ Dengan demikian, perubahan status dan kuota `1 → 2 → 1` (tersedia `19 → 18
 
 Karena sebagian operator seluler Indonesia (mis. XL) memblokir DNS domain bawaan `*.workers.dev`, frontend Vite di-deploy ke **Vercel** (`https://eventku-ukwms.vercel.app`, deployment `dpl_CVYWDdYpRH4PY8A7JiTFEVpYtRRe`) dengan `vercel.json` *rewrite* (proxy server-side `/api/*` dan `/health` ke Cloudflare Workers `https://uas-projek-rpl-eventku.yuhugelo4.workers.dev`). Cloudflare Workers tetap aktif sebagai backend API, Cron Trigger, Swagger UI, dan URL cadangan.
 
-- **Verifikasi live `https://eventku-ukwms.vercel.app`:**
-  - `GET /health` → `200 OK` (`{"status":"ok"}`).
-  - `GET /api/v1/categories` & `GET /api/v1/events` → `200 OK` lewat proxy Vercel.
-  - Halaman `/login` pada lebar `360 px`: tombol isi cepat (**Mahasiswa**, **Penyelenggara**, **Admin**) mengisi email & kata sandi dengan benar, login berhasil mengarahkan ke `/dashboard`, 0 *overflow* horizontal, dan 0 error JavaScript (`pageerror: []`).
+- **Verifikasi live lengkap Bagian 7.2 pada `https://eventku-ukwms.vercel.app` (20/20 lulus, *read-only*):**
+  - `GET /health` → `200 OK` (`{"status":"ok"}`); header keamanan `x-content-type-options: nosniff` aktif dan `x-powered-by` disembunyikan.
+  - `GET /api/v1/categories` (3 kategori) & `GET /api/v1/events` (2 event aktif) → `200 OK` lewat proxy Vercel.
+  - Poster same-origin `GET /api/v1/assets/posters/:id` → `200 OK` (`image/jpeg`).
+  - Proteksi & RBAC: `GET /api/v1/auth/me` tanpa token → `401`; Mahasiswa ke `GET /api/v1/admin/stats` → `403`.
+  - Login PBKDF2 ketiga peran (**Mahasiswa**, **Penyelenggara**, **Admin**) → `200 OK`; `POST /api/v1/auth/logout` mencabut sesi JWT (`200 → 401`).
+  - Ekspor CSV peserta live `GET /api/v1/organizer/events/:id/participants?format=csv` → `200 OK` (header `"Nama","Email","Waktu daftar (ISO 8601)"`).
+  - Hard refresh SPA pada `/events`, `/events/calendar`, dan `/login` di `360 px` & `1440 px` (6/6 rute) → `200 OK`, `0 overflow`, `0 pageerror`, `0` request *first-party* gagal; tombol isi cepat login mengisi akun uji dan berhasil masuk ke `/dashboard`.
+  - Akses jaringan nyata: terverifikasi berjalan normal pada WiFi maupun data seluler XL.

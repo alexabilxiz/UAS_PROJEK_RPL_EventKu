@@ -6,7 +6,8 @@
 
 | Sumber | Tautan |
 |---|---|
-| **Aplikasi Produksi Live** | https://uas-projek-rpl-eventku.yuhugelo4.workers.dev |
+| **Aplikasi Produksi Utama (Vercel — Semua Jaringan/Seluler)** | https://eventku-ukwms.vercel.app |
+| **Backend API & URL Cadangan (Cloudflare Workers)** | https://uas-projek-rpl-eventku.yuhugelo4.workers.dev |
 | **Swagger UI Live (OpenAPI 3.0)** | https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/ |
 | **Dokumentasi Postman (Publik / Live)** | https://alexa-bix-s-team.docs.buildwithfern.com/ · [Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e) |
 | **Spesifikasi OpenAPI & Koleksi Postman** | [`docs/openapi.yaml`](docs/openapi.yaml) · [`EventKu_API_QA_postman_collection.json`](docs/postman/EventKu_API_QA_postman_collection.json) |
@@ -30,7 +31,8 @@
 ├── backend/           # Express 4 Modular Monolith API, PostgreSQL/Neon, Jest + Supertest
 ├── scripts/           # Build aset statis Swagger UI untuk Cloudflare Workers
 ├── docs/              # SRS, diagram, OpenAPI, koleksi Postman QA, laporan, catatan mingguan
-├── wrangler.jsonc     # Konfigurasi deployment 1 Worker (Static Assets + API + Cron)
+├── vercel.json        # Konfigurasi frontend utama Vercel + reverse proxy /api/* & /health
+├── wrangler.jsonc     # Konfigurasi deployment Worker (Backend API + Cron + Swagger UI + Cadangan)
 └── package.json       # Skrip orkestrasi build & deploy produksi (npm run build / deploy)
 ```
 
@@ -86,17 +88,10 @@ cd frontend; npx playwright test --workers=2 # 36 tes regresi browser Chromium
 
 ### 1. Hosting & Deployment Produksi
 
-Opsi hosting yang dipertimbangkan:
-
-- **Cloudflare Workers** (Workers Static Assets + Workers API)
-- Vercel & Render *(opsi awal pada tahap perencanaan UTS)*
-
-**Pilihan:** **Cloudflare Workers** (`uas-projek-rpl-eventku`) untuk menyajikan frontend SPA, Swagger UI, dan backend API dalam satu Worker terpadu yang terhubung ke **Neon PostgreSQL**. *(Pembaruan pasca-UTS: sebelumnya direncanakan Vercel + Render, lalu dikonsolidasikan ke Cloudflare.)*
-
-- **URL Produksi Live:** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev
-- **Swagger UI Live:** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/
+**Arsitektur Produksi Final:**
+- **Frontend Utama & Reverse Proxy (Vercel):** https://eventku-ukwms.vercel.app — menyajikan frontend SPA Vite (`frontend/dist`) dan meneruskan `/api/*` serta `/health` secara *same-origin* melalui [`vercel.json`](vercel.json) agar dapat diakses seluruh jaringan termasuk data seluler Indonesia (XL/Telkomsel/Indosat) tanpa terdampak blokir DNS `*.workers.dev`.
+- **Backend API, Cron Trigger, Swagger UI & URL Cadangan (Cloudflare Workers):** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev (`uas-projek-rpl-eventku`) — menjalankan Express API Worker (`backend/src/worker.js` via `cloudflare:node` `httpServerHandler`), Smart Placement, Cron Trigger tiap 5 menit (`*/5 * * * *`), dan Swagger UI self-hosted ([`/api-docs/`](https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/)).
 - **Database:** **Neon PostgreSQL** melalui `@neondatabase/serverless` (`poolQueryViaFetch: true` untuk query tunggal + WebSocket interaktif untuk transaksi RSVP atomik).
-- **Konfigurasi:** [`wrangler.jsonc`](wrangler.jsonc) menyajikan hasil build Vite (`frontend/dist`) dan aset statis Swagger UI ([`scripts/build-swagger-assets.mjs`](scripts/build-swagger-assets.mjs)) dengan native SPA fallback (`not_found_handling: "single-page-application"`), meneruskan `/api/*` & `/health` ke Express Worker (`backend/src/worker.js` via `cloudflare:node` `httpServerHandler`), mengaktifkan Smart Placement, dan menjadwalkan Cron Trigger tiap 5 menit (`*/5 * * * *`).
 - **Build & Deploy dari root repositori** *(dengan secrets `DATABASE_URL` dan `JWT_SECRET` di Cloudflare Workers)*:
 
 ```powershell
