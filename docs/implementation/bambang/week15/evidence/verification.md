@@ -4,9 +4,11 @@
 - **Tanggal Verifikasi:** 27 November 2026
 - **Lingkungan Uji Lokal:** Windows, Node.js `v22.16.0`, npm `10.9.2`, Vitest `5.1.0`, Vite `8.3.5`, Wrangler `4.168.0`, Playwright Chromium
 - **Acuan Kode:** Branch `main`, commit `de1e74f`
-- **URL Produksi Live:** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev
+- **URL Produksi Utama (Vercel Frontend + Proxy API):** https://eventku-ukwms.vercel.app
+- **URL Backend API & Cadangan (Cloudflare Workers):** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev
 - **Swagger UI Live:** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/
 - **Cloudflare Workers Version ID:** `f4879fc2-106c-420f-b43e-f94914a02fc9`
+- **Vercel Production Deployment ID:** `dpl_CVYWDdYpRH4PY8A7JiTFEVpYtRRe`
 
 ## Ringkasan Hasil Pemeriksaan
 
@@ -92,3 +94,12 @@ Chromium pada lebar 360 px membuka detail Festival Musik Kampus 2026 di link pro
 | Sesudah batal RSVP (via `/mahasiswa/pendaftaran`) | Kembali `1 / 20 terdaftar`, 19 tempat tersedia, tombol **Daftar Event** aktif kembali | [Sesudah batal produksi](produksi-sesudah-batal-mobile-360.png) |
 
 Dengan demikian, perubahan status dan kuota `1 → 2 → 1` (tersedia `19 → 18 → 19`) pada lingkungan produksi telah terverifikasi dan kuota event kembali ke kondisi semula. Rekap respons pengguna tersedia di Bagian 23 [Laporan Akhir](../../../../reports/EventKu_Laporan_Akhir_Kelompok_IV.pdf). Ekspor respons belum mencatat URL lingkungan pengujian atau hasil UAT-03 untuk admin.
+
+## Deployment Frontend Utama di Vercel (3 Desember 2026)
+
+Karena sebagian operator seluler Indonesia (mis. XL) memblokir DNS domain bawaan `*.workers.dev`, frontend Vite di-deploy ke **Vercel** (`https://eventku-ukwms.vercel.app`, deployment `dpl_CVYWDdYpRH4PY8A7JiTFEVpYtRRe`) dengan `vercel.json` *rewrite* (proxy server-side `/api/*` dan `/health` ke Cloudflare Workers `https://uas-projek-rpl-eventku.yuhugelo4.workers.dev`). Cloudflare Workers tetap aktif sebagai backend API, Cron Trigger, Swagger UI, dan URL cadangan.
+
+- **Verifikasi live `https://eventku-ukwms.vercel.app`:**
+  - `GET /health` → `200 OK` (`{"status":"ok"}`).
+  - `GET /api/v1/categories` & `GET /api/v1/events` → `200 OK` lewat proxy Vercel.
+  - Halaman `/login` pada lebar `360 px`: tombol isi cepat (**Mahasiswa**, **Penyelenggara**, **Admin**) mengisi email & kata sandi dengan benar, login berhasil mengarahkan ke `/dashboard`, 0 *overflow* horizontal, dan 0 error JavaScript (`pageerror: []`).
