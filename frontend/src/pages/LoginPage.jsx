@@ -6,6 +6,12 @@ import PasswordField from '../components/PasswordField';
 import { useAuth } from '../hooks/useAuth';
 import { safeReturnPath, validateLogin } from '../utils/auth';
 
+const DEMO_ACCOUNTS = [
+  { label: 'Mahasiswa', email: 'mahasiswa@demo.test', password: 'EventKuDemo123!' },
+  { label: 'Penyelenggara', email: 'penyelenggara@demo.test', password: 'EventKuDemo123!' },
+  { label: 'Admin', email: 'admin@demo.test', password: 'EventKuDemo123!' },
+];
+
 export default function LoginPage() {
   const { user, login, loading } = useAuth();
   const [values, setValues] = useState({ email: '', password: '', remember: false });
@@ -19,6 +25,11 @@ export default function LoginPage() {
   const submitLock = useRef(false);
   useEffect(() => { document.title = 'Masuk | EventKu'; }, []);
   const change = (key) => (event) => { setValues((v) => ({ ...v, [key]: key === 'remember' ? event.target.checked : event.target.value })); setErrors((e) => ({ ...e, [key]: '' })); setError(''); };
+  const fillDemo = (account) => () => {
+    setValues((v) => ({ ...v, email: account.email, password: account.password }));
+    setErrors({});
+    setError('');
+  };
 
   async function submit(event) {
     event.preventDefault();
@@ -55,6 +66,21 @@ export default function LoginPage() {
       <button className="primary-button w-full" disabled={submitting || loading} type="submit">{submitting ? <><span className="spinner" />Memeriksa akun…</> : 'Masuk'}</button>
     </form>
     <p className="switch-auth">Belum punya akun? <Link to="/register">Daftar di sini</Link></p>
-    <p className="form-note">Mahasiswa, penyelenggara, dan admin masuk dengan akun masing-masing.</p>
+    <div className="form-note demo-fill-box">
+      <p className="demo-fill-title">Isi cepat akun uji coba:</p>
+      <div className="demo-fill-actions">
+        {DEMO_ACCOUNTS.map((account) => (
+          <button
+            key={account.label}
+            type="button"
+            className="secondary-button demo-fill-button"
+            onClick={fillDemo(account)}
+            disabled={submitting}
+          >
+            {account.label}
+          </button>
+        ))}
+      </div>
+    </div>
   </AuthLayout>;
 }
