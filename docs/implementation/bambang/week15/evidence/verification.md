@@ -67,3 +67,28 @@ Verifikasi lokal mencatat 73 tes Vitest dan 36 tes Playwright lulus, serta build
 | Lokal dengan API simulasi, Chromium | `npx playwright test e2e/events.spec.js`, termasuk filter katalog, pengajuan, RSVP, dan pembatalan RSVP. | 13/13 tes lulus. |
 
 Alur tulis produksi lengkap dan hasil UAT pengguna masih terbuka. Pemeriksaan produksi pada tanggal ini mencakup halaman publik.
+
+## Bukti alur frontend lintas peran di demo lokal
+
+Chromium menguji penyelenggara, admin, dan mahasiswa dengan akun demo. Setelah admin menyetujui event uji berkuota satu kursi, event muncul di hasil pencarian katalog. Mahasiswa mendaftar, memeriksa kuota, membatalkan pendaftaran lewat halaman Pendaftaran saya, lalu membuka kembali detail event. Riwayat menampilkan status **Dibatalkan**.
+
+| Langkah | Hasil pada browser mahasiswa 360 px |
+|---|---|
+| Setelah persetujuan | Event muncul di [katalog](demo-week15-katalog.png). |
+| Sebelum RSVP | [Detail event](demo-week15-sebelum-rsvp.png) menunjukkan 1 kursi tersedia. |
+| Sesudah RSVP | [Detail event](demo-week15-sesudah-rsvp.png) menunjukkan mahasiswa terdaftar dan kuota penuh. |
+| Sesudah batal RSVP | [Detail event](demo-week15-sesudah-batal.png) kembali menunjukkan 1 kursi tersedia dan tombol Daftar Event aktif. |
+
+Bukti visual ini diambil pada mode demo lokal. Verifikasi alur tulis di produksi dan UAT pengguna nyata masih terbuka.
+
+## Pemeriksaan detail event dan alur RSVP produksi (3 Desember 2026)
+
+Chromium pada lebar 360 px membuka detail Festival Musik Kampus 2026 di link produksi (`https://uas-projek-rpl-eventku.yuhugelo4.workers.dev`) dan menguji siklus RSVP serta pembatalannya menggunakan akun mahasiswa uji terverifikasi UKWMS (`uji.rsvp.bambang@student.ukwms.ac.id`). Seluruh halaman tidak bergulir horizontal (`scrollWidth <= innerWidth`) dan mencatat 0 error JavaScript (`pageerror: []`).
+
+| Tahap di Produksi (360 px) | Status & Kuota | Bukti |
+|---|---|---|
+| Kondisi awal (sebelum RSVP) | `1 / 20 terdaftar`, 19 tempat tersedia (sesuai respons API detail publik HTTP 200) | [Detail awal produksi](produksi-detail-kuota-mobile-360.png) |
+| Sesudah RSVP (`POST /registrations` → `201`) | `2 / 20 terdaftar`, 18 tempat tersedia, status *Anda sudah terdaftar di event ini* | [Sesudah RSVP produksi](produksi-sesudah-rsvp-mobile-360.png) |
+| Sesudah batal RSVP (via `/mahasiswa/pendaftaran`) | Kembali `1 / 20 terdaftar`, 19 tempat tersedia, tombol **Daftar Event** aktif kembali | [Sesudah batal produksi](produksi-sesudah-batal-mobile-360.png) |
+
+Dengan demikian, perubahan status dan kuota `1 → 2 → 1` (tersedia `19 → 18 → 19`) pada lingkungan produksi telah terverifikasi dan kuota event kembali ke kondisi semula. Rekap respons pengguna tersedia di Bagian 23 [Laporan Akhir](../../../../reports/EventKu_Laporan_Akhir_Kelompok_IV.pdf). Ekspor respons belum mencatat URL lingkungan pengujian atau hasil UAT-03 untuk admin.

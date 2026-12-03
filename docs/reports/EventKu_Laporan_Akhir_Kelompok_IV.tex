@@ -379,7 +379,7 @@ FR-NTF-02 & UC-09/17 & Penerima kategori sesuai, tidak duplikat.\\
 FR-DSH-04 & UC-12 & CSV sesuai event dan izin.\\}
 Setiap perubahan memperbarui ID/versi SRS, kontrak API, diagram, backlog dan testcase. Kemajuan dinilai dari fungsi yang dapat diperagakan dan bukti uji; bukan persentase tanpa dasar.
 \page{Pengujian dan UAT: Ruang Lingkup dan Lingkungan}\label{sec:uat-env}
-Bagian ini menambahkan hasil pengujian Minggu 10--14 pada laporan UTS. Acuan kebutuhan tetap SRS versi 2 dan backlog Minggu 9; ruang lingkup adalah kebutuhan Must (autentikasi, pengajuan dan moderasi event, katalog dan pencarian, RSVP, kalender, notifikasi minat, dashboard). Dua jenis bukti harus dibedakan: pengujian fungsional otomatis pada API yang sudah dijalankan (Bagian~\ref{sec:uat-base}--\ref{sec:uat-bug}) dan UAT bersama pengguna nyata (Bagian~\ref{sec:uat-user}) yang hasilnya masih harus diisi tim.
+Bagian ini menambahkan hasil pengujian Minggu 10--14 pada laporan UTS. Acuan kebutuhan tetap SRS versi 2 dan backlog Minggu 9. Ruang lingkup adalah kebutuhan Must (autentikasi, pengajuan dan moderasi event, katalog dan pencarian, RSVP, kalender, notifikasi minat, dashboard). Hasil pengujian fungsional otomatis disajikan pada Bagian~\ref{sec:uat-base}--\ref{sec:uat-bug}. Rekap respons penguji UAT dan usability disajikan pada Bagian~\ref{sec:uat-user}.
 \note{Pengujian otomatis awal (commit \texttt{5edd1e0}) dijalankan dengan bantuan asisten AI pada sandbox Linux dengan database in-memory (pg-mem), lalu \textbf{dijalankan ulang di mesin lokal tim (Windows)} pada commit \texttt{dccaa91} setelah perbaikan BUG-01 dan BUG-02. Verifikasi tambahan pada commit \texttt{ce114e9} (sandbox AI) dan eksekusi ulang menyeluruh pada commit \texttt{0a69a27} di mesin lokal Windows (25 November 2026) menghasilkan status lulus 100\% untuk Jest (termasuk \texttt{uat-retest.test.js}), Vitest, dan build produksi; tangkapan layar terminal lokal dilampirkan pada Bagian~\ref{sec:uat-base}. Pengujian API tetap memakai \texttt{pg-mem} dan bukan situs produksi; hasilnya adalah bukti kondisi kode dan bukan pengganti UAT bersama pengguna nyata.}
 \subsection{Lingkungan dan Metode}
 \tbl{p{4cm}Y}{Aspek & Keterangan\\\midrule
@@ -399,7 +399,7 @@ Verifikasi ulang perbaikan (\texttt{uat-retest.test.js}) & 17 dari 17 lulus & Su
 Frontend browser (Playwright) & 36 regresi + 4 demo E2E lulus & Dijalankan di Chromium lokal (\texttt{frontend/e2e} terhadap fixture kontrak API dan \texttt{frontend/demo-e2e} pada server demo lokal, termasuk viewport 320/360 piksel).\\
 Integrasi penuh lokal (Vite + Express + PostgreSQL 18.1) & 6 dari 6 lulus (0 error JS) & Pengujian browser Chromium nyata terhadap backend Express asli dan \textbf{PostgreSQL 18.1 lokal} (termasuk \texttt{db:migrate}, \texttt{db:seed}, uji konkurensi nyata 8 RSVP paralel untuk 1 kursi: 201=1, 409=7, \texttt{reserved\_seats=1/1}, verifikasi browser BUG-01 \& BUG-02, unggah poster, moderasi, kalender 360 piksel, dan ekspor CSV).\\
 Verifikasi situs produksi live (Cloudflare Workers + Neon) & 6 dari 6 lulus (0 error aplikasi) & Verifikasi langsung pada \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev} (commit \texttt{0e8c3bf}, Version ID \texttt{862f7ed6}): TLS \emph{Let's Encrypt} valid, \texttt{/health} 200 (273 ms), \texttt{/api/v1/categories} (3 kategori) \& \texttt{/api/v1/events} (10 event) membaca Neon PostgreSQL asli, auth PBKDF2 + header \texttt{nosniff} + blokir CORS lintas origin (836 ms), serta Playwright Chromium live desktop 1440 px dan mobile 360 px tanpa overflow horizontal.\\}
-Aplikasi telah berhasil di-deploy pada satu Cloudflare Worker terpadu (\url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}) yang terhubung ke Neon PostgreSQL produksi; pengujian baca, keamanan header/CORS, dan rendering browser live lulus pada Bukti QA-04 dan QA-05, sedangkan uji tulis penuh oleh 3--5 penguji nyata akan dicatat pada Bagian~\ref{sec:uat-user}.
+Aplikasi telah berhasil di-deploy pada satu Cloudflare Worker terpadu (\url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}) yang terhubung ke Neon PostgreSQL produksi. Pengujian baca, keamanan header/CORS, dan rendering browser live lulus pada Bukti QA-04 dan QA-05. Cakupan UAT yang dilaporkan penguji tercantum pada Bagian~\ref{sec:uat-user}.
 
 \par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{figures/bukti_uji_backend_jest.png}\par\small Bukti QA-01. Hasil eksekusi ulang \texttt{npm test} backend (8/8 suite, 62/62 tes Jest + verifikasi UAT \& \texttt{uat-retest} 17/17 lulus pada \texttt{0a69a27}).\end{minipage}\end{center}\par
 \par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{figures/bukti_uji_frontend_vitest.png}\par\small Bukti QA-02. Hasil eksekusi ulang \texttt{npm test} (73/73 Vitest lulus) dan \texttt{npm run build} frontend pada \texttt{0a69a27}.\end{minipage}\end{center}\par
@@ -609,23 +609,30 @@ BUG-02 & Tinggi & Pada commit \texttt{5edd1e0}, siapa pun dapat mendaftar sebaga
 Risiko yang tersisa setelah perbaikan: (1) commit \texttt{dccaa91} hanya mengubah kode dan komentar skema, tanpa migrasi data, sehingga akun penyelenggara yang dibuat sebelum perbaikan tetap berstatus \texttt{active} dan perlu ditinjau admin pada daftar pengguna; (2) persetujuan akun bersifat manual, sehingga admin perlu memastikan pendaftar benar-benar anggota organisasi yang dipilih.
 Catatan pengamatan (bukan bug yang dijalankan): pesan ``Email sudah terdaftar'' pada registrasi memungkinkan pengecekan email yang sudah terdaftar; layar admin untuk verifikasi/penangguhan organisasi sudah tersedia di frontend (\texttt{AdminOrganizationsPage}), sedangkan pembuatan organisasi baru baru tersedia lewat API (\texttt{POST /admin/organizations}). Tautan tiket Jira: BUG-01 \href{https://eventku.atlassian.net/browse/SCRUM-127}{SCRUM-127} (\textbf{Done}); BUG-02 \href{https://eventku.atlassian.net/browse/SCRUM-128}{SCRUM-128} (\textbf{Done}).
 \section{UAT bersama Pengguna}\label{sec:uat-user}
-Bagian ini \textbf{belum berisi hasil}; diisi setelah UAT dilaksanakan.
+Sumber rekap adalah ekspor respons Google Forms \texttt{Respons UAT \& Usability EventKu.xlsx}, tab \texttt{Jawaban Formulir 1}. Lima respons dikirim pada 30 November dan 3 Desember 2026. Tanggal pada tabel mengikuti cap pengiriman respons. Identitas penguji diringkas dengan kode P01--P05.
 \subsection{Peserta Penguji}
-\tbl{p{1.4cm}p{4cm}p{3.5cm}Y}{No & Nama / inisial & Peran yang diuji & Tanggal\\\midrule
-1 & [ISI] & Mahasiswa & [ISI]\\
-2 & [ISI] & Mahasiswa & [ISI]\\
-3 & [ISI] & Penyelenggara & [ISI]\\
-4 & [ISI] & Admin & [ISI]\\}
+\tbl{p{2cm}p{4cm}Y}{Kode & Peran yang diuji & Tanggal respons\\\midrule
+P01 & Mahasiswa & 30 November 2026\\
+P02 & Mahasiswa & 3 Desember 2026\\
+P03 & Mahasiswa & 3 Desember 2026\\
+P04 & Penyelenggara & 3 Desember 2026\\
+P05 & Mahasiswa & 3 Desember 2026\\}
+Seluruh penguji menyatakan baru pertama kali memakai EventKu. Empat memakai laptop dan satu memakai ponsel. Ekspor respons mencatat perangkat, browser, dan jaringan. URL atau versi aplikasi yang diuji tidak tercatat dalam ekspor.
 \subsection{Hasil Skenario UAT}
-\tbl{p{1.5cm}p{4.6cm}p{2cm}p{1.6cm}Y}{ID & Skenario & Penguji & Hasil & Umpan balik\\\midrule
-UAT-01 & Mahasiswa mendaftar akun, login, mencari event, dan RSVP. & [ISI] & [ISI] & [ISI]\\
-UAT-02 & Penyelenggara mengajukan event dan melihat hasil moderasi. & [ISI] & [ISI] & [ISI]\\
-UAT-03 & Admin memoderasi event (setujui dan tolak dengan alasan). & [ISI] & [ISI] & [ISI]\\
-UAT-04 & Mahasiswa membatalkan RSVP dan melihat kalender event. & [ISI] & [ISI] & [ISI]\\
-UAT-05 & Penyelenggara mengekspor daftar peserta. & [ISI] & [ISI] & [ISI]\\}
-Ringkasan: [ISI jumlah skenario lulus dari jumlah dijalankan]; temuan [ISI]; temuan yang sudah diperbaiki [ISI].
+\tbl{p{1.35cm}Yp{3.1cm}p{2.75cm}}{ID & Skenario & Penguji & Hasil\\\midrule
+UAT-01 & Registrasi, login, pencarian, dan RSVP. & P01, P02, P03, P05 & 4/4 berhasil\\
+UAT-02 & Pengajuan event, unggah poster, dan notifikasi moderasi. & P04 & 1/1 berhasil\\
+UAT-03 & Admin menyetujui atau menolak event dengan alasan. & Belum tercatat & Belum terverifikasi\\
+UAT-04 & Kalender, status terdaftar, dan pembatalan RSVP. & P01, P02, P03, P05 & 4/4 berhasil\\
+UAT-05 & Daftar peserta dan ekspor CSV. & P04 & 1/1 berhasil\\}
+Empat dari lima skenario rencana memiliki respons, dengan 10 dari 10 pelaksanaan dilaporkan berhasil. Satu respons menandai masalah kecil, tanpa merinci langkah atau gejalanya. Ekspor tidak memuat isian khusus UAT-03.
+
 \clearpage
-\section{Hasil Uji Nonfungsional dan Cakupan Tersisa}
+\subsection{Hasil Usability}
+Rata-rata skor kemudahan lima tugas adalah 6,64 dari 7 (25 penilaian dari 5 penguji). Rata-rata \emph{System Usability Scale} (SUS) adalah 70,0 dari 100, dengan rentang 47,5--87,5. SUS dihitung dari 10 butir per penguji dengan penskoran terbalik pada butir genap. Masukan positif mencakup kalender, filter event, serta poster. Saran penguji mencakup penyempurnaan tampilan UI dan dasbor untuk seluruh peran.
+
+Isian terstruktur menyatakan semua tugas selesai tanpa bantuan. Catatan pendamping memuat rincian untuk 20 tugas: dua tugas dilaporkan mendapat bantuan. Satu respons tidak merinci waktu, salah klik, atau bantuan. Tingkat penyelesaian tanpa bantuan belum dapat disimpulkan dari isian yang berbeda ini.
+\section{Hasil Uji Nonfungsional dan Cakupan Tersisa}\label{sec:qa-remaining}
 \subsection{Cakupan Unit Test dan Uji Beban}
 \begin{itemize}
 \item \textbf{Cakupan unit test.} Vitest mencatat 81,97\% cakupan pernyataan frontend. Pengujian Jest dengan 64 tes mencatat 93,64\% cakupan pernyataan backend, termasuk 90,95\% pada \texttt{routes/auth.js} dan 100\% pada \texttt{routes/events.js}. Kedua modul tersebut melampaui target 60\% pada NFR-MAINT-02. \cite[hlm.~47--48]{qareport}
@@ -633,7 +640,7 @@ Ringkasan: [ISI jumlah skenario lulus dari jumlah dijalankan]; temuan [ISI]; tem
 \end{itemize}
 \subsection{Verifikasi yang Masih Diperlukan}
 \begin{itemize}
-\item UAT dengan pengguna nyata (Bagian~\ref{sec:uat-user}).
+\item UAT-03 untuk peran admin masih memerlukan hasil persetujuan dan penolakan event (Bagian~\ref{sec:uat-user}).
 \item Skenario tulis penuh lintas peran bersama 3--5 penguji nyata pada situs produksi live \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}. (\emph{Deployment produksi Cloudflare Workers + Neon PostgreSQL serta uji TLS, \texttt{/health}, baca live Neon, auth PBKDF2/CORS, dan rendering Playwright 1440/360 px sudah lulus pada Bukti QA-04 dan QA-05; uji tulis penuh end-to-end serta konkurensi nyata 8 RSVP paralel untuk 1 kursi sudah lulus pada PostgreSQL 18.1 lokal di Bukti QA-03.})
 \item Verifikasi langsung terhadap target SRS masih diperlukan untuk waktu muat halaman pada koneksi 4G (NFR-PERF-01), latensi API baca dan tulis pada beban normal (NFR-PERF-02), layanan pada 100 pengguna aktif bersamaan (NFR-PERF-03), serta ketersediaan 99\% selama periode demo/UAT (NFR-REL-01).
 \item Fitur Should/Could (favorit, ulasan, pengingat, email) pada skrip UAT terpisah; sebagian sudah tercakup pada uji kontrak (\texttt{frontend-contract.test.js}) dan uji demo E2E.
@@ -652,8 +659,8 @@ Artefak analisis/rancangan tersedia dan dikonsolidasikan dalam laporan ini. SRS 
 Diagram arsitektur, ERD, pattern, class diagram dan algoritma menggunakan ekspor Lucidchart versi revisi yang tertanam pada DOCX kelompok. Diagram SDLC dan use case digambar dalam LaTeX dan diberi sumber yang sesuai. Kompilasi memerlukan file utama dan folder figures dalam paket laporan. Daftar kebutuhan lengkap di lampiran mempertahankan prioritas dari SRS.
 \note{Status: draf kelompok yang dapat ditinjau. Jawaban individu Audrey, Bambang, Dustin, dan Alexa sudah terisi. Verifikasi sebagian bukti kontribusi Dustin serta pemeriksaan akhir isi tetap diperlukan.}
 \section{Kesimpulan Pengujian dan Rekomendasi}
-Pada pengujian API otomatis awal (commit \texttt{5edd1e0}), 59 dari 61 skenario lulus dengan dua temuan: BUG-02 (prioritas tinggi) dan BUG-01 (prioritas sedang). Setelah perbaikan pada commit \texttt{dccaa91} dan verifikasi ulang lokal, seluruh \textbf{61 dari 61 skenario API lulus (100\%)}, didukung 62/62 tes Jest backend, 73/73 tes Vitest frontend, 36 tes regresi dan 4 tes demo E2E Playwright, 6/6 uji integrasi penuh lokal terhadap PostgreSQL 18.1 (Bukti QA-03), serta 6/6 verifikasi situs produksi live pada \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev} (Cloudflare Workers + Neon PostgreSQL, commit \texttt{0e8c3bf}, Bukti QA-04 dan QA-05). Verifikasi tambahan pada commit \texttt{ce114e9} dan \texttt{0a69a27} (17 dari 17 pengecekan khusus perbaikan lulus) menguatkan kedua perbaikan. Keputusan penerimaan akhir tetap menunggu hasil UAT bersama 3--5 pengguna nyata (Bagian~\ref{sec:uat-user}): [ISI].
-\note{Status laporan akhir: draf menjelang final. Bukti uji otomatis lokal dan integrasi PostgreSQL 18.1 (Bukti QA-01 s.d. QA-03), bukti deployment produksi live Cloudflare Workers + Neon PostgreSQL (Bukti QA-04 dan QA-05), serta tiket Jira (\texttt{SCRUM-16}, \texttt{SCRUM-127}, dan \texttt{SCRUM-128}, Done) sudah terisi; satu-satunya bagian yang masih menunggu penyelesaian tim adalah hasil UAT pengguna nyata (Bagian~\ref{sec:uat-user}) dan keputusan penerimaan akhir di atas. Bagian laporan UTS di depan tetap dipertahankan sebagai riwayat kondisi Minggu 8.}
+Pada pengujian API otomatis awal (commit \texttt{5edd1e0}), 59 dari 61 skenario lulus dengan dua temuan: BUG-02 (prioritas tinggi) dan BUG-01 (prioritas sedang). Setelah perbaikan pada commit \texttt{dccaa91} dan verifikasi ulang lokal, seluruh \textbf{61 dari 61 skenario API lulus (100\%)}, didukung 62/62 tes Jest backend, 73/73 tes Vitest frontend, 36 tes regresi dan 4 tes demo E2E Playwright, 6/6 uji integrasi penuh lokal terhadap PostgreSQL 18.1 (Bukti QA-03), serta 6/6 verifikasi situs produksi live pada \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev} (Cloudflare Workers + Neon PostgreSQL, commit \texttt{0e8c3bf}, Bukti QA-04 dan QA-05). Verifikasi tambahan pada commit \texttt{ce114e9} dan \texttt{0a69a27} (17 dari 17 pengecekan khusus perbaikan lulus) menguatkan kedua perbaikan. Lima penguji mengirim respons UAT. Keempat skenario yang tercatat selesai dengan hasil berhasil, sedangkan hasil UAT-03 untuk peran admin belum terdokumentasi (Bagian~\ref{sec:uat-user}).
+\note{Keputusan penerimaan akhir belum ditetapkan. Tim perlu mendokumentasikan UAT-03, mengonfirmasi lingkungan pengujian, dan mencatat keputusan penerimaan setelah meninjau hasilnya. Verifikasi yang masih diperlukan dirangkum pada Bagian~\ref{sec:qa-remaining}.}
 \clearpage\begin{thebibliography}{99}
 \addcontentsline{toc}{section}{Referensi}
 \bibitem{uts} INF300. \emph{Instruksi UTS Rekayasa Perangkat Lunak Semester Gasal 2026/2027}, 7 Oktober 2026. Berkas: \path{INF300 Rekayasa Perangkat Lunak - UTS.pdf}.
@@ -1309,5 +1316,47 @@ Dua diagram berikut diekspor pada resolusi 300 PPI dari dokumen Lucidchart \emph
 \phantomsection\label{fig:erd-as-built}
 Rancangan UTS memuat delapan entitas. Setelah iterasi implementasi, skema memuat 17 tabel dan 23 kunci asing. Entitas \texttt{Notification} berkembang menjadi \texttt{student\_notifications}, \texttt{organizer\_notifications}, dan \texttt{organizer\_notification\_reads}. Skema juga menambah tabel untuk sesi login, reset kata sandi, dan unggahan poster.
 \par\begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[angle=90,width=.96\linewidth,height=.72\textheight,keepaspectratio]{figures/erd_aktual_17_tabel_revisi.pdf}\par\small Bukti BK-14. ERD \emph{as-built} Minggu 15 berdasarkan \texttt{backend/db/schema.sql}. Pengguna dapat terhubung ke nol atau satu organisasi. Satu organisasi dapat terhubung ke nol atau banyak pengguna.\par\footnotesize Sumber: ekspor Tab 14 Lucidchart dengan koreksi kardinalitas pada salinan laporan.\end{minipage}\end{center}\par
+
+\clearpage\subsection*{Verifikasi Tampilan Kuota, RSVP, dan Pembatalan di Produksi}
+Pada 3 Desember 2026, Bambang menguji tampilan detail dan siklus RSVP--pembatalan pada event \emph{Festival Musik Kampus 2026} di lingkungan produksi (\url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}) menggunakan Chromium pada lebar layar 360 px dengan akun mahasiswa uji terverifikasi UKWMS. Kondisi awal menunjukkan 1 dari 20 peserta terdaftar (19 kursi tersedia), sesuai respons API detail publik (HTTP 200). Setelah mahasiswa melakukan RSVP (\texttt{POST /registrations}, HTTP 201), kuota berubah menjadi 2 dari 20 terdaftar (18 kursi tersedia) dengan status terdaftar. Setelah pendaftaran dibatalkan melalui halaman \emph{Pendaftaran saya}, kuota kembali menjadi 1 dari 20 terdaftar (19 kursi tersedia) dan tombol \textbf{Daftar Event} aktif kembali, tanpa \emph{overflow} horizontal maupun galat JavaScript.
+
+\begin{center}
+\begin{minipage}[t]{.31\linewidth}\centering
+\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{../implementation/bambang/week15/evidence/produksi-detail-kuota-mobile-360.png}\par
+\small 1. Awal: 1/20 terdaftar (19 tersedia).
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\centering
+\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{../implementation/bambang/week15/evidence/produksi-sesudah-rsvp-mobile-360.png}\par
+\small 2. Sesudah RSVP: 2/20 terdaftar (18 tersedia).
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\centering
+\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{../implementation/bambang/week15/evidence/produksi-sesudah-batal-mobile-360.png}\par
+\small 3. Sesudah batal: kembali 1/20 (19 tersedia).
+\end{minipage}
+\par\medskip\small Bukti BK-15. Verifikasi kuota awal, sesudah RSVP, dan sesudah pembatalan di produksi pada layar 360 px.
+\end{center}
+
+\clearpage\subsection*{Verifikasi Alur RSVP dan Pembatalan di Demo Lokal}
+Bambang menguji alur penyelenggara, admin, dan mahasiswa menggunakan mode demo lokal di Chromium. Event yang disetujui muncul di katalog. Pada browser mahasiswa dengan lebar 360 px, kursi tersedia berubah dari 1 menjadi 0 saat RSVP dan kembali menjadi 1 setelah dibatalkan. Riwayat pendaftaran menampilkan status \textbf{Dibatalkan}.
+
+\begin{center}
+\begin{minipage}[t]{.23\linewidth}\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{../implementation/bambang/week15/evidence/demo-week15-katalog.png}\par
+\small 1. Event muncul di katalog.
+\end{minipage}\hfill
+\begin{minipage}[t]{.23\linewidth}\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{../implementation/bambang/week15/evidence/demo-week15-sebelum-rsvp.png}\par
+\small 2. Sebelum RSVP, 1 kursi tersedia.
+\end{minipage}\hfill
+\begin{minipage}[t]{.23\linewidth}\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{../implementation/bambang/week15/evidence/demo-week15-sesudah-rsvp.png}\par
+\small 3. Setelah RSVP, kuota penuh.
+\end{minipage}\hfill
+\begin{minipage}[t]{.23\linewidth}\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{../implementation/bambang/week15/evidence/demo-week15-sesudah-batal.png}\par
+\small 4. Setelah batal, 1 kursi tersedia.
+\end{minipage}
+\par\medskip\small Bukti BK-16. Perubahan status dan kuota pada alur demo lokal.
+\end{center}
 
 \end{document}
