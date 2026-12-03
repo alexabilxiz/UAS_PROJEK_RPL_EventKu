@@ -624,11 +624,18 @@ UAT-03 & Admin memoderasi event (setujui dan tolak dengan alasan). & [ISI] & [IS
 UAT-04 & Mahasiswa membatalkan RSVP dan melihat kalender event. & [ISI] & [ISI] & [ISI]\\
 UAT-05 & Penyelenggara mengekspor daftar peserta. & [ISI] & [ISI] & [ISI]\\}
 Ringkasan: [ISI jumlah skenario lulus dari jumlah dijalankan]; temuan [ISI]; temuan yang sudah diperbaiki [ISI].
-\section{Cakupan yang Belum Diuji}
+\clearpage
+\section{Hasil Uji Nonfungsional dan Cakupan Tersisa}
+\subsection{Cakupan Unit Test dan Uji Beban}
+\begin{itemize}
+\item \textbf{Cakupan unit test.} Vitest mencatat 81,97\% cakupan pernyataan frontend. Pengujian Jest dengan 64 tes mencatat 93,64\% cakupan pernyataan backend, termasuk 90,95\% pada \texttt{routes/auth.js} dan 100\% pada \texttt{routes/events.js}. Kedua modul tersebut melampaui target 60\% pada NFR-MAINT-02. \cite[hlm.~47--48]{qareport}
+\item \textbf{Uji beban dan stres katalog.} Pada \texttt{GET /api/v1/events}, uji k6 dengan 50 pengguna virtual mencatat p95 1,48 detik dan tingkat kegagalan 0\%, memenuhi ambang skenario uji (p95 di bawah 2 detik dan tingkat kegagalan di bawah 1\%). Uji stres hingga 400 pengguna virtual mencatat p95 18,78 detik dan tingkat kegagalan 0\%. \cite[hlm.~69--71]{qareport}
+\end{itemize}
+\subsection{Verifikasi yang Masih Diperlukan}
 \begin{itemize}
 \item UAT dengan pengguna nyata (Bagian~\ref{sec:uat-user}).
 \item Skenario tulis penuh lintas peran bersama 3--5 penguji nyata pada situs produksi live \url{https://uas-projek-rpl-eventku.yuhugelo4.workers.dev}. (\emph{Deployment produksi Cloudflare Workers + Neon PostgreSQL serta uji TLS, \texttt{/health}, baca live Neon, auth PBKDF2/CORS, dan rendering Playwright 1440/360 px sudah lulus pada Bukti QA-04 dan QA-05; uji tulis penuh end-to-end serta konkurensi nyata 8 RSVP paralel untuk 1 kursi sudah lulus pada PostgreSQL 18.1 lokal di Bukti QA-03.})
-\item Performa dan beban skala besar (NFR-PERF-01 sampai 03), ketersediaan 99\% (NFR-REL-01), dan cakupan unit test 60\% (NFR-MAINT-02).
+\item Verifikasi langsung terhadap target SRS masih diperlukan untuk waktu muat halaman pada koneksi 4G (NFR-PERF-01), latensi API baca dan tulis pada beban normal (NFR-PERF-02), layanan pada 100 pengguna aktif bersamaan (NFR-PERF-03), serta ketersediaan 99\% selama periode demo/UAT (NFR-REL-01).
 \item Fitur Should/Could (favorit, ulasan, pengingat, email) pada skrip UAT terpisah; sebagian sudah tercakup pada uji kontrak (\texttt{frontend-contract.test.js}) dan uji demo E2E.
 \end{itemize}
 \page{Kesimpulan dan Status Laporan}
@@ -667,6 +674,7 @@ Pada pengujian API otomatis awal (commit \texttt{5edd1e0}), 59 dari 61 skenario 
 \bibitem{dustinind} Dustin Pranata Wangsawidjaja. \emph{Draf Analisis Individu Dustin (Bagian C--D)}. Berkas: \emph{Lampiran H -- Draf Analisis Individu Dustin (Bagian C--D).docx}. Evaluasi PM/BA, refleksi pribadi, dan rincian kontribusi Minggu 1--8 dengan sebagian bukti masih memerlukan verifikasi.
 \bibitem{alexaind} Alexa Bilxiz Aulia. \emph{Revisi Jawaban Individu dan Refleksi UTS EventKu}. Berkas: \path{Alexa_refleksi_revisi (1).docx}. Evaluasi QA/DevOps, penjelasan penyelesaian tugas individu, dan lampiran bukti artefak, commit, serta pembaruan status Jira.
 \bibitem{scrum} Schwaber, K. dan Sutherland, J. \emph{The Scrum Guide}, November 2020. \url{https://scrumguides.org/scrum-guide.html}.
+\bibitem{qareport} Kelompok IV. \emph{Laporan Pengujian Perangkat Lunak: Black Box dan White Box EventKu}. \path{docs/reports/test_eventku.pdf}, Bab 4.1--4.2 dan Bab 5.1.
 \end{thebibliography}
 \clearpage\appendix
 \page{Ringkasan Rancangan Data}
