@@ -108,3 +108,6 @@ Karena sebagian operator seluler Indonesia (mis. XL) memblokir DNS domain bawaan
   - Ekspor CSV peserta live `GET /api/v1/organizer/events/:id/participants?format=csv` → `200 OK` (header `"Nama","Email","Waktu daftar (ISO 8601)"`).
   - Hard refresh SPA pada `/events`, `/events/calendar`, dan `/login` di `360 px` & `1440 px` (6/6 rute) → `200 OK`, `0 overflow`, `0 pageerror`, `0` request *first-party* gagal; tombol isi cepat login mengisi akun uji dan berhasil masuk ke `/dashboard`.
   - Akses jaringan nyata: terverifikasi berjalan normal pada WiFi maupun data seluler XL.
+  - Pengukuran simulasi **4G standar** (`NFR-PERF-01`, 4 Mbps down / 3 Mbps up / 170 ms RTT, 360 px, 3 kali muat per rute, 4 Desember 2026): `/` rata-rata **2,04 dtk** (`h1` **2,11 dtk**) dan `/events` rata-rata **0,75 dtk** (`h1` **0,82 dtk**) — keduanya memenuhi target **≤ 3 detik**.
+  - Otomasi backup harian (`NFR-REL-02`): workflow `.github/workflows/db-backup.yml` (cron harian `02.00 WIB`, `pg_dump | gzip -9`, retensi 30 hari, siap aktif dengan `secrets.DATABASE_URL`) melengkapi *Point-in-Time Restore* 6 jam Neon.
+  - Pengaman tombol demo login: `LoginPage.jsx` dilengkapi feature flag `VITE_SHOW_DEMO_ACCOUNTS` sehingga mode demo UAS dapat dinonaktifkan lewat variabel environment tanpa mengubah kode.

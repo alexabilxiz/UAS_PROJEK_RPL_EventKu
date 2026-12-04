@@ -26,8 +26,8 @@ Pada hari ini, **4 Desember 2026**, Kelompok IV menyatakan bahwa pengembangan pe
 
 ### Keputusan Penerimaan Akhir
 **Status:** **Diterima dengan catatan** (disetujui tim untuk demonstrasi dan rilis terbatas UAS).  
-**Ringkasan Verifikasi:** 61/61 skenario UAT API lulus, 17/17 retest defect lulus, 64/64 tes Jest backend (coverage 93,64% Stmts), 73/73 tes Vitest frontend, 36 + 4 tes Playwright, 6/6 integrasi lokal PostgreSQL 18.1 (termasuk 8 RSVP paralel untuk 1 kursi), k6 load test 50 VU lulus (p95 1,48 dtk, 0% error), 20/20 pemeriksaan produksi Vercel lulus, dan 5/5 skenario UAT pengguna berhasil tanpa bug kritis/tinggi terbuka.  
-**Catatan Terbuka Pascarilis:** (1) UAT-03 didokumentasikan melalui 12 tangkapan layar tanpa formulir nama penguji; (2) retensi *Point-in-Time Restore* Neon paket gratis adalah 6 jam dibandingkan target harian NFR-REL-02; (3) uji beban >50 VU dan pengukuran 4G dicatat sebagai tindak lanjut pascarilis.
+**Ringkasan Verifikasi:** 61/61 skenario UAT API lulus, 17/17 retest defect lulus, 64/64 tes Jest backend (coverage 93,64% Stmts), 73/73 tes Vitest frontend, 36 + 4 tes Playwright, 6/6 integrasi lokal PostgreSQL 18.1 (termasuk 8 RSVP paralel untuk 1 kursi), k6 load test 50 VU lulus (p95 1,48 dtk, 0% error), pengukuran simulasi **4G standar** lulus `NFR-PERF-01` (`/` 2,04 dtk, `/events` 0,75 dtk ≤ 3 dtk), 20/20 pemeriksaan produksi Vercel lulus, workflow backup harian `.github/workflows/db-backup.yml` (retensi 30 hari) + Neon PITR 6 jam tersedia, feature flag `VITE_SHOW_DEMO_ACCOUNTS` terpasang di login, dan 5/5 skenario UAT pengguna berhasil tanpa bug kritis/tinggi terbuka.  
+**Catatan Terbuka Pascarilis:** (1) UAT-03 didokumentasikan melalui 12 tangkapan layar tanpa formulir nama penguji; (2) pengaktifan ekspor backup harian GitHub Actions tinggal mengisi `secrets.DATABASE_URL` pada Settings repositori; (3) optimasi beban >50 VU (`DEF-02`) dicatat sebagai tindak lanjut pascarilis.
 
 ### Tim Penyerah (Kelompok IV)
 

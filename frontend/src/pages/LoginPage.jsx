@@ -6,6 +6,7 @@ import PasswordField from '../components/PasswordField';
 import { useAuth } from '../hooks/useAuth';
 import { safeReturnPath, validateLogin } from '../utils/auth';
 
+const SHOW_DEMO_ACCOUNTS = import.meta.env?.VITE_SHOW_DEMO_ACCOUNTS !== 'false';
 const DEMO_ACCOUNTS = [
   { label: 'Mahasiswa', email: 'mahasiswa@demo.test', password: 'EventKuDemo123!' },
   { label: 'Penyelenggara', email: 'penyelenggara@demo.test', password: 'EventKuDemo123!' },
@@ -66,21 +67,25 @@ export default function LoginPage() {
       <button className="primary-button w-full" disabled={submitting || loading} type="submit">{submitting ? <><span className="spinner" />Memeriksa akun…</> : 'Masuk'}</button>
     </form>
     <p className="switch-auth">Belum punya akun? <Link to="/register">Daftar di sini</Link></p>
-    <div className="form-note demo-fill-box">
-      <p className="demo-fill-title">Isi cepat akun uji coba:</p>
-      <div className="demo-fill-actions">
-        {DEMO_ACCOUNTS.map((account) => (
-          <button
-            key={account.label}
-            type="button"
-            className="secondary-button demo-fill-button"
-            onClick={fillDemo(account)}
-            disabled={submitting}
-          >
-            {account.label}
-          </button>
-        ))}
+    {SHOW_DEMO_ACCOUNTS ? (
+      <div className="form-note demo-fill-box">
+        <p className="demo-fill-title">Mode Demo UAS — Isi cepat akun uji:</p>
+        <div className="demo-fill-actions">
+          {DEMO_ACCOUNTS.map((account) => (
+            <button
+              key={account.label}
+              type="button"
+              className="secondary-button demo-fill-button"
+              onClick={fillDemo(account)}
+              disabled={submitting}
+            >
+              {account.label}
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+    ) : (
+      <p className="form-note">Mahasiswa, penyelenggara, dan admin masuk dengan akun masing-masing.</p>
+    )}
   </AuthLayout>;
 }

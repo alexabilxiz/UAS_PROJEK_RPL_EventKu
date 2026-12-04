@@ -1,0 +1,49 @@
+name: Daily Production Database Backup (NFR-REL-02)
+
+on:
+  schedule:
+    # Runs daily at 02:00 WIB (19:00 UTC)
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup-neon-postgres:
+    name: Daily pg_dump Backup
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_DAILY_DB_BACKUP != 'false' }}
+    steps:
+      - name: Check DATABASE_URL secret
+        id: check_secret
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::DATABASE_URL secret belum diatur di GitHub Actions Secrets; tambahkan secrets.DATABASE_URL untuk mengaktifkan ekspor pg_dump otomatis harian."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install PostgreSQL 17 client
+        if: steps.check_secret.outputs.configured == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Dump Neon PostgreSQL database
+        if: steps.check_secret.outputs.configured == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
+          mkdir -p backups
+          pg_dump "$DATABASE_URL" --no-owner --no-privileges --format=plain | gzip -9 > "backups/eventku-backup-${TIMESTAMP}.sql.gz"
+          ls -lh backups/
+
+      - name: Upload compressed backup artifact (30-day retention)
+        if: steps.check_secret.outputs.configured == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eventku-db-backup-${{ github.run_id }}
+          path: backups/*.sql.gz
+          retention-days: 30
