@@ -3,17 +3,17 @@
 - **Proyek:** EventKu — Website Kumpulan dan Pendaftaran Event Kampus (INF300 Rekayasa Perangkat Lunak)
 - **Penyusun:** Bambang Herlambang (5803024019 — System Architect & Frontend Developer)
 - **Kelompok:** Kelompok IV (Audrey Elizabeth Gracesia, Bambang Herlambang, Dustin Pranata Wangsawidjaja, Alexa Bilxiz Aulia)
-- **Tanggal:** 27 November 2026 (Minggu 14–15 — Situs Produksi & Swagger UI Live)
-- **Acuan Kode:** Branch `main`, commit `de1e74f` (Cloudflare Workers full-stack + Neon PostgreSQL + Swagger UI Static Assets)
-- **URL Produksi Live:** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev (Version ID: `f4879fc2-106c-420f-b43e-f94914a02fc9`)
+- **Tanggal:** 27 November – 3 Desember 2026 (Minggu 14–15 — Vercel Frontend Utama + Cloudflare Workers + Neon PostgreSQL)
+- **URL Produksi Utama (Vercel Frontend + Proxy API):** https://eventku-ukwms.vercel.app (Deployment ID: `dpl_CVYWDdYpRH4PY8A7JiTFEVpYtRRe`)
+- **URL Backend API & Cadangan (Cloudflare Workers):** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev (Version ID: `f4879fc2-106c-420f-b43e-f94914a02fc9`)
 - **Swagger UI Live:** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/
-- **Diagram Lucidchart Final (As-Built):** [Arsitektur Produksi & ERD 17 Tabel (View only)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120)
+- **Diagram Arsitektur & ERD Final (As-Built):** [Arsitektur Produksi Final (PNG)](evidence/arsitektur-produksi-final.png) · [Lucidchart As-Built (View only)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120)
 
 ---
 
 ## 1. Ikhtisar Arsitektur Sistem
 
-EventKu menerapkan arsitektur **Modular Monolith** di sisi backend (`backend/`, Express.js) yang berkomunikasi melalui **REST API JSON (`/api/v1`)** dengan **Single Page Application (SPA)** di sisi frontend (`frontend/`, React 19 + Vite 8 + Tailwind CSS v4), serta basis data relasional **PostgreSQL (Neon)**. Pada tahap persiapan deployment, target hosting dikonsolidasikan dari rencana awal UTS (Vercel + Render) menjadi **Cloudflare Workers** (Workers Static Assets + Workers API) + **Neon PostgreSQL**.
+EventKu menerapkan arsitektur **Modular Monolith** di sisi backend (`backend/`, Express.js) yang berkomunikasi melalui **REST API JSON (`/api/v1`)** dengan **Single Page Application (SPA)** di sisi frontend (`frontend/`, React 19 + Vite 8 + Tailwind CSS v4), serta basis data relasional **PostgreSQL (Neon)**. Pada tahap deployment produksi akhir, backend API, Cron Trigger, dan Swagger UI dijalankan pada **Cloudflare Workers** + **Neon PostgreSQL**, sementara frontend SPA disajikan sebagai **URL produksi utama di Vercel** (`https://eventku-ukwms.vercel.app`) dengan *reverse proxy* `vercel.json` (`/api/*` & `/health` → Cloudflare Workers) agar seluruh pengguna — termasuk pengguna data seluler operator Indonesia (XL/Telkomsel/Indosat) — dapat mengakses aplikasi tanpa terdampak pemblokiran DNS `*.workers.dev`.
 
 ```
 [Browser Pengguna]
@@ -43,7 +43,7 @@ EventKu menerapkan arsitektur **Modular Monolith** di sisi backend (`backend/`, 
   favorites, reviews
 ```
 
-Diagram *as-built* Minggu 15 mencakup [arsitektur produksi (Tab 13)](evidence/arsitektur-produksi-final-lucidchart.png) dan [ERD 17 tabel dengan kardinalitas yang telah dikoreksi](../../../reports/figures/erd_aktual_17_tabel_revisi.pdf). Kolom `users.organization_id` boleh kosong, sehingga pengguna terhubung ke nol atau satu organisasi. Satu organisasi dapat memiliki nol atau banyak pengguna. [Dokumen sumber Lucidchart Tab 13–14](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120)
+Diagram *as-built* Minggu 15 mencakup [arsitektur produksi final (Vercel + Cloudflare Workers + Neon)](evidence/arsitektur-produksi-final.png) dan [ERD 17 tabel dengan kardinalitas yang telah dikoreksi](../../../reports/figures/erd_aktual_17_tabel_revisi.pdf). Kolom `users.organization_id` boleh kosong, sehingga pengguna terhubung ke nol atau satu organisasi. Satu organisasi dapat memiliki nol atau banyak pengguna. [Dokumen sumber Lucidchart Tab 13–14](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120)
 
 ### Prinsip Arsitektur Utama
 1. **Otoritas Tunggal di Server:** Penjaga rute (`RoleRoute`) dan tampilan kondisional di frontend hanya mengatur pengalaman pengguna. Seluruh pemeriksaan autentikasi (JWT + tabel `sessions`), peran (RBAC), status akun (`active`/`pending`/`disabled`), verifikasi organisasi, dan kepemilikan event tetap ditegakkan di backend.
@@ -190,6 +190,7 @@ Rincian lengkap dan tangkapan layar produksi live tersimpan di [evidence/verific
 | Backend Jest + UAT API + Coverage | `cd backend && npm test` | **64/64 lulus** (9 suite) | `docs`, `api-security`, `auth`, `frontend-contract`, `seed`, `uat-flow`, `uat-extra`, `uat-rate`, `uat-retest` (17/17); coverage **86,08% Stmts / 91,25% Lines** (melampaui `NFR-MAINT-02` ≥ 60%). |
 | Integrasi Penuh Lokal (PG 18.1) | Playwright live terhadap Vite + Express + PostgreSQL 18.1 | **6/6 lulus** (0 error JS) | `db:migrate`, `db:seed`, konkurensi nyata 8 RSVP paralel untuk 1 kursi (`201=1`, `409=7`), BUG-01/BUG-02 live di browser, unggah poster, moderasi, kalender 360 px, ekspor CSV (`SCRUM-16` **DONE**). |
 | Runtime Worker Lokal (`workerd`) | `npx wrangler dev` + `--dry-run` | **Lulus** | Bundle **304,79 KiB** gzip; `/health`, `/api-docs/` *Try it out*, SPA fallback, `run_worker_first`, Express + CORS + Worker rate limiter lulus. |
-| **Produksi Live (Cloudflare + Neon)** | `https://uas-projek-rpl-eventku.yuhugelo4.workers.dev` | **Lulus** (0 error aplikasi) | `Version ID f4879fc2-106c-420f-b43e-f94914a02fc9` (startup `107 ms`), TLS valid, Neon `/categories` (3) & `/events` (13), Swagger UI Live `/api-docs/` *Try it out* `200`, Playwright live `1440 px` & `360 px` tanpa overflow. |
+| **Produksi Utama (Vercel + Proxy API)** | `https://eventku-ukwms.vercel.app` | **20/20 Lulus** (0 error JS) | Deployment `dpl_CVYWDdYpRH4PY8A7JiTFEVpYtRRe`; `/health`, header `nosniff`, `/categories`, `/events`, poster same-origin, proteksi `401`/RBAC `403`, login PBKDF2 3 peran + tombol isi cepat, logout `200 → 401`, ekspor CSV, hard refresh `360 px` & `1440 px` tanpa overflow, serta terverifikasi di Wi-Fi & data seluler XL. |
+| **Produksi Backend/Cadangan (Cloudflare + Neon)** | `https://uas-projek-rpl-eventku.yuhugelo4.workers.dev` | **Lulus** (0 error aplikasi) | `Version ID f4879fc2-106c-420f-b43e-f94914a02fc9` (startup `107 ms`), TLS valid, Neon `/categories` & `/events`, Swagger UI Live `/api-docs/` *Try it out* `200`, siklus RSVP & pembatalan produksi `1 → 2 → 1` (`360 px`), Playwright live `1440 px` & `360 px` tanpa overflow. |
 
 *Catatan batas pengujian:* Deployment produksi live (**Cloudflare Workers + Neon PostgreSQL + Swagger UI Live**) telah aktif dan diverifikasi; simulasi end-to-end & UAT bersama 3–5 pengguna nyata (Bagian 23 Laporan Akhir) serta penyiapan slide/presentasi akhir tetap menjadi tahap penyelesaian tim pada Minggu 15–16.
