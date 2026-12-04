@@ -1,0 +1,4691 @@
+{
+  "info": {
+    "name": "EventKu Production — Dokumentasi API Lengkap",
+    "description": "Referensi lengkap 50 operasi EventKu berdasarkan OpenAPI 3.0.3. URL utama: https://eventku-ukwms.vercel.app. /health menggunakan URL root. Endpoint lain memakai /api/v1.\n\nUntuk request yang memerlukan login, masukkan token akun uji ke variabel accessToken di Postman. Nilai autentikasi, ID, dan input disediakan sebagai placeholder. Contoh respons adalah ilustrasi dari kontrak OpenAPI.\n\nJalankan request yang diperlukan secara individual. POST, PUT, PATCH, dan DELETE bisa mengubah data. Gunakan koleksi smoke test untuk pemeriksaan produksi yang hanya membaca data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Health",
+      "item": [
+        {
+          "name": "Memeriksa status server",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/health",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "### Respons\n- `200` — Server aktif"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/health",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"ok\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Autentikasi & Akun",
+      "item": [
+        {
+          "name": "Mendaftarkan akun mahasiswa atau penyelenggara",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/register",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Contoh body mendaftarkan mahasiswa. Untuk penyelenggara, ubah role menjadi penyelenggara dan tambahkan organizationId yang valid.\n\n### Body JSON\n- `name` — string · wajib\n- `email` — string · email · wajib\n- `password` — string · wajib\n- `role` — string · wajib · pilihan mahasiswa, penyelenggara\n- `organizationId` — string · uuid · opsional · Wajib untuk role penyelenggara\n\n### Respons\n- `201` — Akun berhasil dibuat\n- `409` — Konflik status, data duplikat, atau kuota penuh\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"mahasiswa\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/register",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"{{name}}\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"mahasiswa\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000000\",\n  \"role\": \"mahasiswa\",\n  \"status\": \"active\",\n  \"organizationId\": \"00000000-0000-4000-8000-000000000000\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login dan mendapatkan access token",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/login",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "### Body JSON\n- `email` — string · email · wajib\n- `password` — string · wajib\n\n### Respons\n- `200` — Login berhasil\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `429` — Terlalu banyak permintaan",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/login",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"accessToken\": \"contoh-accessToken\",\n  \"user\": {\n    \"userId\": \"00000000-0000-4000-8000-000000000000\",\n    \"name\": \"contoh-name\",\n    \"email\": \"penguji@example.invalid\",\n    \"role\": \"mahasiswa\",\n    \"status\": \"active\",\n    \"photoUrl\": \"contoh-photoUrl\",\n    \"emailEnabled\": false,\n    \"ukwmsVerified\": false,\n    \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n    \"organizationStatus\": \"pending\",\n    \"organization\": {\n      \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n      \"name\": \"contoh-name\",\n      \"status\": \"pending\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout dan mencabut sesi token saat ini",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/logout",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "### Respons\n- `200` — Operasi berhasil\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/logout",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Contoh pesan respons\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan profil akun saat ini",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/me",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "### Respons\n- `200` — Profil pengguna\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/me",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000000\",\n  \"name\": \"contoh-name\",\n  \"email\": \"penguji@example.invalid\",\n  \"role\": \"mahasiswa\",\n  \"status\": \"active\",\n  \"photoUrl\": \"contoh-photoUrl\",\n  \"emailEnabled\": false,\n  \"ukwmsVerified\": false,\n  \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n  \"organizationStatus\": \"pending\",\n  \"organization\": {\n    \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n    \"name\": \"contoh-name\",\n    \"status\": \"pending\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengubah nama dan foto profil",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/me/profile",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me",
+                "profile"
+              ]
+            },
+            "description": "### Body JSON\n- `name` — string · wajib\n- `photoUrl` — string · opsional · URL foto HTTPS atau string kosong\n\n### Respons\n- `200` — Profil yang telah diperbarui\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"photoUrl\": \"{{photoUrl}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/me/profile",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me",
+                    "profile"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"{{name}}\",\n  \"photoUrl\": \"{{photoUrl}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000000\",\n  \"name\": \"contoh-name\",\n  \"email\": \"penguji@example.invalid\",\n  \"role\": \"mahasiswa\",\n  \"status\": \"active\",\n  \"photoUrl\": \"contoh-photoUrl\",\n  \"emailEnabled\": false,\n  \"ukwmsVerified\": false,\n  \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n  \"organizationStatus\": \"pending\",\n  \"organization\": {\n    \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n    \"name\": \"contoh-name\",\n    \"status\": \"pending\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengubah kata sandi",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/me/password",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me",
+                "password"
+              ]
+            },
+            "description": "### Body JSON\n- `currentPassword` — string · wajib\n- `password` — string · wajib\n\n### Respons\n- `200` — Operasi berhasil\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{currentPassword}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/me/password",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me",
+                    "password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currentPassword\": \"{{currentPassword}}\",\n  \"password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Contoh pesan respons\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Meminta tautan pemulihan kata sandi",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/forgot-password",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "forgot-password"
+              ]
+            },
+            "description": "Jawaban sama diberikan untuk email terdaftar maupun tidak.\n\n### Body JSON\n- `email` — string · email · wajib\n\n### Respons\n- `200` — Operasi berhasil\n- `422` — Request tidak valid\n- `429` — Terlalu banyak permintaan",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/forgot-password",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "forgot-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Contoh pesan respons\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengatur ulang kata sandi dengan token pemulihan",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/reset-password",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "reset-password"
+              ]
+            },
+            "description": "### Body JSON\n- `token` — string · wajib\n- `password` — string · wajib\n\n### Respons\n- `200` — Operasi berhasil\n- `422` — Request tidak valid\n- `429` — Terlalu banyak permintaan",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/auth/reset-password",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "reset-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Contoh pesan respons\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Kategori",
+      "item": [
+        {
+          "name": "Mendapatkan kategori aktif",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/categories",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories"
+              ]
+            },
+            "description": "### Respons\n- `200` — Daftar kategori"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/categories",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "categories"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. Event",
+      "item": [
+        {
+          "name": "Mencari event yang disetujui",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/events",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Pencarian judul dan deskripsi",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "organizer",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "date",
+                  "value": "",
+                  "description": "Filter tanggal lokal WIB; tidak dapat dipakai bersama from/to",
+                  "disabled": true
+                },
+                {
+                  "key": "from",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman event\n- `422` — Request tidak valid"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/events",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "Pencarian judul dan deskripsi",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category",
+                      "value": "",
+                      "description": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "organizer",
+                      "value": "",
+                      "description": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date",
+                      "value": "",
+                      "description": "Filter tanggal lokal WIB; tidak dapat dipakai bersama from/to",
+                      "disabled": true
+                    },
+                    {
+                      "key": "from",
+                      "value": "",
+                      "description": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "",
+                      "description": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Membuat draft event (penyelenggara terverifikasi)",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/events",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events"
+              ]
+            },
+            "description": "Contoh body memakai RSVP internal. Untuk pendaftaran eksternal, gunakan registrationMode external serta isi audience dan registrationUrl sesuai kontrak.\n\n### Body JSON\n- `title` — string · wajib\n- `description` — string · wajib\n- `categoryId` — string · uuid · wajib\n- `startAt` — string · date-time · wajib\n- `endAt` — string · date-time · wajib\n- `locationOrLink` — string · wajib\n- `posterUrl` — string · wajib · URL HTTPS atau path poster /api/v1/assets/posters/{uuid}\n- `registrationMode` — string · wajib · pilihan internal\n- `audience` — string · opsional\n- `registrationUrl` — string · uri · opsional · URL HTTPS untuk pendaftaran eksternal\n- `quota` — integer · wajib\n\n### Respons\n- `201` — Draft berhasil dibuat\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\",\n  \"description\": \"{{description}}\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"startAt\": \"{{startAt}}\",\n  \"endAt\": \"{{endAt}}\",\n  \"locationOrLink\": \"{{locationOrLink}}\",\n  \"posterUrl\": \"{{posterUrl}}\",\n  \"registrationMode\": \"internal\",\n  \"quota\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/events",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"{{title}}\",\n  \"description\": \"{{description}}\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"startAt\": \"{{startAt}}\",\n  \"endAt\": \"{{endAt}}\",\n  \"locationOrLink\": \"{{locationOrLink}}\",\n  \"posterUrl\": \"{{posterUrl}}\",\n  \"registrationMode\": \"internal\",\n  \"quota\": 20\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000000\",\n  \"status\": \"draft\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan detail event publik",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/events/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "Event non-publik hanya dapat dilihat penyelenggara pemilik event.\n\nBearer token bersifat opsional.\n\n### Respons\n- `200` — Detail event\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/events/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"event\": {\n    \"eventId\": \"00000000-0000-4000-8000-000000000000\",\n    \"title\": \"contoh-title\",\n    \"description\": \"contoh-description\",\n    \"categoryId\": \"00000000-0000-4000-8000-000000000000\",\n    \"categoryName\": \"contoh-categoryName\",\n    \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n    \"organizationName\": \"contoh-organizationName\",\n    \"startAt\": \"2026-12-01T08:00:00Z\",\n    \"endAt\": \"2026-12-01T08:00:00Z\",\n    \"locationOrLink\": \"contoh-locationOrLink\",\n    \"posterUrl\": \"contoh-posterUrl\",\n    \"registrationMode\": \"internal\",\n    \"audience\": \"contoh-audience\",\n    \"registrationUrl\": \"contoh-registrationUrl\",\n    \"quota\": 0,\n    \"reservedSeats\": 0,\n    \"availableSeats\": 0,\n    \"status\": \"draft\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengajukan draft event untuk moderasi",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/events/:eventId/submit",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                ":eventId",
+                "submit"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "Khusus penyelenggara pemilik event dengan organisasi terverifikasi.\n\n### Respons\n- `200` — Event masuk antrean moderasi\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `409` — Konflik status, data duplikat, atau kuota penuh"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/events/:eventId/submit",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    ":eventId",
+                    "submit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"menunggu_moderasi\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05. RSVP & Pendaftaran",
+      "item": [
+        {
+          "name": "Mendaftar (RSVP) ke event",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/events/:eventId/registrations",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                ":eventId",
+                "registrations"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "Khusus mahasiswa UKWMS terverifikasi; kuota penuh menghasilkan 409.\n\n### Respons\n- `201` — Pendaftaran berhasil\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `409` — Konflik status, data duplikat, atau kuota penuh"
+          },
+          "response": [
+            {
+              "name": "201 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/events/:eventId/registrations",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    ":eventId",
+                    "registrations"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"registrationId\": \"00000000-0000-4000-8000-000000000000\",\n  \"status\": \"aktif\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan daftar pendaftaran mahasiswa",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/registrations/me",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "registrations",
+                "me"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                },
+                {
+                  "key": "scope",
+                  "value": "upcoming",
+                  "description": "Pilihan: upcoming, history",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman pendaftaran\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/registrations/me",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "registrations",
+                    "me"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    },
+                    {
+                      "key": "scope",
+                      "value": "upcoming",
+                      "description": "Pilihan: upcoming, history",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Membatalkan pendaftaran sendiri",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/registrations/:registrationId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "registrations",
+                ":registrationId"
+              ],
+              "variable": [
+                {
+                  "key": "registrationId",
+                  "value": "",
+                  "description": "ID registrationId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Operasi berhasil\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `409` — Konflik status, data duplikat, atau kuota penuh"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/registrations/:registrationId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "registrations",
+                    ":registrationId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "registrationId",
+                      "value": "",
+                      "description": "ID registrationId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Contoh pesan respons\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06. Penyelenggara",
+      "item": [
+        {
+          "name": "Mendaftar event milik organisasi penyelenggara",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizer",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman event\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizer",
+                    "events"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statistik event dan pendaftaran organisasi",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/statistics",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizer",
+                "statistics"
+              ]
+            },
+            "description": "### Respons\n- `200` — Statistik penyelenggara\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/statistics",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizer",
+                    "statistics"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"active\": 0,\n  \"occupancy\": 0,\n  \"trend\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan detail event milik organisasi",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizer",
+                "events",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Detail event internal\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizer",
+                    "events",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"event\": {\n    \"eventId\": \"00000000-0000-4000-8000-000000000000\",\n    \"title\": \"contoh-title\",\n    \"description\": \"contoh-description\",\n    \"categoryId\": \"00000000-0000-4000-8000-000000000000\",\n    \"categoryName\": \"contoh-categoryName\",\n    \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n    \"organizationName\": \"contoh-organizationName\",\n    \"startAt\": \"2026-12-01T08:00:00Z\",\n    \"endAt\": \"2026-12-01T08:00:00Z\",\n    \"locationOrLink\": \"contoh-locationOrLink\",\n    \"posterUrl\": \"contoh-posterUrl\",\n    \"registrationMode\": \"internal\",\n    \"audience\": \"contoh-audience\",\n    \"registrationUrl\": \"contoh-registrationUrl\",\n    \"quota\": 0,\n    \"reservedSeats\": 0,\n    \"availableSeats\": 0,\n    \"status\": \"draft\",\n    \"version\": 0,\n    \"submittedAt\": \"2026-12-01T08:00:00Z\",\n    \"rejectionReason\": \"contoh-rejectionReason\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengubah atau membatalkan event milik organisasi",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizer",
+                "events",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "Perubahan memakai expectedStatus dan expectedVersion untuk mencegah penyuntingan versi usang.\n\n### Body JSON\n- `action` — string · wajib · pilihan update, cancel\n- `expectedStatus` — string · wajib · pilihan draft, menunggu_moderasi, disetujui, ditolak\n- `expectedVersion` — integer · wajib\n- `event` — object · opsional\n- `event.title` — string · wajib\n- `event.description` — string · wajib\n- `event.categoryId` — string · uuid · wajib\n- `event.startAt` — string · date-time · wajib\n- `event.endAt` — string · date-time · wajib\n- `event.locationOrLink` — string · wajib\n- `event.posterUrl` — string · wajib · URL HTTPS atau path poster /api/v1/assets/posters/{uuid}\n- `event.registrationMode` — string · wajib · pilihan internal\n- `event.audience` — string · opsional\n- `event.registrationUrl` — string · uri · opsional · URL HTTPS untuk pendaftaran eksternal\n- `event.quota` — integer · wajib\n\n### Respons\n- `200` — Event setelah perubahan\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `409` — Konflik status, data duplikat, atau kuota penuh\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"update\",\n  \"expectedStatus\": \"draft\",\n  \"expectedVersion\": {{expectedVersion}},\n  \"event\": {\n    \"title\": \"{{title}}\",\n    \"description\": \"{{description}}\",\n    \"categoryId\": \"{{categoryId}}\",\n    \"startAt\": \"{{startAt}}\",\n    \"endAt\": \"{{endAt}}\",\n    \"locationOrLink\": \"{{locationOrLink}}\",\n    \"posterUrl\": \"{{posterUrl}}\",\n    \"registrationMode\": \"internal\",\n    \"quota\": 20\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizer",
+                    "events",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"action\": \"update\",\n  \"expectedStatus\": \"draft\",\n  \"expectedVersion\": {{expectedVersion}},\n  \"event\": {\n    \"title\": \"{{title}}\",\n    \"description\": \"{{description}}\",\n    \"categoryId\": \"{{categoryId}}\",\n    \"startAt\": \"{{startAt}}\",\n    \"endAt\": \"{{endAt}}\",\n    \"locationOrLink\": \"{{locationOrLink}}\",\n    \"posterUrl\": \"{{posterUrl}}\",\n    \"registrationMode\": \"internal\",\n    \"quota\": 20\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"event\": {\n    \"eventId\": \"00000000-0000-4000-8000-000000000000\",\n    \"title\": \"contoh-title\",\n    \"description\": \"contoh-description\",\n    \"categoryId\": \"00000000-0000-4000-8000-000000000000\",\n    \"categoryName\": \"contoh-categoryName\",\n    \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n    \"organizationName\": \"contoh-organizationName\",\n    \"startAt\": \"2026-12-01T08:00:00Z\",\n    \"endAt\": \"2026-12-01T08:00:00Z\",\n    \"locationOrLink\": \"contoh-locationOrLink\",\n    \"posterUrl\": \"contoh-posterUrl\",\n    \"registrationMode\": \"internal\",\n    \"audience\": \"contoh-audience\",\n    \"registrationUrl\": \"contoh-registrationUrl\",\n    \"quota\": 0,\n    \"reservedSeats\": 0,\n    \"availableSeats\": 0,\n    \"status\": \"draft\",\n    \"version\": 0,\n    \"submittedAt\": \"2026-12-01T08:00:00Z\",\n    \"rejectionReason\": \"contoh-rejectionReason\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Melihat atau mengekspor peserta event",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events/:eventId/participants",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizer",
+                "events",
+                ":eventId",
+                "participants"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "csv",
+                  "description": "Gunakan csv untuk memperoleh isi CSV dalam JSON.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Daftar peserta, atau objek berisi csv bila format=csv\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/organizer/events/:eventId/participants",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizer",
+                    "events",
+                    ":eventId",
+                    "participants"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    },
+                    {
+                      "key": "format",
+                      "value": "csv",
+                      "description": "Gunakan csv untuk memperoleh isi CSV dalam JSON.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1,\n  \"eventTitle\": \"contoh-eventTitle\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07. Notifikasi Penyelenggara",
+      "item": [
+        {
+          "name": "Mendapatkan notifikasi penyelenggara",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/notifications/me",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "me"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman notifikasi\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/notifications/me",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "notifications",
+                    "me"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Menandai notifikasi penyelenggara telah dibaca",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/notifications/me/:notificationId/read",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "me",
+                ":notificationId",
+                "read"
+              ],
+              "variable": [
+                {
+                  "key": "notificationId",
+                  "value": "",
+                  "description": "ID notificationId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Status baca berhasil diubah\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/notifications/me/:notificationId/read",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "notifications",
+                    "me",
+                    ":notificationId",
+                    "read"
+                  ],
+                  "variable": [
+                    {
+                      "key": "notificationId",
+                      "value": "",
+                      "description": "ID notificationId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"notificationId\": \"00000000-0000-4000-8000-000000000000\",\n  \"isRead\": true\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08. Mahasiswa",
+      "item": [
+        {
+          "name": "Mendapatkan notifikasi mahasiswa",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notifications",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman data dengan bentuk item sesuai endpoint\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notifications",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "notifications"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Menandai notifikasi mahasiswa telah dibaca",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notifications/:notificationId/read",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "notifications",
+                ":notificationId",
+                "read"
+              ],
+              "variable": [
+                {
+                  "key": "notificationId",
+                  "value": "",
+                  "description": "ID notificationId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Status baca berhasil diubah\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notifications/:notificationId/read",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "notifications",
+                    ":notificationId",
+                    "read"
+                  ],
+                  "variable": [
+                    {
+                      "key": "notificationId",
+                      "value": "",
+                      "description": "ID notificationId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"isRead\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Melihat salinan email demo dari outbox",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/demo-mail",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "demo-mail"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman data dengan bentuk item sesuai endpoint\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/demo-mail",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "demo-mail"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan preferensi email notifikasi",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notification-preferences",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "notification-preferences"
+              ]
+            },
+            "description": "### Respons\n- `200` — Preferensi notifikasi\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notification-preferences",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "notification-preferences"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"emailEnabled\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengubah preferensi email notifikasi",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notification-preferences",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "notification-preferences"
+              ]
+            },
+            "description": "### Body JSON\n- `emailEnabled` — boolean · wajib\n\n### Respons\n- `200` — Preferensi tersimpan\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailEnabled\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/notification-preferences",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "notification-preferences"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"emailEnabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"emailEnabled\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan kategori minat mahasiswa",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/interests",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "interests"
+              ]
+            },
+            "description": "### Respons\n- `200` — Daftar ID kategori\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/interests",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "interests"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"categoryIds\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengatur kategori minat mahasiswa",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/interests",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "interests"
+              ]
+            },
+            "description": "### Body JSON\n- `categoryIds` — array · wajib\n\n### Respons\n- `200` — Kategori minat tersimpan\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryIds\": [\n    \"{{categoryId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/interests",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "interests"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"categoryIds\": [\n    \"{{categoryId}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"categoryIds\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan event favorit mahasiswa",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "favorites"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman event favorit\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "favorites"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Memeriksa status favorit event",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "favorites",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Status favorit\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "favorites",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"saved\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Menambahkan event ke favorit",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "favorites",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Event disimpan sebagai favorit\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "favorites",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"saved\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Menghapus event dari favorit",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "favorites",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Event dihapus dari favorit\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/favorites/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "favorites",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"saved\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan ulasan milik mahasiswa untuk event selesai",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/reviews/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "reviews",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Ulasan event (null bila belum diulas)\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/reviews/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "reviews",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"title\": \"contoh-title\",\n  \"review\": {\n    \"rating\": 1,\n    \"comment\": \"contoh-comment\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Menulis atau memperbarui ulasan event selesai",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/student/reviews/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "reviews",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "### Body JSON\n- `rating` — integer · wajib\n- `comment` — string · wajib\n\n### Respons\n- `200` — Ulasan tersimpan\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"{{comment}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/student/reviews/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "student",
+                    "reviews",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rating\": 5,\n  \"comment\": \"{{comment}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"title\": \"contoh-title\",\n  \"review\": {\n    \"rating\": 1,\n    \"comment\": \"contoh-comment\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09. Aset & Poster",
+      "item": [
+        {
+          "name": "Mengunggah poster (penyelenggara terverifikasi)",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/assets/posters",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assets",
+                "posters"
+              ]
+            },
+            "description": "Kirim gambar dalam Base64 tanpa data URI prefix. Format JPG, PNG, atau WebP,\nukuran file maksimum 2 MiB.\n\n\n### Body JSON\n- `type` — string · wajib · pilihan image/jpeg, image/png, image/webp\n- `data` — string · byte · wajib · Konten gambar Base64\n\n### Respons\n- `201` — Poster berhasil diunggah\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `413` — Payload melebihi batas ukuran\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"image/jpeg\",\n  \"data\": \"{{data}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/assets/posters",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "assets",
+                    "posters"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": \"image/jpeg\",\n  \"data\": \"{{data}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"posterUrl\": \"/api/v1/assets/posters/00000000-0000-4000-8000-000000000000\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengambil gambar poster",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/assets/posters/:posterId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assets",
+                "posters",
+                ":posterId"
+              ],
+              "variable": [
+                {
+                  "key": "posterId",
+                  "value": "",
+                  "description": "ID posterId dari data uji."
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — File gambar; Content-Type sesuai tipe poster\n- `404` — Resource tidak ditemukan"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "10. Admin & Moderasi",
+      "item": [
+        {
+          "name": "Mendaftar akun pengguna (admin)",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/users",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman data dengan bentuk item sesuai endpoint\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/users",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengaktifkan atau menonaktifkan akun (admin)",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/users/:userId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users",
+                ":userId"
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "",
+                  "description": "ID userId dari data uji."
+                }
+              ]
+            },
+            "description": "### Body JSON\n- `status` — string · wajib · pilihan active, disabled\n\n### Respons\n- `200` — Status akun diperbarui\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/users/:userId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "users",
+                    ":userId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "userId",
+                      "value": "",
+                      "description": "ID userId dari data uji."
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000000\",\n  \"status\": \"active\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statistik seluruh platform (admin)",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/statistics",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "statistics"
+              ]
+            },
+            "description": "### Respons\n- `200` — Statistik platform\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/statistics",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "statistics"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"users\": 0,\n  \"events\": 0,\n  \"registrations\": 0,\n  \"categories\": [],\n  \"months\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendaftar organisasi (admin)",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/organizations",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "organizations"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman data dengan bentuk item sesuai endpoint\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/organizations",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "organizations"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Membuat organisasi dengan status pending (admin)",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/organizations",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "organizations"
+              ]
+            },
+            "description": "### Body JSON\n- `name` — string · wajib\n\n### Respons\n- `201` — Organisasi dibuat\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/organizations",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "organizations"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"{{name}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n  \"name\": \"contoh-name\",\n  \"status\": \"pending\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Memverifikasi atau menangguhkan organisasi (admin)",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/organizations/:organizationId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "organizations",
+                ":organizationId"
+              ],
+              "variable": [
+                {
+                  "key": "organizationId",
+                  "value": "",
+                  "description": "ID organizationId dari data uji."
+                }
+              ]
+            },
+            "description": "### Body JSON\n- `status` — string · wajib · pilihan verified, suspended\n\n### Respons\n- `200` — Organisasi diperbarui\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"verified\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/organizations/:organizationId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "organizations",
+                    ":organizationId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "organizationId",
+                      "value": "",
+                      "description": "ID organizationId dari data uji."
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"verified\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"organizationId\": \"00000000-0000-4000-8000-000000000000\",\n  \"name\": \"contoh-name\",\n  \"status\": \"pending\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendaftar kategori termasuk yang nonaktif (admin)",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/categories",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman data dengan bentuk item sesuai endpoint\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/categories",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Membuat kategori aktif (admin)",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/categories",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "categories"
+              ]
+            },
+            "description": "### Body JSON\n- `name` — string · wajib\n\n### Respons\n- `201` — Kategori dibuat\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `409` — Konflik status, data duplikat, atau kuota penuh\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/categories",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "categories"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"{{name}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"categoryId\": \"00000000-0000-4000-8000-000000000000\",\n  \"name\": \"contoh-name\",\n  \"isActive\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mengubah nama atau status kategori (admin)",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/categories/:categoryId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "categories",
+                ":categoryId"
+              ],
+              "variable": [
+                {
+                  "key": "categoryId",
+                  "value": "",
+                  "description": "ID categoryId dari data uji."
+                }
+              ]
+            },
+            "description": "### Body JSON\n- `name` — string · wajib\n- `isActive` — boolean · wajib\n\n### Respons\n- `200` — Kategori diperbarui\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `409` — Konflik status, data duplikat, atau kuota penuh\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/categories/:categoryId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "categories",
+                    ":categoryId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "categoryId",
+                      "value": "",
+                      "description": "ID categoryId dari data uji."
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"{{name}}\",\n  \"isActive\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"categoryId\": \"00000000-0000-4000-8000-000000000000\",\n  \"name\": \"contoh-name\",\n  \"isActive\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mendapatkan antrean, event terbit, atau riwayat moderasi",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/events/moderation",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "events",
+                "moderation"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Nomor halaman, minimal 1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maksimal 20 item per halaman",
+                  "disabled": true
+                },
+                {
+                  "key": "scope",
+                  "value": "published",
+                  "description": "Default menampilkan antrean menunggu moderasi.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "### Respons\n- `200` — Halaman data dengan bentuk item sesuai endpoint\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat"
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/events/moderation",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "events",
+                    "moderation"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Nomor halaman, minimal 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Maksimal 20 item per halaman",
+                      "disabled": true
+                    },
+                    {
+                      "key": "scope",
+                      "value": "published",
+                      "description": "Default menampilkan antrean menunggu moderasi.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [],\n  \"total\": 0,\n  \"page\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Menyetujui, menolak, atau membatalkan event (admin)",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/events/moderation/:eventId",
+              "protocol": "https",
+              "host": [
+                "eventku-ukwms",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "events",
+                "moderation",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": "",
+                  "description": "ID eventId dari data uji."
+                }
+              ]
+            },
+            "description": "Contoh body menyetujui event. Sertakan reason ketika status yang dikirim adalah ditolak atau dibatalkan.\n\n### Body JSON\n- `status` — string · wajib · pilihan disetujui, ditolak, dibatalkan\n- `reason` — string · opsional · Wajib untuk ditolak atau dibatalkan\n\n### Respons\n- `200` — Keputusan moderasi tersimpan\n- `401` — Token hilang, tidak valid, kedaluwarsa, atau sesi dicabut\n- `403` — Peran atau akses akun tidak memenuhi syarat\n- `404` — Resource tidak ditemukan\n- `409` — Konflik status, data duplikat, atau kuota penuh\n- `422` — Request tidak valid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"disetujui\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 — Contoh dari OpenAPI",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://eventku-ukwms.vercel.app/api/v1/admin/events/moderation/:eventId",
+                  "protocol": "https",
+                  "host": [
+                    "eventku-ukwms",
+                    "vercel",
+                    "app"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "events",
+                    "moderation",
+                    ":eventId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "eventId",
+                      "value": "",
+                      "description": "ID eventId dari data uji."
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"disetujui\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000000\",\n  \"status\": \"disetujui\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "comment",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "currentPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "data",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "description",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "endAt",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expectedVersion",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "locationOrLink",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "name",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "photoUrl",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "posterUrl",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resetToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "startAt",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "title",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

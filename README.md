@@ -8,9 +8,10 @@
 |---|---|
 | **Aplikasi Produksi Utama (Vercel — Semua Jaringan/Seluler)** | https://eventku-ukwms.vercel.app |
 | **Backend API & URL Cadangan (Cloudflare Workers)** | https://uas-projek-rpl-eventku.yuhugelo4.workers.dev |
-| **Swagger UI Live (OpenAPI 3.0)** | https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/ |
-| **Dokumentasi Postman (Publik / Live)** | https://alexa-bix-s-team.docs.buildwithfern.com/ · [Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e) |
-| **Spesifikasi OpenAPI & Koleksi Postman** | [`docs/openapi.yaml`](docs/openapi.yaml) · [`EventKu_API_QA_postman_collection.json`](docs/postman/EventKu_API_QA_postman_collection.json) |
+| **Dokumentasi API Publik (Fern)** | [API Reference EventKu](https://eventku-ukwms.docs.buildwithfern.com/api-reference) |
+| **Swagger UI Live (OpenAPI 3.0)** | [Swagger UI di Vercel](https://eventku-ukwms.vercel.app/api-docs/) |
+| **Dokumentasi QA Alexa** | [QA Test Suite di Fern](https://alexa-bix-s-team.docs.buildwithfern.com/) · [Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e) |
+| **Spesifikasi OpenAPI & Koleksi Postman** | [OpenAPI](docs/openapi.yaml) · [Postman API Lengkap](docs/postman/EventKu_Production_API_postman_collection.json) · [Smoke Test Vercel](docs/postman/EventKu_Production_Smoke_postman_collection.json) · [QA Lokal](docs/postman/EventKu_API_QA_postman_collection.json) |
 | **Dokumentasi Arsitektur & Frontend** | [`DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md`](docs/implementation/bambang/week15/DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md) · [Lucidchart As-Built (Arsitektur & ERD 17 Tabel)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120) |
 | **Laporan Akhir & Panduan UAT** | [`EventKu_Laporan_Akhir_Kelompok_IV.pdf`](docs/reports/EventKu_Laporan_Akhir_Kelompok_IV.pdf) · [`PANDUAN_UAT_PENGGUNA_EVENTKU.md`](docs/reports/PANDUAN_UAT_PENGGUNA_EVENTKU.md) |
 
@@ -53,7 +54,7 @@ npm run db:seed
 npm run dev
 ```
 
-Setelah backend berjalan, buka [Swagger UI Lokal](http://localhost:3000/api-docs/) (atau akses langsung [Swagger UI Live](https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/)) untuk menjelajahi dan mencoba endpoint API. Spesifikasi OpenAPI tersedia di [`docs/openapi.yaml`](docs/openapi.yaml), dan koleksi pengujian Postman tersedia di [`docs/postman/`](docs/postman/EventKu_API_QA_postman_collection.json) serta [Dokumentasi Postman Publik (Live)](https://alexa-bix-s-team.docs.buildwithfern.com/) ([Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e)).
+Setelah backend berjalan, buka [Swagger UI lokal](http://localhost:3000/api-docs/) untuk mencoba endpoint API. Untuk deployment produksi, buka [Swagger UI di Vercel](https://eventku-ukwms.vercel.app/api-docs/) atau [referensi API publik di Fern](https://eventku-ukwms.docs.buildwithfern.com/api-reference). Spesifikasi sumber tersedia di [`docs/openapi.yaml`](docs/openapi.yaml).
 
 ### 2. Frontend SPA
 
@@ -103,7 +104,9 @@ npx wrangler deploy
 
 Tools pengujian yang digunakan pada proyek EventKu:
 
-- **Postman:** menguji endpoint API secara manual, mendokumentasikan kontrak request/response, serta menyimpan koleksi QA ([`docs/postman/`](docs/postman/EventKu_API_QA_postman_collection.json)).
+- **Dokumentasi Postman produksi:** impor [koleksi API lengkap](docs/postman/EventKu_Production_API_postman_collection.json) untuk melihat 50 operasi API di URL Vercel, termasuk contoh request, respons, dan kebutuhan autentikasi. Isi token akun uji untuk request yang memerlukannya.
+- **Smoke test produksi:** jalankan [koleksi pemeriksaan Vercel](docs/postman/EventKu_Production_Smoke_postman_collection.json) tanpa memilih environment lokal. Koleksi memeriksa kesehatan layanan, kategori, dan katalog event.
+- **Postman QA lokal:** gunakan [koleksi QA](docs/postman/EventKu_API_QA_postman_collection.json) bersama [environment EventKu Local](docs/postman/EventKu_Local.postman_environment.json) untuk skenario yang membuat atau mengubah data.
 - **Jest & Supertest:** unit test, security test, kontrak API, 61 skenario UAT API + 17 retest defect, dan pengukuran *code coverage* backend.
 - **Vitest:** unit test layanan, utilitas WIB/kalender, dan state autentikasi frontend.
 - **Playwright (Chromium):** pengujian regresi UI responsif (320/360/1440 px), demo E2E multi-peran, serta verifikasi integrasi dan situs produksi live.
