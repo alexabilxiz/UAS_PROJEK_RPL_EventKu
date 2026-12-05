@@ -17,6 +17,10 @@
       "destination": "https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/"
     },
     {
+      "source": "/api-docs/",
+      "destination": "https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/"
+    },
+    {
       "source": "/api-docs/:path*",
       "destination": "https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/:path*"
     },

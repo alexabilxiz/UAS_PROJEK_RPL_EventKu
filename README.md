@@ -9,7 +9,7 @@
 | **Aplikasi Produksi Utama (Vercel — Semua Jaringan/Seluler)** | https://eventku-ukwms.vercel.app |
 | **Backend API & URL Cadangan (Cloudflare Workers)** | https://uas-projek-rpl-eventku.yuhugelo4.workers.dev |
 | **Dokumentasi API Publik (Fern)** | [API Reference EventKu](https://eventku-ukwms.docs.buildwithfern.com/api-reference) |
-| **Swagger UI Live (OpenAPI 3.0)** | [Swagger UI di Vercel](https://eventku-ukwms.vercel.app/api-docs/) |
+| **Swagger UI Live (OpenAPI 3.0)** | [Swagger UI di Vercel](https://eventku-ukwms.vercel.app/api-docs) |
 | **Dokumentasi QA Alexa** | [QA Test Suite di Fern](https://alexa-bix-s-team.docs.buildwithfern.com/) · [Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e) |
 | **Spesifikasi OpenAPI & Koleksi Postman** | [OpenAPI](docs/openapi.yaml) · [Postman API Lengkap](docs/postman/EventKu_Production_API_postman_collection.json) · [Smoke Test Vercel](docs/postman/EventKu_Production_Smoke_postman_collection.json) · [QA Lokal](docs/postman/EventKu_API_QA_postman_collection.json) |
 | **Dokumentasi Arsitektur & Frontend** | [`DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md`](docs/implementation/bambang/week15/DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md) · [Lucidchart As-Built (Arsitektur & ERD 17 Tabel)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120) · [Figma Layar Tambahan (As-Built UAS)](https://www.figma.com/design/MFsGfDpgd9SYjqdvOXsIQ3) |
@@ -54,7 +54,7 @@ npm run db:seed
 npm run dev
 ```
 
-Setelah backend berjalan, buka [Swagger UI lokal](http://localhost:3000/api-docs/) untuk mencoba endpoint API. Untuk deployment produksi, buka [Swagger UI di Vercel](https://eventku-ukwms.vercel.app/api-docs/) atau [referensi API publik di Fern](https://eventku-ukwms.docs.buildwithfern.com/api-reference). Spesifikasi sumber tersedia di [`docs/openapi.yaml`](docs/openapi.yaml).
+Setelah backend berjalan, buka [Swagger UI lokal](http://localhost:3000/api-docs/) untuk mencoba endpoint API. Untuk deployment produksi, buka [Swagger UI di Vercel](https://eventku-ukwms.vercel.app/api-docs) atau [referensi API publik di Fern](https://eventku-ukwms.docs.buildwithfern.com/api-reference). Spesifikasi sumber tersedia di [`docs/openapi.yaml`](docs/openapi.yaml).
 
 ### 2. Frontend SPA
 
