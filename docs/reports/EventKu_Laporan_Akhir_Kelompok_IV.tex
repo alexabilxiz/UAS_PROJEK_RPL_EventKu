@@ -628,6 +628,32 @@ UAT-04 & Kalender, status terdaftar, dan pembatalan RSVP. & P01, P02, P03, P05 &
 UAT-05 & Daftar peserta dan ekspor CSV. & P04 & 1/1 berhasil\\}
 Seluruh lima skenario UAT (5/5) telah dijalankan dan seluruhnya berhasil: empat skenario (UAT-01, 02, 04, 05) melalui formulir (10/10 pelaksanaan berhasil, 1 catatan kecil tampilan/saran), dan UAT-03 (peran Admin) melalui 12 tangkapan layar langsung di \url{https://eventku-ukwms.vercel.app} (login admin, 2 event uji diajukan, tombol konfirmasi penolakan nonaktif saat alasan kosong, Event B ditolak dengan alasan, Event A disetujui, notifikasi penyelenggara dan riwayat moderasi tercatat, Event A tampil di katalog publik sedangkan Event B tidak, diikuti pembersihan data uji lewat \emph{Event tayang}). Karena UAT-03 disimpulkan dari tangkapan layar dan bukan isian formulir, nama penguji dan pendamping dicatat belum tercantum.
 
+\subsection{Simulasi Produksi End-to-End (Minggu 15)}\label{sec:sim15}
+Simulasi alur penyelenggara--admin--mahasiswa dilakukan oleh koordinator proyek (Dustin) pada situs produksi utama \url{https://eventku-ukwms.vercel.app} dengan bukti tangkapan layar bertanggal 5 Desember 2026 pukul 03.39--03.50 WIB. Akun penyelenggara adalah akun uji \texttt{dustin\_test@ukwms.ac.id} (organisasi terverifikasi, sama dengan UAT-03); akun mahasiswa adalah akun demo \texttt{mahasiswa@demo.test} (tampil pada daftar peserta). Event uji bernama ``[Uji Week 15] Simulasi Dustin'' (kategori Seminar, 7 Desember 2026, 12.30--14.30 WIB, lokasi Audit, kuota 100, untuk mahasiswa UKWMS terverifikasi angkatan 2024--2026).
+{\footnotesize\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{p{1.1cm}p{4.4cm}p{5.5cm}p{2.6cm}}
+\toprule Kode & Langkah & Hasil teramati & Bukti\\\midrule\endhead
+S15-1 & Penyelenggara mengajukan event uji. & Dilakukan sebelum 03.39 WIB. Tidak ada tangkapan layar pada saat pengajuan. & ---\\\midrule
+S15-2 & Admin menyetujui event. & Dilakukan sebelum 03.39 WIB. Tidak difoto; persetujuan terlihat dari tampilnya event pada katalog publik. & WEEK15\_01 (tidak langsung)\\\midrule
+S15-3 & Membuka detail event. & Event tampil dengan kuota 0/100 dan 100 tempat tersedia (03.39). & WEEK15\_01\\\midrule
+S15-4 & Mahasiswa membuka detail event. & Tombol ``Daftar Event'' tersedia (03.40). & WEEK15\_02\\\midrule
+S15-5 & Mahasiswa menekan ``Daftar Event''. & Muncul pesan ``Pendaftaran berhasil.'' & WEEK15\_03\\\midrule
+S15-6 & Memeriksa status dan kuota. & Status ``Anda sudah terdaftar di event ini''; kuota 1/100, 99 tempat tersedia. & WEEK15\_04\\\midrule
+S15-7 & Mahasiswa membuka kalender event. & Event tampil pada 7 Desember 2026 di kalender Desember. & WEEK15\_05\\\midrule
+S15-8 & Penyelenggara membuka daftar peserta. & 1 peserta aktif: Mahasiswa UKWMS Demo, \texttt{mahasiswa@demo.test}, daftar 5 Desember 2026 03.40 WIB (03.41). & WEEK15\_06\\\midrule
+S15-9 & Penyelenggara mengekspor CSV. & Berkas berisi baris judul (Nama, Email, Waktu daftar) dan satu baris peserta yang sama; cap waktu \texttt{2026-12-04T20:40:14Z} sama dengan 03.40 WIB (03.43). & WEEK15\_07\\\midrule
+S15-10 & Mahasiswa membatalkan pendaftaran. & Muncul pesan ``Pendaftaran berhasil dibatalkan''; daftar menampilkan 0 pendaftaran (03.44). & WEEK15\_08\\\midrule
+S15-11 & Pembersihan: admin menurunkan event dari katalog. & Muncul pesan ``Event diturunkan dari katalog''; event uji tidak lagi ada pada daftar event tayang (03.50). & WEEK15\_09\\\midrule
+\bottomrule
+\end{longtable}}
+Seluruh langkah yang terdokumentasi menghasilkan perilaku yang diharapkan, dan koordinator tidak mencatat hal di luar kebiasaan. Batasan bukti:
+\begin{itemize}
+\item Pengajuan dan persetujuan event dilakukan sebelum 03.39 WIB, tetapi tidak difoto, dan waktu pastinya tidak tercatat pada tangkapan layar. Persetujuan disimpulkan dari tampilnya event pada katalog publik, yang hanya memuat event berstatus Disetujui (T-EVT-07 dan T-EVT-11); alur yang sama didokumentasikan langkah demi langkah pada UAT-03.
+\item Kuota setelah pembatalan (seharusnya kembali ke 0/100) tidak difoto. Sisi mahasiswa hanya menunjukkan pembatalan berhasil dan tidak ada pendaftaran mendatang.
+\item Daftar pendaftaran mahasiswa sebelum pembatalan tidak difoto; status terdaftar ditunjukkan pada WEEK15\_04. Berkas CSV diperlihatkan setelah dibuka di spreadsheet, bukan sebagai tangkapan layar proses unduh.
+\item Simulasi dijalankan oleh koordinator dengan akun uji dan akun demo pada data produksi bersama, sehingga bukan pengujian oleh pengguna independen. Data uji diturunkan dari katalog setelah simulasi (WEEK15\_09). Sembilan tangkapan layar bernama WEEK15\_01 sampai WEEK15\_09 disimpan pada \texttt{docs/qa/simulasi-week15/}.
+\end{itemize}
+
 \clearpage
 \subsection{Hasil Usability}
 Rata-rata skor kemudahan lima tugas adalah 6,64 dari 7 (25 penilaian dari 5 penguji). Rata-rata \emph{System Usability Scale} (SUS) adalah 70,0 dari 100, dengan rentang 47,5--87,5. SUS dihitung dari 10 butir per penguji dengan penskoran terbalik pada butir genap. Masukan positif mencakup kalender, filter event, serta poster. Saran penguji mencakup penyempurnaan tampilan UI dan dasbor untuk seluruh peran.
@@ -642,7 +668,7 @@ Isian terstruktur menyatakan semua tugas selesai tanpa bantuan. Catatan pendampi
 \end{itemize}
 \subsection{Verifikasi yang Masih Diperlukan}
 \begin{itemize}
-\item Alur tulis pengajuan--moderasi--katalog--takedown telah terverifikasi langsung pada URL produksi utama \url{https://eventku-ukwms.vercel.app} (UAT-03, \texttt{docs/qa/uat-03/}), dan siklus RSVP--pembatalan telah diverifikasi pada produksi (Bukti BK-15). URL yang digunakan oleh penguji formulir P01--P05 serta nama penguji UAT-03 masih tercatat sebagai catatan kelengkapan administrasi.
+\item Alur tulis pengajuan--moderasi--katalog--takedown telah terverifikasi langsung pada URL produksi utama \url{https://eventku-ukwms.vercel.app} (UAT-03, \texttt{docs/qa/uat-03/}), dan siklus RSVP--pembatalan telah diverifikasi pada produksi (Bukti BK-15) serta disimulasikan end-to-end oleh koordinator pada 5 Desember 2026 (Bagian~\ref{sec:sim15}). URL yang digunakan oleh penguji formulir P01--P05 serta nama penguji UAT-03 masih tercatat sebagai catatan kelengkapan administrasi.
 \item Pencadangan basis data produksi (NFR-REL-02): Neon \emph{Point-in-Time Restore} aktif pada branch \texttt{production} (jangkauan 6 jam pada paket gratis) dan telah dilengkapi workflow backup harian otomatis \texttt{.github/workflows/db-backup.yml} (\texttt{pg\_dump | gzip -9} tiap 02.00 WIB, retensi 30 hari, aktif setelah \texttt{secrets.DATABASE\_URL} diisi di repositori).
 \item Fitur demo di halaman login dilengkapi \emph{feature flag} \texttt{VITE\_SHOW\_DEMO\_ACCOUNTS} agar dapat dinonaktifkan lewat variabel lingkungan pada rilis operasional penuh. Verifikasi layanan 100 pengguna bersamaan (NFR-PERF-03 / DEF-02) dan pemantauan ketersediaan jangka panjang (NFR-REL-01) dicatat sebagai tindak lanjut pascarilis.
 \item Fitur Should/Could (favorit, ulasan, pengingat, email) pada skrip UAT terpisah; sebagian sudah tercakup pada uji kontrak (\texttt{frontend-contract.test.js}) dan uji demo E2E.
