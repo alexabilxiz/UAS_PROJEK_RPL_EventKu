@@ -118,6 +118,13 @@ describe('Alur event end-to-end', () => {
     expect((await fe.eventService.listEvents({ category: 'bukan-uuid' })).total).toBe(0);
   });
 
+  test('catalog keeps its filtered total when a page is beyond the results', async () => {
+    const visible = await fe.eventService.listEvents({ q: 'Seminar Karier', page: 1 });
+    const beyond = await fe.eventService.listEvents({ q: 'Seminar Karier', page: 100, limit: 1 });
+    expect(visible.total).toBeGreaterThan(0);
+    expect(beyond).toEqual({ data: [], total: visible.total, page: 100 });
+  });
+
   test('penyelenggara dan admin mendapat notifikasi/riwayat moderasi', async () => {
     const notices = await fe.workspaceService.notifications({ ...session(organizer), page: 1 });
     expect(notices.data[0]).toMatchObject({ eventId, status: 'disetujui', isRead: false });
