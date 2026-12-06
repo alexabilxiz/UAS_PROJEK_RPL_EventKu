@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const device = process.env.EVENTKU_BROWSER || 'Desktop Chrome';
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -12,7 +14,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [{ name: devices[device].defaultBrowserType, use: { ...devices[device] } }],
   webServer: {
     command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
     url: 'http://127.0.0.1:4173',
