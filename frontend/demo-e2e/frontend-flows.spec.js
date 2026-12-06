@@ -94,9 +94,12 @@ for (const width of [360, 1440]) {
       await page.goto('/akun/pengaturan');
       await page.getByLabel('Nama lengkap').fill(' ');
       await page.getByRole('button', { name: 'Simpan profil' }).click();
-      await expect(page.getByRole('alert')).toBeVisible();
+      await expect(page.getByRole('alert').filter({ hasText: 'Isi nama lengkap.' })).toBeVisible();
+      await page.locator('#current-password').fill(demoPassword);
+      await page.locator('#new-password').fill('x');
+      await page.locator('#confirm-new-password').fill('x');
       await page.getByRole('button', { name: 'Simpan kata sandi baru' }).click();
-      await expect(page.getByRole('alert').last()).toBeVisible();
+      await expect(page.getByRole('alert').filter({ hasText: 'Kata sandi baru harus 8 sampai 128 karakter.' })).toBeVisible();
       await expectNoHorizontalScroll(page);
 
       await page.goto('/events/demo-event-1');
@@ -119,6 +122,7 @@ for (const width of [360, 1440]) {
       await expectNoHorizontalScroll(page);
 
       await page.goto('/mahasiswa/ulasan/demo-event-selesai');
+      await page.getByLabel('Rating').selectOption('5');
       await page.getByLabel('Ulasan').fill(' ');
       await expect(page.getByRole('button', { name: 'Simpan ulasan' })).toBeDisabled();
       await expectNoHorizontalScroll(page);
