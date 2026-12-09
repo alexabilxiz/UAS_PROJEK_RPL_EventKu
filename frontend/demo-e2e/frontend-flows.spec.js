@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
 
 const demoPassword = 'EventKuDemo123!';
 const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/060AAAAASUVORK5CYII=', 'base64');
@@ -17,6 +18,173 @@ function wibTime(instant) {
 
 function row(page, title) {
   return page.getByRole('listitem').filter({ hasText: title });
+}
+
+async function expectNoHorizontalScroll(page) {
+  const { scrollWidth, width } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    width: window.innerWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(width);
+}
+
+for (const width of [360, 1440]) {
+  test.describe(`TC-25 at ${width}px`, () => {
+    test.use({ viewport: { width, height: 900 }, actionTimeout: 10_000 });
+
+    test('public search, sign-in, registration and account recovery validate input', async ({ page }) => {
+      await page.goto('/events');
+      await page.getByRole('checkbox', { name: 'Gunakan rentang tanggal' }).check();
+      await page.getByRole('button', { name: 'Cari Event' }).click();
+      expect(await page.getByLabel('Dari tanggal').evaluate(field => field.validity.valueMissing)).toBe(true);
+      await expect(page).toHaveURL(/\/events$/);
+      await expectNoHorizontalScroll(page);
+      await page.getByRole('checkbox', { name: 'Gunakan rentang tanggal' }).uncheck();
+      await page.getByLabel('Cari event').fill('Workshop Desain Produk');
+      await page.getByRole('button', { name: 'Cari Event' }).click();
+      const result = page.getByRole('article').filter({
+        has: page.getByRole('heading', { name: 'Workshop Desain Produk' }),
+      });
+      await result.getByRole('link', { name: 'Lihat detail' }).click();
+      await expect(page.getByRole('heading', { name: 'Workshop Desain Produk' })).toBeVisible();
+      await expectNoHorizontalScroll(page);
+
+      await page.goto('/login');
+      await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+      await expect(page.getByLabel('Email')).toHaveAttribute('aria-invalid', 'true');
+      await expectNoHorizontalScroll(page);
+      await page.goto('/register');
+      await page.getByRole('button', { name: 'Buat akun' }).click();
+      await expect(page.getByLabel('Nama lengkap')).toHaveAttribute('aria-invalid', 'true');
+      await page.getByLabel('Peran akun').selectOption('penyelenggara');
+      await page.getByRole('button', { name: 'Buat akun' }).click();
+      await expect(page.getByLabel('ID organisasi')).toHaveAttribute('aria-invalid', 'true');
+      await expectNoHorizontalScroll(page);
+
+      const email = `validasi-${randomUUID()}@demo.test`;
+      await page.getByLabel('Peran akun').selectOption('mahasiswa');
+      await page.getByLabel('Nama lengkap').fill('Akun Validasi');
+      await page.getByLabel('Email').fill(email);
+      await page.locator('#password').fill(demoPassword);
+      await page.locator('#confirmPassword').fill(demoPassword);
+      await page.getByRole('button', { name: 'Buat akun' }).click();
+      await expect(page).toHaveURL(/\/login$/);
+      await page.goto('/bantuan-akun');
+      await page.getByRole('button', { name: 'Kirim tautan pemulihan' }).click();
+      expect(await page.getByLabel('Email').evaluate(field => field.validity.valueMissing)).toBe(true);
+      await expectNoHorizontalScroll(page);
+      await page.getByLabel('Email').fill(email);
+      await page.getByRole('button', { name: 'Kirim tautan pemulihan' }).click();
+      await page.getByRole('link', { name: 'Buka tautan pemulihan demo' }).click();
+      await page.locator('#reset-password').fill('x');
+      await page.locator('#reset-confirm').fill('x');
+      await page.getByRole('button', { name: 'Atur ulang kata sandi' }).click();
+      await expect(page.getByRole('alert')).toBeVisible();
+      await expectNoHorizontalScroll(page);
+      const newPassword = randomUUID();
+      await page.locator('#reset-password').fill(newPassword);
+      await page.locator('#reset-confirm').fill(newPassword);
+      await page.getByRole('button', { name: 'Atur ulang kata sandi' }).click();
+      await expect(page.getByRole('status')).toHaveText('Kata sandi berhasil diatur ulang.');
+      await login(page, email, newPassword);
+    });
+
+    test('student forms, profile and registration work without horizontal scroll', async ({ page }) => {
+      await login(page, 'mahasiswa@demo.test');
+      await page.goto('/akun/pengaturan');
+      await page.getByLabel('Nama lengkap').fill(' ');
+      await page.getByRole('button', { name: 'Simpan profil' }).click();
+      await expect(page.getByRole('alert').filter({ hasText: 'Isi nama lengkap.' })).toBeVisible();
+      await page.locator('#current-password').fill(demoPassword);
+      await page.locator('#new-password').fill('x');
+      await page.locator('#confirm-new-password').fill('x');
+      await page.getByRole('button', { name: 'Simpan kata sandi baru' }).click();
+      await expect(page.getByRole('alert').filter({ hasText: 'Kata sandi baru harus 8 sampai 128 karakter.' })).toBeVisible();
+      await expectNoHorizontalScroll(page);
+
+      await page.goto('/events/demo-event-1');
+      await page.getByRole('button', { name: 'Daftar Event', exact: true }).click();
+      await expect(page.getByText('Pendaftaran berhasil.', { exact: true })).toBeVisible();
+      await expectNoHorizontalScroll(page);
+      await page.goto('/mahasiswa/pendaftaran');
+      const registration = row(page, 'Workshop Desain Produk');
+      await registration.getByRole('button', { name: /Batalkan/ }).click();
+      await registration.getByRole('button', { name: /Ya, batalkan/ }).click();
+      await expect(page.getByText(/Pendaftaran berhasil dibatalkan/)).toBeVisible();
+      await expectNoHorizontalScroll(page);
+
+      await page.goto('/mahasiswa/minat');
+      await expect(page.getByRole('checkbox', { name: 'Workshop' })).toBeVisible();
+      await page.getByRole('button', { name: 'Simpan minat' }).click();
+      await expect(page.getByRole('status')).toHaveText('Kategori minat disimpan.');
+      await page.getByRole('button', { name: 'Simpan preferensi email' }).click();
+      await expect(page.getByRole('status')).toHaveText('Preferensi email disimpan.');
+      await expectNoHorizontalScroll(page);
+
+      await page.goto('/mahasiswa/ulasan/demo-event-selesai');
+      await page.getByLabel('Rating').selectOption('5');
+      await page.getByLabel('Ulasan').fill(' ');
+      await expect(page.getByRole('button', { name: 'Simpan ulasan' })).toBeDisabled();
+      await expectNoHorizontalScroll(page);
+    });
+
+    test('organizer submission, draft, editing and admin forms validate input', async ({ page }) => {
+      await login(page, 'penyelenggara@demo.test');
+      await page.goto('/penyelenggara/event/ajukan');
+      const submit = page.getByRole('button', { name: 'Ajukan event', exact: true });
+      await submit.click();
+      await expect(page.getByLabel('Judul event')).toHaveAttribute('aria-invalid', 'true');
+      await expectNoHorizontalScroll(page);
+      const title = `Validasi responsif ${width}`;
+      const start = Date.now() + 12 * 60 * 60_000;
+      await page.getByLabel('Judul event').fill(title);
+      await page.getByLabel('Deskripsi').fill('Kegiatan pengujian formulir pada dua lebar layar.');
+      await page.getByLabel('Kategori', { exact: true }).selectOption('workshop');
+      await page.getByLabel('Mulai (WIB)').fill(wibTime(start));
+      await page.getByLabel('Selesai (WIB)').fill(wibTime(start + 7_200_000));
+      await page.getByLabel('Lokasi atau tautan').fill('Aula kampus');
+      await page.getByLabel('Kuota peserta').fill('8');
+      await page.getByLabel('URL poster').fill('https://example.test/poster.png');
+      await page.getByRole('button', { name: 'Simpan draft' }).click();
+      await expect(page.getByRole('heading', { name: 'Draft tersimpan' })).toBeVisible();
+      await expectNoHorizontalScroll(page);
+      await page.getByRole('button', { name: 'Lanjutkan pengajuan' }).click();
+      await expect(page.getByRole('heading', { name: 'Menunggu Moderasi' })).toBeVisible();
+
+      await page.goto('/penyelenggara/event/demo-event-1/kelola');
+      await page.getByRole('button', { name: 'Edit event' }).click();
+      await page.getByLabel('Judul event').clear();
+      await page.getByRole('button', { name: 'Simpan perubahan event' }).click();
+      await expect(page.getByLabel('Judul event')).toHaveAttribute('aria-invalid', 'true');
+      await expectNoHorizontalScroll(page);
+      await page.getByRole('button', { name: 'Keluar', exact: true }).click();
+
+      await login(page, 'admin@demo.test');
+      await page.goto('/admin/moderasi');
+      const proposal = row(page, title);
+      await proposal.getByRole('button', { name: 'Tolak', exact: true }).click();
+      await expect(proposal.getByRole('button', { name: 'Konfirmasi penolakan' })).toBeDisabled();
+      await expectNoHorizontalScroll(page);
+      await proposal.getByRole('button', { name: 'Batal', exact: true }).click();
+      await proposal.getByRole('button', { name: 'Setujui', exact: true }).click();
+      await proposal.getByRole('button', { name: 'Setujui dan publikasikan' }).click();
+      await expect(proposal).toHaveCount(0);
+
+      await page.goto('/admin/moderasi/tayang');
+      const published = row(page, 'Workshop Desain Produk');
+      await published.getByRole('button', { name: 'Turunkan event' }).click();
+      await published.getByLabel('Alasan penurunan').fill(' ');
+      await expect(published.getByRole('button', { name: 'Konfirmasi penurunan' })).toBeDisabled();
+      await expectNoHorizontalScroll(page);
+
+      await page.goto('/admin/kategori');
+      await expect(page.getByRole('button', { name: 'Tambah kategori' })).toBeDisabled();
+      await row(page, 'Workshop').getByRole('button', { name: /Edit|Ubah/ }).click();
+      await page.getByLabel('Nama kategori').last().fill(' ');
+      await expect(page.getByRole('button', { name: 'Simpan perubahan' })).toBeDisabled();
+      await expectNoHorizontalScroll(page);
+    });
+  });
 }
 
 test('proposal upload, publication, student registration, re-moderation, cancellation and history', async ({ browser, baseURL }) => {

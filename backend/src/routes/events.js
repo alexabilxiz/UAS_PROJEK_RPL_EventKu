@@ -42,11 +42,23 @@ router.get('/', wrap(async (req, res) => {
   if (to) add('e.start_at < ?', new Date(to));
 
   const clause = where.join(' AND ');
-  const total = (await query(`SELECT COUNT(*) AS total FROM events e WHERE ${clause}`, params)).rows[0].total;
   const { rows } = await query(
-    `${EVENT_SELECT} WHERE ${clause} ORDER BY e.start_at ASC, e.id ASC LIMIT ${limit} OFFSET ${offset}`, params,
+    `WITH page_events AS (
+       SELECT e.* FROM events e WHERE ${clause}
+       ORDER BY e.start_at ASC, e.id ASC LIMIT ${limit} OFFSET ${offset}
+     ), totals AS (
+       SELECT COUNT(*) AS total FROM events e WHERE ${clause}
+     )
+     SELECT e.*, c.name AS category_name, o.name AS organization_name, totals.total
+     FROM totals
+     LEFT JOIN page_events e ON TRUE
+     LEFT JOIN categories c ON c.id = e.category_id
+     LEFT JOIN organizations o ON o.id = e.organization_id
+     ORDER BY e.start_at ASC, e.id ASC`, params,
   );
-  res.json({ data: rows.map((row) => serializeEvent(row)), total: Number(total), page });
+  // Totals still yields one row when the requested page has no events.
+  const data = rows[0].id == null ? [] : rows.map((row) => serializeEvent(row));
+  res.json({ data, total: Number(rows[0].total), page });
 }));
 
 router.get('/:eventId', optionalAuth, wrap(async (req, res) => {

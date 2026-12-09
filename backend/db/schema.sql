@@ -66,6 +66,7 @@ CREATE TABLE IF NOT EXISTS events (
   CHECK (reserved_seats >= 0)
 );
 CREATE INDEX IF NOT EXISTS events_status_start_idx ON events(status, start_at);
+CREATE INDEX IF NOT EXISTS events_published_order_idx ON events(start_at, id) WHERE status = 'disetujui';
 CREATE INDEX IF NOT EXISTS events_org_idx ON events(organization_id);
 
 CREATE TABLE IF NOT EXISTS registrations (
