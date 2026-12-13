@@ -1,0 +1,622 @@
+Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Labels,Labels,Labels,Description,Environment,Watchers,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Custom field (Development),Custom field (Issue color),Custom field (Rank),Sprint,Custom field (Start date),Custom field (Story point estimate),Custom field (Team),Custom field (Vulnerability),Comment,Parent,Parent key,Parent summary,Status category,Status category changed
+UTS - Menyusun draf Project Charter dan Justifikasi SDLC,SCRUM-1,10000,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,06/Sep/26 11:02 PM,16/Oct/26 8:45 PM,16/Oct/26 8:45 PM,16/Oct/26 8:45 PM,19/Oct/26 12:00 AM,0,,,,"Ruang lingkup UTS Minggu 1-8: penyusunan draf Project Charter dan dokumen Justifikasi SDLC.
+
+Hasil: tujuan, ruang lingkup, stakeholder dan pembagian peran proyek; perbandingan Waterfall, Iteratif dan Scrum serta adaptasi Scrum untuk perkuliahan.
+
+Kriteria selesai tugas ini: kedua draf dokumen tersedia di repositori dan dapat ditinjau tim. Persetujuan formal dosen dicatat terpisah setelah tersedia.
+
+Bukti artefak:
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/53d40e986b59d2c59e2a7549140b38c1f9c11679|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/53d40e986b59d2c59e2a7549140b38c1f9c11679]
+
+Catatan pencatatan 16 Oktober 2026: item sebelumnya berjudul Task 1 tanpa deskripsi; dirapikan berdasarkan artefak UTS yang tersedia. Tanggal perubahan Jira adalah tanggal pencatatan, bukan tanggal seluruh pekerjaan.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|hzzzzz:,SCRUM Sprint 0,,,,,,,,,Done,16/Oct/26 8:45 PM
+UTS - Mengonsolidasikan draf SRS v2 dan Product Backlog,SCRUM-2,10001,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,06/Sep/26 11:02 PM,16/Oct/26 8:51 PM,16/Oct/26 8:50 PM,16/Oct/26 8:44 PM,19/Oct/26 12:00 AM,0,,,,"Ruang lingkup UTS Minggu 1-8: konsolidasi draf SRS v2.0 dan Product Backlog EventKu.
+
+Hasil yang tersedia: 50 kebutuhan fungsional, 24 kebutuhan nonfungsional, 17 use case; backlog 46 user story dengan 150 poin dan prioritas MoSCoW.
+
+Cakupan tinjauan: konsistensi ID kebutuhan, ketertelusuran story, kapasitas serta jadwal sprint. Backlog v1 dan SRS v2 tetap perlu diselaraskan saat perencanaan implementasi.
+
+Bukti artefak:
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/89eb2905963234ffd29a95c3ec91ba78b273ca7a|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/89eb2905963234ffd29a95c3ec91ba78b273ca7a|smart-link] 
+
+Review draf telah selesai berdasarkan konfirmasi Bambang pada 16 Oktober 2026. Status Done berlaku untuk konsolidasi dokumen UTS.
+
+Catatan pencatatan 16 Oktober 2026: item sebelumnya berjudul Task 2 tanpa deskripsi. Tanggal perubahan Jira menunjukkan pencatatan administrasi saat ini.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|i00007:,SCRUM Sprint 0,,,,,,,,,Done,16/Oct/26 8:44 PM
+UTS - Menyusun Wireframe dan Alur UI,SCRUM-3,10002,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,06/Sep/26 11:02 PM,19/Oct/26 10:20 PM,19/Oct/26 10:19 PM,16/Oct/26 8:44 PM,19/Oct/26 12:00 AM,0,,,,"Ruang lingkup UTS Minggu 7: menyusun wireframe, struktur halaman dan alur navigasi EventKu. PIC: Audrey.
+
+Tinjauan mencakup perpindahan halaman, susunan informasi dan pemetaan alur terhadap kebutuhan SRS. Penyelesaian desain visual high-fidelity dicatat pada SCRUM-5 (UTS - Pembuatan Desain Figma), sehingga hasil visual tidak dihitung sebagai dua pekerjaan terpisah.
+
+Bukti paket UI yang memuat wireframe dan desain:
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/09958544345d03e38e24cdba993c42bf55b1b480|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/09958544345d03e38e24cdba993c42bf55b1b480]
+[https://www.figma.com/design/msefrhl4aO32NFpVU4MRlo/RPL-EventKu--UTS-|https://www.figma.com/design/msefrhl4aO32NFpVU4MRlo/RPL-EventKu--UTS-]
+
+Review draf desain telah selesai berdasarkan konfirmasi Bambang pada 16 Oktober 2026. Status Done berlaku untuk artefak perancangan UTS, bukan implementasi frontend.
+
+Catatan riwayat: item sebelumnya berjudul Task 3, lalu mencakup wireframe dan high-fidelity. Pada 19 Oktober 2026 cakupannya diperjelas menjadi wireframe dan alur UI untuk membedakannya dari SCRUM-5. Perubahan administrasi ini tidak mengganti tanggal pekerjaan asli atau mengubah analisis individu.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|i0000f:,,,,,,,,,,Done,16/Oct/26 8:44 PM
+UTS - Menyusun rancangan skenario uji autentikasi,SCRUM-4,10003,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,06/Sep/26 11:02 PM,19/Oct/26 10:26 PM,19/Oct/26 10:25 PM,16/Oct/26 8:43 PM,19/Oct/26 12:00 AM,0,,,,"Ruang lingkup UTS Minggu 5-7: menyusun rancangan skenario uji autentikasi akun berdasarkan kebutuhan SRS. PIC: Alexa (akun Jira rendangmilo).
+
+Skenario: login dengan kredensial valid, penolakan kredensial salah, serta pembatasan akses fitur terlindungi untuk pengguna yang belum login. Dokumen memuat prasyarat, langkah, data uji dan expected result.
+
+Bukti rancangan QA:
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/78d30d067e2634be99d42ec8d353dbef1ae9b859|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/78d30d067e2634be99d42ec8d353dbef1ae9b859]
+
+Review rancangan skenario uji telah selesai berdasarkan konfirmasi Bambang pada 16 Oktober 2026. Status Done berlaku untuk penyusunan rancangan uji UTS. Eksekusi pengujian aplikasi tetap Not Run pada workbook sampai aplikasi dapat diuji dan actual result dicatat.
+
+Riwayat: item sebelumnya berjudul Subtask 2.1. Pada 19 Oktober 2026 jenisnya diubah menjadi Task mandiri karena rancangan uji autentikasi bukan bagian dari pekerjaan desain Figma SCRUM-5. Nomor SCRUM-4, penanggung jawab, prioritas, status dan tenggat 19 Oktober 2026 dipertahankan. Perubahan ini merapikan pencatatan kelompok dan tidak mengubah refleksi individu.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|i0000n:,,,,,,,,,,Done,16/Oct/26 8:43 PM
+UTS - Pembuatan Desain Figma,SCRUM-5,10004,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,06/Sep/26 11:08 PM,19/Oct/26 6:06 PM,19/Oct/26 6:06 PM,19/Oct/26 5:39 PM,19/Oct/26 12:00 AM,0,security,,,"Ruang lingkup UTS sampai Minggu 8: pembuatan desain antarmuka EventKu menggunakan Figma.
+
+Penanggung jawab: Audrey. Artefak pekerjaan berupa desain halaman dan antarmuka high-fidelity EventKu pada dokumen Figma serta dokumentasi UI.
+
+Bukti artefak:
+[https://www.figma.com/design/msefrhl4aO32NFpVU4MRlo/RPL-EventKu--UTS-|https://www.figma.com/design/msefrhl4aO32NFpVU4MRlo/RPL-EventKu--UTS-]
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/09958544345d03e38e24cdba993c42bf55b1b480|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/09958544345d03e38e24cdba993c42bf55b1b480]
+
+Status Done mencatat penyelesaian artefak desain UTS yang telah direview. Implementasi fitur aplikasi dan eksekusi pengujian aplikasi merupakan pekerjaan tersendiri.
+
+Tenggat pengumpulan UTS: 19 Oktober 2026.
+
+Catatan penyesuaian 19 Oktober 2026: ruang lingkup SCRUM-5 ditetapkan oleh Bambang menjadi UTS - Pembuatan Desain Figma; deskripsi diselaraskan dengan judul tersebut.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|i0000v:,,,,,,,,,,Done,19/Oct/26 5:39 PM
+"UTS - Menyusun draf arsitektur, ERD dan desain modular",SCRUM-6,10005,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,08/Sep/26 11:06 AM,16/Oct/26 8:50 PM,16/Oct/26 9:23 PM,16/Oct/26 8:41 PM,19/Oct/26 12:00 AM,0,,,,"Ruang lingkup UTS Minggu 5-7: penyusunan draf ERD awal dan final, arsitektur modular, class diagram Auth/Event/Pendaftaran/Notifikasi, MVC dan alur frontend, Repository/Observer, kontrak API awal serta algoritma pencarian dan filter.
+
+Hasil: 12 materi Lucidchart serta dokumen arsitektur dan design pattern. Dokumen revisi yang diselaraskan dengan SRS menjadi acuan implementasi.
+
+Bukti artefak:
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/3335c379c7e3749b07a9053d4fdb41adefecca5c|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/3335c379c7e3749b07a9053d4fdb41adefecca5c|smart-link] 
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/6be29cb3f5501b5a5d37ef284735be488d700c82|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/6be29cb3f5501b5a5d37ef284735be488d700c82|smart-link] 
+[https://lucid.app/lucidchart/eade4b94-4f0b-4ff1-9576-4063f45cfbfb/view?invitationId=inv_144411dc-3a44-4e55-8ed9-8ea69347d77b&page=index|https://lucid.app/lucidchart/eade4b94-4f0b-4ff1-9576-4063f45cfbfb/view?invitationId=inv_144411dc-3a44-4e55-8ed9-8ea69347d77b&page=index]
+
+Review telah selesai berdasarkan konfirmasi Bambang pada 16 Oktober 2026. Status Done berlaku untuk penyusunan rancangan UTS ini; implementasi aplikasi dijadwalkan setelah UTS.
+
+Catatan pencatatan 16 Oktober 2026: item sebelumnya berjudul test tanpa deskripsi; dirapikan menjadi tugas artefak UTS Bambang. Tanggal perubahan Jira menunjukkan pencatatan administrasi saat ini.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|hzzzzr:,SCRUM Sprint 1,,,,,,,,,Done,16/Oct/26 8:41 PM
+Sprint 1 — Fondasi Sistem & Autentikasi,SCRUM-7,10038,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,10/Nov/26 2:41 AM,24/Nov/26 11:12 AM,25/Nov/26 9:52 AM,24/Nov/26 11:12 AM,,0,,,,"Setup repository, konfigurasi database, serta pembuatan API & halaman Register/Login.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|i00012:,SCRUM Sprint 1,,,,,,,,,Done,24/Nov/26 11:12 AM
+Sprint 2 — Pengembangan Fitur Utama EventKu,SCRUM-8,10039,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,10/Nov/26 2:41 AM,24/Nov/26 11:12 AM,24/Nov/26 9:43 AM,24/Nov/26 11:12 AM,,0,,,,"Pengembangan halaman listing event, pencarian/filter, form pengajuan event, dan pendaftaran/RSVP
+
+RINCIAN REALISASI FRONTEND BAMBANG — pembaruan 15 November 2026
+
+Minggu 9–11 (fondasi pendukung):
+
+* Setup React/Vite, Tailwind CSS, routing, komponen dasar, dan konfigurasi API.
+* Halaman login/register, validasi input, AuthContext, pemulihan sesi, logout, dan pembatasan navigasi berdasarkan peran.
+* Client API Auth tersedia; pengujian dilakukan dengan fixture kontrak API.
+
+Minggu 12 (fitur utama Sprint 2):
+
+* Katalog dan detail event publik, pencarian, filter kategori/penyelenggara/tanggal WIB, dan pagination.
+* Form pengajuan event untuk penyelenggara terverifikasi, simpan draft, dan kirim moderasi.
+* RSVP mahasiswa UKWMS terverifikasi, daftar pendaftaran, pembatalan, dan riwayat.
+
+Tindak lanjut Minggu 13:
+
+* Kalender event bulanan di /events/calendar: navigasi bulan, Hari ini, agenda per tanggal WIB, dan tampilan desktop/ponsel.
+* Pilihan bulan/tanggal tersimpan di URL; tautan detail dan kembali ke kalender mempertahankan pilihan.
+* Perbaikan deteksi RSVP aktif pada halaman kedua dan seterusnya agar pengguna tidak ditawari mendaftar ulang.
+
+Bukti kode:
+Perubahan sampai Minggu 13 sudah di-push dan digabung ke main pada 14 November 2026.
+Commit: [https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|smart-link] 
+Branch fitur: [https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/feature/bambang-week13|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/feature/bambang-week13|smart-link] 
+
+Dokumentasi dan screenshot:
+Minggu 9–11: [https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week9-11|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week9-11|smart-link] 
+Minggu 12: [https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12|smart-link] 
+Minggu 13: [https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week13|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week13|smart-link] 
+
+Hasil verifikasi frontend:
+
+* Build produksi berhasil; 71 tes unit lulus.
+* 25 skenario browser Auth/Event dan 7 skenario kalender/regresi lulus.
+* Demo lokal berhasil membaca 10 event, membuka detail, dan kembali ke kalender tanpa error JavaScript.
+
+CATATAN INTEGRASI:
+Hasil di atas menggunakan fixture kontrak dan API demo lokal. Integrasi end-to-end dengan API/database asli Audrey masih perlu diuji saat server tersedia, termasuk kecocokan DTO, otorisasi, dan konsistensi kuota. Hasil ini belum menyatakan backend, QA/UAT, atau feature-freeze kelompok selesai.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|i0001g:,SCRUM Sprint 1,,,,,,,,,Done,24/Nov/26 11:12 AM
+"Sprint 3 — Integrasi, Pengujian & Perbaikan",SCRUM-9,10040,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,10/Nov/26 2:41 AM,04/Dec/26 10:39 PM,24/Nov/26 9:45 AM,04/Dec/26 10:39 PM,,0,,,,"Integrasi end-to-end, pengembangan fitur notifikasi, QA testing, dan bug fixing lintas modul.",,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,,,,,,,,{},,0|i0001m:,SCRUM Sprint 1,,,,,,,,,Done,04/Dec/26 10:39 PM
+[M9–10] Setup React/Tailwind dan UI login-register,SCRUM-10,10041,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,15/Nov/26 7:54 AM,15/Nov/26 7:56 AM,15/Nov/26 7:56 AM,15/Nov/26 7:56 AM,,0,,,,"*Penanggung jawab:* Bambang Herlambang
+*Target:* Minggu 9–10
+
+*Kriteria selesai*
+Project Vite/React dan Tailwind dapat dijalankan dan dibuild; routing dan komponen reusable tersedia; login/register responsif dengan validasi, loading, dan pesan error.
+
+*Realisasi / status bukti*
+Implementasi frontend tersedia di main; pengujian UI Auth desktop dan 360 px lulus.
+
+*Bukti kode dan dokumentasi*
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week9-11|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week9-11|smart-link] 
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|smart-link] 
+
+Dicatat di Jira pada 15 November 2026 berdasarkan artefak dan pengujian yang sudah tersedia; bukan klaim waktu pengerjaan atau pengujian backend historis.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i0001z:,SCRUM Sprint 1,,,,,,10039,SCRUM-8,Sprint 2 — Pengembangan Fitur Utama EventKu,Done,15/Nov/26 7:56 AM
+"[M11] Client API Auth, sesi, dan pembatasan akses",SCRUM-11,10042,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,15/Nov/26 7:55 AM,15/Nov/26 7:58 AM,15/Nov/26 7:57 AM,15/Nov/26 7:58 AM,,0,,,,"*Penanggung jawab:* Bambang Herlambang
+*Target:* Minggu 11
+
+*Kriteria selesai*
+Client register/login/me memakai kontrak API; sesi dipulihkan melalui /auth/me; logout menghapus token; navigasi sesuai profil/peran API.
+
+*Realisasi / status bukti*
+Client dan tes kontrak frontend tersedia. Integrasi dengan server Auth asli dipantau pada subtugas integrasi terpisah.
+
+*Bukti kode dan dokumentasi*
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week9-11|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week9-11|smart-link] 
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|smart-link] 
+
+Dicatat di Jira pada 15 November 2026 berdasarkan artefak dan pengujian yang sudah tersedia; bukan klaim waktu pengerjaan atau pengujian backend historis.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i00024:,SCRUM Sprint 1,,,,,,10039,SCRUM-8,Sprint 2 — Pengembangan Fitur Utama EventKu,Done,15/Nov/26 7:58 AM
+"[M12] Katalog, detail, pencarian dan filter event",SCRUM-12,10043,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,15/Nov/26 7:55 AM,15/Nov/26 7:59 AM,15/Nov/26 7:58 AM,15/Nov/26 7:59 AM,,0,,,,"*Penanggung jawab:* Bambang Herlambang
+*Target:* Minggu 12
+
+*Kriteria selesai*
+Katalog/detail publik menampilkan event disetujui; pencarian, kategori, penyelenggara, tanggal/rentang WIB, dan pagination bekerja; filter tersimpan di URL.
+
+*Realisasi / status bukti*
+Implementasi dan pengujian browser dengan fixture kontrak API tersedia; tampilan ponsel 360 px lulus.
+
+*Bukti kode dan dokumentasi*
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12]
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0]
+
+Dicatat di Jira pada 15 November 2026 berdasarkan artefak dan pengujian yang sudah tersedia; bukan klaim waktu pengerjaan atau pengujian backend historis.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i0002g:,SCRUM Sprint 1,,,,,,10039,SCRUM-8,Sprint 2 — Pengembangan Fitur Utama EventKu,Done,15/Nov/26 7:59 AM
+[M12] Form pengajuan event dan simpan draft,SCRUM-13,10044,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,15/Nov/26 7:55 AM,15/Nov/26 8:00 AM,15/Nov/26 7:59 AM,15/Nov/26 8:00 AM,,0,,,,"*Penanggung jawab:* Bambang Herlambang
+*Target:* Minggu 12
+
+*Kriteria selesai*
+Penyelenggara terverifikasi dapat mengisi dan memvalidasi form, menyimpan draft, lalu mengirim moderasi; retry pengajuan tidak membuat draft kedua; akses peran lain dibatasi.
+
+*Realisasi / status bukti*
+Alur form, draft dan submit lulus pengujian frontend dengan fixture kontrak API.
+
+*Bukti kode dan dokumentasi*
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12|smart-link] 
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|smart-link] 
+
+Dicatat di Jira pada 15 November 2026 berdasarkan artefak dan pengujian yang sudah tersedia; bukan klaim waktu pengerjaan atau pengujian backend historis.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i0002k:,SCRUM Sprint 1,,,,,,10039,SCRUM-8,Sprint 2 — Pengembangan Fitur Utama EventKu,Done,15/Nov/26 8:00 AM
+"[M12] RSVP, pembatalan dan riwayat mahasiswa",SCRUM-14,10045,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,15/Nov/26 7:55 AM,15/Nov/26 8:00 AM,15/Nov/26 8:00 AM,15/Nov/26 8:00 AM,,0,,,,"*Penanggung jawab:* Bambang Herlambang
+*Target:* Minggu 12
+
+*Kriteria selesai*
+Mahasiswa UKWMS terverifikasi dapat RSVP; daftar mendatang/riwayat dan pembatalan tersedia; konflik/kuota dan error API ditampilkan; mahasiswa tanpa verifikasi dibatasi.
+
+*Realisasi / status bukti*
+Alur RSVP dan pembatalan lulus pengujian frontend dengan fixture kontrak API.
+
+*Bukti kode dan dokumentasi*
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week12|smart-link] 
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|smart-link] 
+
+Dicatat di Jira pada 15 November 2026 berdasarkan artefak dan pengujian yang sudah tersedia; bukan klaim waktu pengerjaan atau pengujian backend historis.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i0002v:,SCRUM Sprint 1,,,,,,10039,SCRUM-8,Sprint 2 — Pengembangan Fitur Utama EventKu,Done,15/Nov/26 8:00 AM
+[M13] Kalender bulanan dan perbaikan bug UI Sprint 2,SCRUM-15,10046,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,15/Nov/26 7:55 AM,15/Nov/26 8:01 AM,15/Nov/26 8:00 AM,15/Nov/26 8:01 AM,,0,,,,"*Penanggung jawab:* Bambang Herlambang
+*Target:* Minggu 13
+
+*Kriteria selesai*
+Kalender memakai WIB, navigasi bulan/Hari ini, agenda tanggal dan semua halaman event; detail/kembali mempertahankan pilihan; responsif dan keyboard bekerja; RSVP di halaman kedua terdeteksi.
+
+*Realisasi / status bukti*
+Commit f187be0 sudah masuk main; 7 skenario kalender/regresi lulus. Build berhasil; total suite unit frontend 71 tes lulus.
+
+*Bukti kode dan dokumentasi*
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week13|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week13|smart-link] 
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|smart-link] 
+
+Dicatat di Jira pada 15 November 2026 berdasarkan artefak dan pengujian yang sudah tersedia; bukan klaim waktu pengerjaan atau pengujian backend historis.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i0002y:,SCRUM Sprint 1,,,,,,10039,SCRUM-8,Sprint 2 — Pengembangan Fitur Utama EventKu,Done,15/Nov/26 8:01 AM
+[M11–13] Uji integrasi frontend dengan API asli Audrey,SCRUM-16,10047,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,15/Nov/26 7:55 AM,25/Nov/26 11:33 AM,25/Nov/26 11:32 AM,25/Nov/26 11:33 AM,,0,,,,"*Penanggung jawab:* Bambang Herlambang
+*Target:* Minggu 11–13
+
+*Kriteria selesai*
+URL API dan akun uji tersedia; jalankan register/login/me, katalog/detail, draft/submit, RSVP, pembatalan dan riwayat dengan server/database asli; cocokkan DTO, CORS/HTTPS, otorisasi, verifikasi serta kuota; catat hasil dan bukti aktual.
+
+*Realisasi / status bukti*
+BELUM DIUJI terhadap backend asli. Menunggu URL API Auth/Event, konfigurasi dan akun uji dari Audrey. Fixture dan demo lokal bukan bukti integrasi end-to-end. Tetap To Do sampai prasyarat tersedia dan pengujian aktual dimulai.
+
+*Bukti kode dan dokumentasi*
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week13|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week13|smart-link] 
+[https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/f187be0cb9209d32316df192da715899f536dbf0|smart-link] 
+
+Dicatat di Jira pada 15 November 2026 berdasarkan artefak dan pengujian yang sudah tersedia; bukan klaim waktu pengerjaan atau pengujian backend historis.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i00038:,SCRUM Sprint 1,,,,,"25/Nov/26 11:32 AM;712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3;Uji integrasi end-to-end Frontend (Vite/React) <-> Backend asli Audrey (Express) <-> PostgreSQL 18.1 asli (tanpa demo mode dan tanpa mock) telah dijalankan dan lulus 6/6 skenario (0 browser JS error) pada commit 05b87b5: (1) db:migrate & db:seed PG 18.1; (2) uji konkurensi FR-RSV-06 8 mahasiswa paralel berebut 1 kursi -> 201=1, 409=7, DB reserved_seats=1/1; (3) alur BUG-02 registrasi penyelenggara pending -> 403 -> verifikasi admin di /admin/pengguna (termasuk perbaikan bug status pending di workspaceService.js & urutan pending di admin.js); (4) upload poster PNG nyata, ajukan moderasi, setujui admin, cek katalog & 360px mobile overflow, kalender Terdaftar; (5) RSVP/batal/re-RSVP & unduh CSV peserta; (6) alur BUG-01 logout -> POST /api/v1/auth/logout -> replay token lama 401. Bukti terminal tertanam sebagai Bukti QA-03 di docs/reports/EventKu_Laporan_Akhir_Kelompok_IV.pdf.",10039,SCRUM-8,Sprint 2 — Pengembangan Fitur Utama EventKu,Done,25/Nov/26 11:33 AM
+[M14] Perbaikan UI frontend dan verifikasi demo lokal,SCRUM-17,10048,Subtask,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,24/Nov/26 9:45 AM,24/Nov/26 9:47 AM,24/Nov/26 10:01 AM,24/Nov/26 9:47 AM,,0,,,,,,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i0003a:,SCRUM Sprint 1,,,,,"24/Nov/26 9:47 AM;712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3;Implementasi frontend Minggu 14 dan verifikasi demo lokal selesai. Perbaikan mencakup pemulihan status RSVP saat respons API tidak pasti, akses Daftar dari navigasi ponsel, dan tata letak tombol pengajuan pada mobile dan desktop. Build produksi berhasil. 71 tes unit dan 40 tes browser lulus, termasuk 4 skenario demo end-to-end.
+
+Commit yang sudah masuk main: [https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/073e7a47f7ff0b133c53c3442cb7521f314482b1|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/commit/073e7a47f7ff0b133c53c3442cb7521f314482b1]
+Bukti Minggu 14: [https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/073e7a47f7ff0b133c53c3442cb7521f314482b1/docs/implementation/bambang/week14|https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/073e7a47f7ff0b133c53c3442cb7521f314482b1/docs/implementation/bambang/week14]
+
+Integrasi API tim masih tercatat di SCRUM-16. QA/UAT resmi masih menunggu validasi tim.",10040,SCRUM-9,"Sprint 3 — Integrasi, Pengujian & Perbaikan",Done,24/Nov/26 9:47 AM
+US-01 Registrasi akun mahasiswa/penyelenggara,SCRUM-81,10141,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Autentikasi,Must,Sprint-1,"Sebagai calon pengguna, saya ingin mendaftar akun sebagai mahasiswa atau penyelenggara agar dapat memakai fitur EventKu.
+
+Kriteria Penerimaan:
+Registrasi sukses dengan email unik dan kata sandi >= 8 karakter; email duplikat ditolak dengan pesan jelas.
+
+Kebutuhan SRS: FR-AUTH-01, 02
+PIC Utama: Audrey, Bambang
+ID Backlog: US-01",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0003i:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-02 Login dan logout,SCRUM-82,10142,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Autentikasi,Must,Sprint-1,"Sebagai pengguna terdaftar, saya ingin login dan logout agar akun saya aman.
+
+Kriteria Penerimaan:
+Login valid mengembalikan token; kredensial salah ditolak; logout menghapus sesi.
+
+Kebutuhan SRS: FR-AUTH-03
+PIC Utama: Audrey, Bambang
+ID Backlog: US-02",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0003x:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-03 Pembatasan akses berbasis peran,SCRUM-83,10143,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Autentikasi,Must,Sprint-1,"Sebagai sistem, saya ingin membatasi akses fitur berdasarkan peran agar data tiap peran terlindungi.
+
+Kriteria Penerimaan:
+Endpoint khusus peran mengembalikan 403 untuk peran lain; menu UI menyesuaikan peran.
+
+Kebutuhan SRS: FR-AUTH-04
+PIC Utama: Audrey
+ID Backlog: US-03",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i00044:,,,5.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-04 Verifikasi akun penyelenggara oleh admin,SCRUM-84,10144,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Autentikasi,Must,Sprint-1,"Sebagai admin, saya ingin memverifikasi akun penyelenggara agar hanya organisasi sah yang dapat mengajukan event.
+
+Kriteria Penerimaan:
+Penyelenggara belum terverifikasi tidak dapat mengajukan event; admin dapat memverifikasi/menolak.
+
+Kebutuhan SRS: FR-AUTH-05
+PIC Utama: Audrey
+ID Backlog: US-04",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0004i:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-05 Ubah profil dan kata sandi,SCRUM-85,10145,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Autentikasi,Buffer,Should,"Sebagai pengguna, saya ingin mengubah profil dan kata sandi agar data saya tetap mutakhir.
+
+Kriteria Penerimaan:
+Perubahan profil tersimpan; ganti kata sandi memerlukan kata sandi lama.
+
+Kebutuhan SRS: FR-AUTH-06
+PIC Utama: Audrey
+ID Backlog: US-05",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0004o:,,,2.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-06 Reset kata sandi via email,SCRUM-86,10146,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Autentikasi,Buffer,Should,"Sebagai pengguna, saya ingin mereset kata sandi lewat email agar dapat masuk kembali bila lupa.
+
+Kriteria Penerimaan:
+Tautan reset terkirim dan kedaluwarsa dalam waktu terbatas.
+
+Kebutuhan SRS: FR-AUTH-07
+PIC Utama: Audrey
+ID Backlog: US-06",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i00051:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-07 Ajukan event,SCRUM-87,10147,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:00 AM,,25/Nov/26 10:00 AM,,0,Event,Must,Sprint-2,"Sebagai penyelenggara, saya ingin mengajukan event (judul, deskripsi, kategori, waktu, lokasi/tautan, poster, kuota) agar event saya dapat dipublikasikan.
+
+Kriteria Penerimaan:
+Event tersimpan berstatus Menunggu Moderasi; muncul di antrean admin.
+
+Kebutuhan SRS: FR-EVT-01, 04
+PIC Utama: Audrey, Bambang
+ID Backlog: US-07",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i00056:,,,5.0,,,,,,,Done,25/Nov/26 10:00 AM
+"US-08 Draft, edit, dan batalkan event",SCRUM-88,10148,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:00 AM,,25/Nov/26 10:00 AM,,0,Event,Must,Sprint-2,"Sebagai penyelenggara, saya ingin menyimpan draft, mengedit, dan membatalkan event milik saya agar dapat mengelola event.
+
+Kriteria Penerimaan:
+Hanya pemilik yang dapat mengubah; status mengikuti aturan transisi.
+
+Kebutuhan SRS: FR-EVT-03, 04, 05
+PIC Utama: Audrey, Bambang
+ID Backlog: US-08",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0005i:,,,5.0,,,,,,,Done,25/Nov/26 10:00 AM
+US-09 Validasi data event dan poster,SCRUM-89,10149,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Event,Must,Sprint-1,"Sebagai sistem, saya ingin memvalidasi data event dan poster agar data yang tayang berkualitas.
+
+Kriteria Penerimaan:
+Tanggal lampau, kuota <= 0, dan poster di luar batas tipe/ukuran ditolak.
+
+Kebutuhan SRS: FR-EVT-02
+PIC Utama: Audrey
+ID Backlog: US-09",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0005m:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-10 Admin tinjau dan setujui/tolak event,SCRUM-90,10150,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:00 AM,,25/Nov/26 10:00 AM,,0,Moderasi,Must,Sprint-2,"Sebagai admin, saya ingin meninjau antrean dan menyetujui/menolak event (dengan alasan) agar hanya event layak yang tayang.
+
+Kriteria Penerimaan:
+Event disetujui tampil publik; penolakan wajib alasan. (Catatan: UI admin belum terjadwal di rincian mingguan.)
+
+Kebutuhan SRS: FR-MOD-01, 02, 03
+PIC Utama: Audrey, Bambang
+ID Backlog: US-10",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0005x:,,,5.0,,,,,,,Done,25/Nov/26 10:00 AM
+US-11 Notifikasi hasil moderasi ke penyelenggara,SCRUM-91,10151,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Moderasi,Must,Sprint-3,"Sebagai penyelenggara, saya ingin diberi tahu hasil moderasi agar tahu status event saya.
+
+Kriteria Penerimaan:
+Notifikasi in-app muncul setelah keputusan admin, memuat alasan bila ditolak.
+
+Kebutuhan SRS: FR-MOD-04
+PIC Utama: Audrey
+ID Backlog: US-11",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i00060:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-12 Riwayat moderasi,SCRUM-92,10152,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Buffer,Moderasi,Should,"Sebagai admin, saya ingin riwayat moderasi tercatat agar keputusan dapat ditelusuri.
+
+Kriteria Penerimaan:
+Setiap keputusan menyimpan admin, waktu, keputusan, alasan.
+
+Kebutuhan SRS: FR-MOD-06
+PIC Utama: Audrey
+ID Backlog: US-12",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0006a:,,,2.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-13 Admin menurunkan event tayang,SCRUM-93,10153,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Buffer,Moderasi,Should,"Sebagai admin, saya ingin menurunkan event yang sudah tayang bila melanggar ketentuan.
+
+Kriteria Penerimaan:
+Event berstatus Dibatalkan/ditarik tidak tampil di daftar dan kalender.
+
+Kebutuhan SRS: FR-MOD-05
+PIC Utama: Audrey
+ID Backlog: US-13",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0006c:,,,2.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-14 Status event otomatis Selesai,SCRUM-94,10154,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Buffer,Event,Should,"Sebagai sistem, saya ingin mengubah status event menjadi Selesai otomatis setelah waktunya lewat.
+
+Kriteria Penerimaan:
+Event lewat waktu berstatus Selesai dan tidak dapat didaftari.
+
+Kebutuhan SRS: FR-EVT-07
+PIC Utama: Audrey
+ID Backlog: US-14",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0006l:,,,2.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-15 Moderasi ulang saat data penting diubah,SCRUM-95,10155,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Buffer,Event,Should,"Sebagai admin, saya ingin event yang diubah data pentingnya kembali dimoderasi agar informasi tetap akurat.
+
+Kriteria Penerimaan:
+Perubahan tanggal/lokasi mengembalikan status ke Menunggu Moderasi.
+
+Kebutuhan SRS: FR-EVT-06
+PIC Utama: Audrey
+ID Backlog: US-15",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0006m:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-16 Daftar event mendatang,SCRUM-96,10156,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:00 AM,,25/Nov/26 10:00 AM,,0,Must,Pencarian,Sprint-2,"Sebagai mahasiswa, saya ingin melihat daftar event yang akan datang agar mengetahui event terbaru.
+
+Kriteria Penerimaan:
+Hanya event Disetujui, terurut terdekat, dengan paginasi.
+
+Kebutuhan SRS: FR-SRC-01
+PIC Utama: Bambang, Audrey
+ID Backlog: US-16",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0006u:,,,3.0,,,,,,,Done,25/Nov/26 10:00 AM
+US-17 Pencarian event dengan kata kunci,SCRUM-97,10157,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:00 AM,,25/Nov/26 10:00 AM,,0,Must,Pencarian,Sprint-2,"Sebagai mahasiswa, saya ingin mencari event dengan kata kunci agar cepat menemukan yang saya cari.
+
+Kriteria Penerimaan:
+Pencarian pada judul dan deskripsi; hasil kosong menampilkan pesan.
+
+Kebutuhan SRS: FR-SRC-02
+PIC Utama: Bambang, Audrey
+ID Backlog: US-17",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i00079:,,,3.0,,,,,,,Done,25/Nov/26 10:00 AM
+"US-18 Filter event (kategori, tanggal, penyelenggara)",SCRUM-98,10158,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Must,Pencarian,Sprint-2,"Sebagai mahasiswa, saya ingin memfilter event berdasarkan kategori, tanggal, dan penyelenggara agar sesuai minat.
+
+Kriteria Penerimaan:
+Filter dapat dikombinasikan dan hasil sesuai.
+
+Kebutuhan SRS: FR-SRC-03, 05
+PIC Utama: Bambang, Audrey
+ID Backlog: US-18",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0007g:,,,5.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-19 Halaman detail event,SCRUM-99,10159,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Must,Pencarian,Sprint-2,"Sebagai pengunjung, saya ingin membuka detail event agar mendapat informasi lengkap sebelum mendaftar.
+
+Kriteria Penerimaan:
+Menampilkan poster, deskripsi, waktu, lokasi, sisa kuota, tombol daftar.
+
+Kebutuhan SRS: FR-SRC-04
+PIC Utama: Bambang
+ID Backlog: US-19",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0007u:,,,3.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-20 RSVP/daftar event,SCRUM-100,10160,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Must,Pendaftaran,Sprint-2,"Sebagai mahasiswa, saya ingin mendaftar (RSVP) pada event agar mendapat tempat.
+
+Kriteria Penerimaan:
+Pendaftaran tersimpan dan kuota berkurang; pengguna belum login diarahkan ke login.
+
+Kebutuhan SRS: FR-RSV-01
+PIC Utama: Bambang, Audrey
+ID Backlog: US-20",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i00080:,,,5.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-21 Tolak pendaftaran ganda dan melebihi kuota,SCRUM-101,10161,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Must,Pendaftaran,Sprint-2,"Sebagai sistem, saya ingin menolak pendaftaran ganda dan melebihi kuota, termasuk saat bersamaan, agar data konsisten.
+
+Kriteria Penerimaan:
+Kuota tidak pernah terlampaui pada uji pendaftaran bersamaan; pendaftaran ganda ditolak.
+
+Kebutuhan SRS: FR-RSV-02, 06
+PIC Utama: Audrey, Alexa
+ID Backlog: US-21",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0008d:,,,5.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-22 Batalkan pendaftaran,SCRUM-102,10162,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Must,Pendaftaran,Sprint-2,"Sebagai mahasiswa, saya ingin membatalkan pendaftaran agar kuota dapat dipakai orang lain.
+
+Kriteria Penerimaan:
+Pembatalan sebelum event mulai mengembalikan kuota.
+
+Kebutuhan SRS: FR-RSV-03
+PIC Utama: Bambang, Audrey
+ID Backlog: US-22",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0008i:,,,3.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-23 Riwayat event yang didaftari,SCRUM-103,10163,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Must,Pendaftaran,Sprint-2,"Sebagai mahasiswa, saya ingin melihat riwayat event yang saya daftari.
+
+Kriteria Penerimaan:
+Daftar mendatang dan lampau tampil dengan status.
+
+Kebutuhan SRS: FR-RSV-04
+PIC Utama: Bambang, Audrey
+ID Backlog: US-23",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0008u:,,,3.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-24 Konfirmasi setelah mendaftar,SCRUM-104,10164,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Buffer,Pendaftaran,Should,"Sebagai mahasiswa, saya ingin konfirmasi setelah mendaftar agar yakin pendaftaran berhasil.
+
+Kriteria Penerimaan:
+Konfirmasi di layar dan notifikasi in-app.
+
+Kebutuhan SRS: FR-RSV-05
+PIC Utama: Bambang
+ID Backlog: US-24",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0008y:,,,1.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-25 Kalender bulanan event,SCRUM-105,10165,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Kalender,Must,Sprint-3,"Sebagai mahasiswa, saya ingin melihat kalender bulanan event agar mudah merencanakan jadwal.
+
+Kriteria Penerimaan:
+Hanya event Disetujui; navigasi bulan; klik membuka detail.
+
+Kebutuhan SRS: FR-CAL-01, 02
+PIC Utama: Bambang
+ID Backlog: US-25",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i00099:,,,5.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-26 Filter kalender per kategori,SCRUM-106,10166,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:01 AM,,25/Nov/26 10:01 AM,,0,Buffer,Kalender,Should,"Sebagai mahasiswa, saya ingin memfilter kalender per kategori.
+
+Kriteria Penerimaan:
+Kalender menyesuaikan kategori terpilih.
+
+Kebutuhan SRS: FR-CAL-03
+PIC Utama: Bambang
+ID Backlog: US-26",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0009c:,,,2.0,,,,,,,Done,25/Nov/26 10:01 AM
+US-27 Tandai event terdaftar di kalender,SCRUM-107,10167,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Low,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:02 AM,,25/Nov/26 10:02 AM,,0,Buffer,Could,Kalender,"Sebagai mahasiswa, saya ingin event yang saya daftari ditandai di kalender.
+
+Kriteria Penerimaan:
+Penanda visual pada event terdaftar.
+
+Kebutuhan SRS: FR-CAL-04
+PIC Utama: Bambang
+ID Backlog: US-27",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0009m:,,,2.0,,,,,,,Done,25/Nov/26 10:02 AM
+US-28 Pilih kategori minat notifikasi,SCRUM-108,10168,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Must,Notifikasi,Sprint-3,"Sebagai mahasiswa, saya ingin memilih kategori minat agar notifikasi relevan.
+
+Kriteria Penerimaan:
+Minat tersimpan dan dapat diubah.
+
+Kebutuhan SRS: FR-NTF-01
+PIC Utama: Audrey, Bambang
+ID Backlog: US-28",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0009o:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-29 Notifikasi event baru sesuai minat,SCRUM-109,10169,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Must,Notifikasi,Sprint-3,"Sebagai mahasiswa, saya ingin diberi tahu saat ada event baru sesuai minat agar tidak terlewat.
+
+Kriteria Penerimaan:
+Event disetujui memicu notifikasi ke mahasiswa berminat (pola Observer).
+
+Kebutuhan SRS: FR-NTF-02
+PIC Utama: Audrey
+ID Backlog: US-29",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0009x:,,,5.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-30 Daftar notifikasi dan tandai terbaca,SCRUM-110,10170,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:39 PM,,04/Dec/26 10:39 PM,,0,Must,Notifikasi,Sprint-3,"Sebagai pengguna, saya ingin melihat daftar notifikasi dan menandainya terbaca.
+
+Kriteria Penerimaan:
+Daftar notifikasi, penanda belum dibaca, aksi tandai dibaca.
+
+Kebutuhan SRS: FR-NTF-04
+PIC Utama: Audrey, Bambang
+ID Backlog: US-30",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i0009y:,,,3.0,,,,,,,Done,04/Dec/26 10:39 PM
+US-31 Pengingat H-1 event,SCRUM-111,10171,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Buffer,Notifikasi,Should,"Sebagai mahasiswa, saya ingin pengingat H-1 untuk event yang saya daftari.
+
+Kriteria Penerimaan:
+Notifikasi terkirim satu hari sebelum event.
+
+Kebutuhan SRS: FR-NTF-03
+PIC Utama: Audrey
+ID Backlog: US-31",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000a6:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-32 Notifikasi lewat email,SCRUM-112,10172,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Low,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Buffer,Could,Notifikasi,"Sebagai mahasiswa, saya ingin notifikasi juga dikirim lewat email.
+
+Kriteria Penerimaan:
+Email terkirim sesuai preferensi.
+
+Kebutuhan SRS: FR-NTF-05
+PIC Utama: Audrey
+ID Backlog: US-32",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000al:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-33 Dashboard daftar event penyelenggara,SCRUM-113,10173,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Dashboard,Must,Sprint-3,"Sebagai penyelenggara, saya ingin melihat daftar event saya beserta status dan jumlah pendaftar.
+
+Kriteria Penerimaan:
+Hanya event milik organisasi sendiri.
+
+Kebutuhan SRS: FR-DSH-01
+PIC Utama: Audrey, Bambang
+ID Backlog: US-33",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000as:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-34 Daftar peserta per event,SCRUM-114,10174,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Dashboard,Must,Sprint-3,"Sebagai penyelenggara, saya ingin melihat daftar peserta tiap event agar dapat menyiapkan acara.
+
+Kriteria Penerimaan:
+Nama, email, waktu daftar tampil; akses terbatas pemilik.
+
+Kebutuhan SRS: FR-DSH-02
+PIC Utama: Audrey, Bambang
+ID Backlog: US-34",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000b6:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-35 Ekspor peserta ke CSV,SCRUM-115,10175,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Dashboard,Must,Sprint-3,"Sebagai penyelenggara, saya ingin mengekspor data peserta ke CSV.
+
+Kriteria Penerimaan:
+File CSV terunduh dengan data sesuai.
+
+Kebutuhan SRS: FR-DSH-04
+PIC Utama: Audrey
+ID Backlog: US-35",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000bc:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-36 Statistik pendaftaran penyelenggara,SCRUM-116,10176,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Buffer,Dashboard,Should,"Sebagai penyelenggara, saya ingin melihat statistik pendaftaran.
+
+Kriteria Penerimaan:
+Total pendaftar, persentase kuota, tren.
+
+Kebutuhan SRS: FR-DSH-03
+PIC Utama: Audrey, Bambang
+ID Backlog: US-36",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000bp:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-37 Admin kelola kategori event,SCRUM-117,10177,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Administrasi,Must,Sprint-1,"Sebagai admin, saya ingin mengelola kategori event agar pengelompokan konsisten.
+
+Kriteria Penerimaan:
+Tambah, ubah, nonaktifkan kategori.
+
+Kebutuhan SRS: FR-ADM-01
+PIC Utama: Audrey
+ID Backlog: US-37",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000bu:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-38 Admin kelola organisasi penyelenggara,SCRUM-118,10178,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Administrasi,Must,Sprint-1,"Sebagai admin, saya ingin mengelola organisasi penyelenggara dan statusnya.
+
+Kriteria Penerimaan:
+Organisasi dapat ditambah, diverifikasi, ditangguhkan.
+
+Kebutuhan SRS: FR-ADM-02
+PIC Utama: Audrey
+ID Backlog: US-38",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000c6:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-39 Nonaktifkan akun pelanggar,SCRUM-119,10179,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Administrasi,Buffer,Should,"Sebagai admin, saya ingin menonaktifkan akun yang melanggar ketentuan.
+
+Kriteria Penerimaan:
+Akun nonaktif tidak dapat login.
+
+Kebutuhan SRS: FR-ADM-03
+PIC Utama: Audrey
+ID Backlog: US-39",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000ca:,,,2.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-40 Statistik platform untuk admin,SCRUM-120,10180,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Administrasi,Buffer,Should,"Sebagai admin, saya ingin melihat statistik platform.
+
+Kriteria Penerimaan:
+Jumlah pengguna, event per kategori/bulan, total pendaftaran.
+
+Kebutuhan SRS: FR-ADM-04
+PIC Utama: Audrey, Bambang
+ID Backlog: US-40",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000cl:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-41 Bookmark event favorit,SCRUM-121,10181,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Low,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:02 AM,,25/Nov/26 10:02 AM,,0,Buffer,Could,Opsional,"Sebagai mahasiswa, saya ingin menyimpan event favorit (bookmark).
+
+Kriteria Penerimaan:
+Event dapat ditambah/dihapus dari favorit.
+
+Kebutuhan SRS: FR-OPT-01
+PIC Utama: Bambang, Audrey
+ID Backlog: US-41",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000co:,,,3.0,,,,,,,Done,25/Nov/26 10:02 AM
+US-42 Rating dan ulasan event,SCRUM-122,10182,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Low,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:02 AM,,25/Nov/26 10:02 AM,,0,Buffer,Could,Opsional,"Sebagai mahasiswa, saya ingin memberi rating dan ulasan setelah event selesai.
+
+Kriteria Penerimaan:
+Hanya peserta event selesai; satu ulasan per peserta.
+
+Kebutuhan SRS: FR-OPT-02
+PIC Utama: Bambang, Audrey
+ID Backlog: US-42",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000cy:,,,5.0,,,,,,,Done,25/Nov/26 10:02 AM
+"US-43 Keamanan dasar (hash, HTTPS, sanitasi, rate limit)",SCRUM-123,10183,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Must,Non-Fungsional,Sprint-1,"Sebagai pemilik sistem, saya ingin keamanan dasar (hash kata sandi, HTTPS, sanitasi input, rate limiting login) agar data pengguna terlindungi.
+
+Kriteria Penerimaan:
+Kata sandi ter-hash; input divalidasi; uji dasar injeksi/XSS lulus.
+
+Kebutuhan SRS: NFR-SEC-01 s.d. 05
+PIC Utama: Audrey, Alexa
+ID Backlog: US-43",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000d0:,,,5.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-44 Performa daftar event,SCRUM-124,10184,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,El Audrey,712020:aae4000c-b6c6-4f0b-b848-245a54245983,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Must,Non-Fungsional,Sprint-2,"Sebagai pengguna, saya ingin daftar event termuat cepat agar nyaman dipakai.
+
+Kriteria Penerimaan:
+Paginasi dan indeks DB; halaman daftar <= 3 detik pada uji dasar.
+
+Kebutuhan SRS: NFR-PERF-01, 02; NFR-SCAL-03
+PIC Utama: Audrey, Bambang
+ID Backlog: US-44",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000d9:,,,3.0,,,,,,,Done,04/Dec/26 10:40 PM
+US-45 Tampilan responsif,SCRUM-125,10185,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,25/Nov/26 10:02 AM,,25/Nov/26 10:02 AM,,0,Must,Non-Fungsional,Sprint-2,"Sebagai pengguna ponsel, saya ingin tampilan responsif agar mudah dipakai di layar kecil.
+
+Kriteria Penerimaan:
+Seluruh halaman utama dapat dipakai pada lebar 360 px.
+
+Kebutuhan SRS: NFR-USA-01
+PIC Utama: Bambang
+ID Backlog: US-45",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000da:,,,3.0,,,,,,,Done,25/Nov/26 10:02 AM
+US-46 Pencadangan database berkala,SCRUM-126,10186,Story,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,24/Nov/26 3:16 PM,04/Dec/26 10:40 PM,,04/Dec/26 10:40 PM,,0,Buffer,Non-Fungsional,Should,"Sebagai pemilik sistem, saya ingin pencadangan DB berkala di production.
+
+Kriteria Penerimaan:
+Backup otomatis harian terkonfigurasi.
+
+Kebutuhan SRS: NFR-REL-02
+PIC Utama: Alexa
+ID Backlog: US-46",,Dustin Pranata Wangsawidjaja,712020:a84b9ad2-c9cd-499e-8d62-2b6f36e61944,,,,,,,,,{},,0|i000di:,,,2.0,,,,,,,Done,04/Dec/26 10:40 PM
+BUG-01: Tambah endpoint POST /api/v1/auth/logout dan pencabutan sesi di server,SCRUM-127,10187,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,25/Nov/26 9:46 AM,25/Nov/26 9:53 AM,,25/Nov/26 9:48 AM,,0,,,,"Pada commit 5edd1e0 belum ada endpoint logout di server sehingga token lama tetap diterima (200) setelah logout di klien (T-AUTH-08 gagal). Diperbaiki pada commit dccaa91: endpoint POST /api/v1/auth/logout menghapus baris sessions milik token aktif, frontend (authService.logout + AuthContext) memanggilnya saat logout. Verifikasi ulang T-AUTH-08 dan uat-retest (R-01-01 s.d. R-01-05) lulus pada commit 0a69a27.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i000dx:,,,,,,,,,,Done,25/Nov/26 9:48 AM
+BUG-02: Akun penyelenggara baru harus menunggu verifikasi admin sebelum login,SCRUM-128,10188,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,High,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,25/Nov/26 9:47 AM,25/Nov/26 9:52 AM,,25/Nov/26 9:48 AM,,0,,,,"Pada commit 5edd1e0 siapa pun dapat mendaftar sebagai penyelenggara pada organisasi terverifikasi dengan organizationId publik dan langsung aktif membuat/melihat event organisasi tersebut (T-AUTH-11 gagal). Diperbaiki pada commit dccaa91: registrasi peran penyelenggara berstatus pending, ditolak saat login (403) sampai disetujui admin lewat PATCH /api/v1/admin/users/:userId (UI Kelola pengguna menampilkan lencana Menunggu verifikasi dan tombol Verifikasi akun). Verifikasi ulang T-AUTH-11 dan uat-retest (R-02-01 s.d. R-02-12) lulus pada commit 0a69a27.",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i000e4:,,,,,,,,,,Done,25/Nov/26 9:48 AM
+"[M15] Build production, deploy Cloudflare Workers, Swagger UI live, dan dokumentasi teknis arsitektur & frontend",SCRUM-129,10189,Task,Done,SCRUM,eventku,software,rendangmilo,712020:546bda4f-b887-43b5-8bb1-00a4f0d59b4b,,Medium,Done,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,27/Nov/26 10:35 PM,04/Dec/26 10:09 AM,27/Nov/26 10:35 PM,27/Nov/26 10:35 PM,,0,,,,"Cakupan tugas Minggu 15 Bambang Herlambang (5803024019 — System Architect & Frontend Developer) sesuai Rincian Pekerjaan Individu Mingguan halaman 16:
+
+1. Memastikan build frontend production berjalan optimal untuk deployment static assets (Vite 8 + Tailwind CSS v4 + aset statis Swagger UI self-hosted di /api-docs/).
+
+2. Deployment produksi full-stack pada satu Cloudflare Worker terpadu (uas-projek-rpl-eventku) + Neon PostgreSQL (Version ID: f4879fc2-106c-420f-b43e-f94914a02fc9, bundle 304,79 KiB gzip, startup 107 ms).
+
+3. Menyusun dokumentasi teknis arsitektur & frontend lengkap serta bukti verifikasi lokal dan produksi live.
+
+
+
+Tautan Produksi & Bukti:
+
+- Aplikasi Produksi Live: https://uas-projek-rpl-eventku.yuhugelo4.workers.dev
+
+- Swagger UI Live: https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/
+
+- Dokumentasi & Bukti Minggu 15: https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/tree/main/docs/implementation/bambang/week15
+
+- Commit: 8b451d0, 0e8c3bf, de1e74f, 773c43d
+
+
+
+Hasil Verifikasi (27 Nov 2026):
+
+- Frontend Vitest: 73/73 lulus; Vite build + build:swagger berhasil (16 aset statis).
+
+- Playwright Chromium: 36/36 regresi + 4/4 demo E2E lulus.
+
+- Backend Jest: 64/64 lulus (9 suite termasuk docs.test.js; coverage 86,08% Stmts / 91,25% Lines).
+
+- Produksi Live: /health 200 OK, Neon /categories (3) & /events (13), Swagger UI Live /api-docs/ Try it out 200 OK, 0 error JS, 0 overflow 360 px & 1440 px.
+",,Bambang Herlambang,712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3,,,,,,,,,{},,0|i000ei:,,,,,,"04/Dec/26 10:09 AM;712020:1aa053e3-a08d-48e4-81c4-1892a13cf9c3;Pembaruan Finalisasi (3-4 Desember 2026):
+- Frontend utama di-deploy ke Vercel: https://eventku-ukwms.vercel.app (deployment dpl_CVYWDdYpRH4PY8A7JiTFEVpYtRRe) dengan reverse proxy /api/* dan /health ke Cloudflare Workers agar dapat diakses seluruh jaringan termasuk data seluler XL/Telkomsel/Indosat tanpa blokir DNS *.workers.dev.
+- Backend API, Cron Trigger, Swagger UI (/api-docs/), dan URL cadangan tetap aktif di Cloudflare Workers: https://uas-projek-rpl-eventku.yuhugelo4.workers.dev.
+- Menambahkan tombol isi cepat 3 peran (Mahasiswa, Penyelenggara, Admin) di halaman /login (commit 8f836ba).
+- Verifikasi live Bagian 7.2 pada URL utama Vercel: 20/20 pemeriksaan lulus (health, header nosniff, data live Neon, poster same-origin, 401/403 RBAC, login PBKDF2 3 peran, logout 200->401, ekspor CSV, hard refresh 360px & 1440px, 0 pageerror, 0 overflow, akses Wi-Fi & data seluler XL).
+- Bukti siklus kuota produksi 1/20 -> 2/20 -> 1/20 (BK-15), pembaruan diagram arsitektur produksi Vercel + Cloudflare Workers + Neon (BK-13), dokumentasi Minggu 15, README, dan PDF Laporan Akhir sudah disinkronkan di branch main (commit 4d21041).",,,,Done,27/Nov/26 10:35 PM
