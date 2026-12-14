@@ -2,7 +2,7 @@ import os,sys,shutil,tempfile,subprocess,secrets,socket,json,datetime,argparse
 from pathlib import Path
 parser=argparse.ArgumentParser()
 parser.add_argument('output',type=Path)
-parser.add_argument('--profile',choices=('steady','staged','catalog'),default='steady')
+parser.add_argument('--profile',choices=('steady','staged','catalog','dual','sessions'),default='steady')
 parser.add_argument('--baseline',action='store_true',help='Test the pre-optimization catalog from commit 3c01ccd')
 args=parser.parse_args()
 if args.baseline and args.profile!='catalog':
@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory(prefix='eventku22-') as tmp:
         result=subprocess.run(['node','runner.mjs'],cwd=t/'backend',env=env)
         if (t/'k6-submit-summary.json').exists():
             metrics=json.loads((t/'k6-submit-summary.json').read_text())
-            report=dict(version="3c01ccd" if args.baseline else "workspace",start=start,end=now(),profile=args.profile,scope='loopback, synthetic',events=4241,users=82,registrations=4119,metrics=metrics)
+            report=dict(version="3c01ccd" if args.baseline else "workspace",start=start,end=now(),profile=args.profile,scope='loopback, synthetic',events=4241,users=157 if args.profile=="sessions" else 82,registrations=4119,metrics=metrics, replicas=2 if args.profile in ("dual","sessions") else 1)
             args.output.write_text(json.dumps(report,indent=2)+'\n')
         else:
             raise RuntimeError('No k6 summary')

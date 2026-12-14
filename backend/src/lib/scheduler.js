@@ -1,3 +1,4 @@
+import { deliverPending } from './email.js';
 import { transaction } from '../db.js';
 import * as eventsRepo from '../repositories/events.js';
 import { notifyStudent } from './notify.js';
@@ -26,9 +27,10 @@ export async function sendReminders(now = new Date()) {
   return rows.length;
 }
 
-export async function runScheduledJobs(now = new Date()) {
+export async function runScheduledJobs(now = new Date(), mail = process.env) {
   await completeFinishedEvents(now);
   await sendReminders(now);
+  await deliverPending(mail, now);
 }
 
 export function startScheduler(intervalMs) {

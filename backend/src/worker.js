@@ -93,7 +93,7 @@ export default {
     const databaseUrl = env?.DATABASE_URL || '';
     if (!databaseUrl) return;
     const pool = new Pool({ connectionString: databaseUrl });
-    const work = runWithPool(pool, () => runScheduledJobs())
+    const work = runWithPool(pool, () => runScheduledJobs(new Date(), env))
       .catch((error) => console.error('Scheduler Worker gagal:', error?.message || error))
       .finally(() => pool.end().catch(() => {}));
     ctx.waitUntil(work);

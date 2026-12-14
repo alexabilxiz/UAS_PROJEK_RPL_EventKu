@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2d4188" />
     <meta name="description" content="EventKu menghubungkan kegiatan kampus dan pengalamanmu. Masuk atau daftar untuk mengelola akun kegiatanmu." />
+    <script>
+      if (['/', '/login', '/register'].includes(location.pathname)) {
+        const image = document.createElement('link');
+        image.rel = 'preload';
+        image.as = 'image';
+        image.href = '/campus.jpg';
+        document.head.appendChild(image);
+      }
+    </script>
     <title>EventKu — Kegiatan kampus, lebih dekat</title>
   </head>
   <body>
