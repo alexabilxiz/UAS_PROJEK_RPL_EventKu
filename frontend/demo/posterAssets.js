@@ -47,5 +47,10 @@ export function posterAssets() {
     const assetId = url.split('/').at(-1);
     return assets.get(assetId)?.organizationId === organizationId;
   }
-  return { handle, owned };
+  function addSample(organizationId, bytes) {
+    const id = randomUUID();
+    assets.set(id, { type: 'image/svg+xml', bytes, organizationId });
+    return `/api/v1/assets/posters/${id}`;
+  }
+  return { handle, owned, addSample };
 }

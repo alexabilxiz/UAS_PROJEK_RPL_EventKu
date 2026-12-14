@@ -16,6 +16,13 @@ beforeAll(async () => {
   student = await createUser(pool, { role: 'mahasiswa', email: 's@student.ukwms.ac.id', ukwms: true });
 });
 
+test('katalog mengukur akses database tanpa menyimpan respons', async () => {
+  const response = await api().get(`${V1}/events?page=1&limit=20`).expect(200);
+  expect(response.headers['server-timing']).toMatch(/^db;dur=\d+\.\d$/);
+  expect(response.headers['cache-control']).toBe('no-store');
+  expect(response.body).toEqual({ data: [], total: 0, page: 1 });
+});
+
 describe('Autentikasi & otorisasi', () => {
   test('tanpa token / token ngawur / token ditandatangani kunci lain → 401', async () => {
     expect((await api().get(`${V1}/auth/me`)).status).toBe(401);

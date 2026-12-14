@@ -1,8 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
-import { query } from '../db.js';
+import * as authRepo from '../repositories/auth.js';
 import { forbidden, unauthorized, wrap } from '../lib/errors.js';
-import { USER_SELECT } from '../lib/serializers.js';
 
 async function userFromRequest(req) {
   const header = req.headers.authorization;
@@ -17,11 +16,7 @@ async function userFromRequest(req) {
   }
   if (typeof payload.jti !== 'string' || typeof payload.sub !== 'string') return null;
   // Sesi dicek ke database agar akun nonaktif atau ganti sandi langsung mencabut token lama.
-  const { rows } = await query(
-    `${USER_SELECT} JOIN sessions s ON s.user_id = u.id
-     WHERE s.jti = $1 AND u.id = $2 AND s.expires_at > $3 AND u.status = 'active'`,
-    [payload.jti, payload.sub, new Date()],
-  );
+  const { rows } = await authRepo.findSession(payload.jti, payload.sub, new Date());
   if (!rows.length) return null;
   req.jti = payload.jti;
   return rows[0];

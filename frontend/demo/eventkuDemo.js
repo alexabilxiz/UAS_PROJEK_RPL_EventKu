@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { details, samplePoster, seedParticipants } from './presentation.js';
 import { isEventTimestamp, safeRegistrationUrl } from '../src/utils/events.js';
 import { participantsCsv } from './participantsCsv.js';
 import { studentActivity } from './studentActivity.js';
@@ -12,7 +13,7 @@ const demoCategories = [
   { categoryId: 'seminar', name: 'Seminar' },
   { categoryId: 'kompetisi', name: 'Kompetisi' },
 ];
-function seedEvents(categories, organization) {
+function seedEvents(categories, organization, poster) {
   const names = [
     ['Workshop Desain Produk', 'workshop'],
     ['Seminar Karier Teknologi', 'seminar'],
@@ -25,21 +26,23 @@ function seedEvents(categories, organization) {
     ['Kompetisi Poster Kreatif', 'kompetisi'],
     ['Workshop Analisis Data', 'workshop'],
   ];
+  const today = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
   return names.map(([title, categoryId], index) => {
-    const start = new Date(Date.now() + (index + 2) * 86_400_000);
+    const hour = ['09', '13', '10'][index % 3];
+    const start = new Date(Date.parse(`${today}T${hour}:00:00+07:00`) + (index + 2) * 86_400_000);
     const event = {
       eventId: `demo-event-${index + 1}`, title, categoryId,
       categoryName: categories.find((item) => item.categoryId === categoryId).name,
       organizationId: organization.organizationId, organizationName: organization.name,
-      description: `Contoh kegiatan kampus untuk mencoba detail dan pendaftaran ${title}.`,
+      description: details[index][1],
       startAt: start.toISOString(), endAt: new Date(+start + 7_200_000).toISOString(),
-      locationOrLink: index % 2 ? 'Ruang Seminar Kampus' : 'Aula Kampus Pakuwon',
-      quota: 25, reservedSeats: 0, status: 'disetujui', posterUrl: 'https://example.org/poster.png',
+      locationOrLink: details[index][0],
+      quota: 25, reservedSeats: 0, status: 'disetujui', posterUrl: poster(index),
     };
     if (index !== 2) return event;
     return {
       ...event, organizationName: 'Panitia UKWMS (Demo)',
-      description: 'Contoh lomba kampus untuk peserta dari luar UKWMS. Tautan pendaftaran membuka halaman contoh.',
+      description: event.description + ' Tautan pendaftaran membuka halaman contoh.',
       registrationMode: 'external', audience: 'Siswa SMA/SMK/sederajat, tim 2–3 siswa.',
       registrationUrl: 'https://example.org/',
     };
@@ -66,13 +69,15 @@ export function eventkuDemo() {
   const organization = { organizationId: 'demo-ukwms', name: 'Komunitas Kampus', status: 'verified' };
   const pendingOrganization = { organizationId: 'demo-organisasi-baru', name: 'Komunitas Mahasiswa Baru', status: 'pending' };
   const organizations = [organization, pendingOrganization];
-  const events = seedEvents(categories, organization);
+  const posters = posterAssets();
+  const poster = (index) => posters.addSample(organization.organizationId, samplePoster(index));
+  const events = seedEvents(categories, organization, poster);
   events.push({
-    ...events[0], eventId: 'demo-moderation-1', title: 'Workshop Presentasi Efektif (Demo)',
+    ...events[0], posterUrl: poster(10), eventId: 'demo-moderation-1', title: 'Workshop Presentasi Efektif (Demo)',
     description: 'Lokakarya untuk berlatih menyusun dan menyampaikan presentasi kampus.',
     status: 'menunggu_moderasi', submittedAt: new Date().toISOString(),
   }, {
-    ...events[1], eventId: 'demo-moderation-2', title: 'Seminar Persiapan Magang (Demo)',
+    ...events[1], posterUrl: poster(11), eventId: 'demo-moderation-2', title: 'Seminar Persiapan Magang (Demo)',
     description: 'Sesi persiapan magang dan peninjauan CV untuk mahasiswa.',
     status: 'menunggu_moderasi', submittedAt: new Date().toISOString(),
   });
@@ -108,11 +113,11 @@ export function eventkuDemo() {
     registrationId: 'demo-registration-selesai', eventId: 'demo-event-selesai', userId: 'demo-mahasiswa',
     registeredAt: new Date(Date.now() - 259_200_000).toISOString(), status: 'aktif',
   }];
+  seedParticipants(accounts, events, registrations, password);
   const moderationNotices = [];
   const moderationHistory = [];
   const activity = studentActivity({ accounts, events, registrations, categories });
   const handleAccount = accountActions(accounts, sessions);
-  const posters = posterAssets();
 
   function updateTimedEvents(now = Date.now()) {
     for (const event of events) {

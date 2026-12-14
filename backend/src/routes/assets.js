@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import express from 'express';
 import { randomUUID } from 'node:crypto';
-import { query } from '../db.js';
+import * as assetsRepo from '../repositories/assets.js';
 import { invalid, notFound, uuidOr404, wrap } from '../lib/errors.js';
 import { POSTER_LIMIT, POSTER_TYPES, matchesImage } from '../lib/validators.js';
 import { requireAuth, requireRole, requireVerifiedOrganization } from '../middleware/auth.js';
@@ -22,17 +22,14 @@ router.post('/posters', requireAuth, requireRole('penyelenggara'), express.json(
     throw invalid('Format poster tidak valid atau melebihi 2 MB.', { posterUrl: 'Poster tidak valid.' });
   }
   const id = randomUUID();
-  await query(
-    `INSERT INTO posters (id, organization_id, content_type, data) VALUES ($1, $2, $3, $4)`,
-    [id, req.user.organization_id, type, bytes.toString('base64')],
-  );
+  await assetsRepo.savePoster(id, req.user.organization_id, type, bytes.toString('base64'));
   res.status(201).json({ posterUrl: `/api/v1/assets/posters/${id}` });
 }));
 
 // Poster tampil di halaman publik, jadi tidak memerlukan login.
 router.get('/posters/:posterId', wrap(async (req, res) => {
   const id = uuidOr404(req.params.posterId, 'Poster tidak ditemukan.');
-  const { rows } = await query(`SELECT content_type, data FROM posters WHERE id = $1`, [id]);
+  const { rows } = await assetsRepo.getPoster(id);
   if (!rows.length) throw notFound('Poster tidak ditemukan.');
   res.set({
     'Content-Type': rows[0].content_type,

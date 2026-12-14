@@ -1,0 +1,20 @@
+{
+  "catalog": {
+    "latency": {
+      "avg": 295.3898133447388,
+      "p(95)": 329.70718000000005,
+      "p(99)": 392.28153600000076,
+      "count": 2338,
+      "med": 290.52695
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 2338
+    }
+  },
+  "httpRequests": 2338,
+  "httpFailed": 0,
+  "iterations": 2338,
+  "durationMs": 61308.3369
+}

@@ -1,0 +1,151 @@
+{
+  "at": "2026-12-14T08:40:52.264Z",
+  "base": "https://eventku-ukwms.vercel.app",
+  "api": [
+    {
+      "path": "/health",
+      "status": 200,
+      "valid": true
+    },
+    {
+      "path": "/api/v1/categories",
+      "status": 200,
+      "valid": true,
+      "count": 3
+    },
+    {
+      "path": "/api/v1/events",
+      "status": 200,
+      "valid": true,
+      "count": 0,
+      "total": 0
+    }
+  ],
+  "pages": [
+    {
+      "width": 1440,
+      "route": "/",
+      "heading": "Pengalaman baru,dimulai dari sini.",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [],
+      "visible": true,
+      "valid": true
+    },
+    {
+      "width": 1440,
+      "route": "/events",
+      "heading": "Event UKWMS",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/categories",
+          200
+        ],
+        [
+          "/api/v1/events",
+          200
+        ]
+      ],
+      "visible": true,
+      "valid": true
+    },
+    {
+      "width": 1440,
+      "route": "/events/calendar",
+      "heading": "Kalender event",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/events",
+          200
+        ],
+        [
+          "/api/v1/categories",
+          200
+        ]
+      ],
+      "visible": true,
+      "valid": true
+    },
+    {
+      "width": 1440,
+      "route": "/login",
+      "heading": "Masuk ke EventKu",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [],
+      "visible": true,
+      "valid": true
+    },
+    {
+      "width": 360,
+      "route": "/",
+      "heading": "Pengalaman baru,dimulai dari sini.",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [],
+      "visible": true,
+      "valid": true
+    },
+    {
+      "width": 360,
+      "route": "/events",
+      "heading": "Event UKWMS",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/categories",
+          200
+        ],
+        [
+          "/api/v1/events",
+          200
+        ]
+      ],
+      "visible": true,
+      "valid": true
+    },
+    {
+      "width": 360,
+      "route": "/events/calendar",
+      "heading": "Kalender event",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/events",
+          200
+        ],
+        [
+          "/api/v1/categories",
+          200
+        ]
+      ],
+      "visible": true,
+      "valid": true
+    },
+    {
+      "width": 360,
+      "route": "/login",
+      "heading": "Masuk ke EventKu",
+      "status": 200,
+      "overflow": 0,
+      "errors": [],
+      "api": [],
+      "visible": true,
+      "valid": true
+    }
+  ],
+  "browser": "156.0.8078.4"
+}
