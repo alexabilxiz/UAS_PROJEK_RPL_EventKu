@@ -2,48 +2,48 @@ name: Daily Production Database Backup (NFR-REL-02)
 
 on:
   schedule:
-    # Runs daily at 02:00 WIB (19:00 UTC)
-    - cron: '0 19 * * *'
+    - cron: '0 19 * * *' # 02.00 WIB pada hari berikutnya
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eventku-production-backup
+  cancel-in-progress: false
 
 jobs:
   backup-neon-postgres:
-    name: Daily pg_dump Backup
     runs-on: ubuntu-latest
-    if: ${{ vars.ENABLE_DAILY_DB_BACKUP != 'false' }}
+    timeout-minutes: 20
+    if: github.ref == 'refs/heads/main' && github.repository == 'alexabilxiz/UAS_PROJEK_RPL_EventKu'
     steps:
-      - name: Check DATABASE_URL secret
-        id: check_secret
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::DATABASE_URL secret belum diatur di GitHub Actions Secrets; tambahkan secrets.DATABASE_URL untuk mengaktifkan ekspor pg_dump otomatis harian."
-          else
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Install PostgreSQL 17 client
-        if: steps.check_secret.outputs.configured == 'true'
+      - name: Install age
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql-client
-
-      - name: Dump Neon PostgreSQL database
-        if: steps.check_secret.outputs.configured == 'true'
+          sudo apt-get install -y age
+      - name: Encrypt PostgreSQL backup
+        shell: bash
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # Public age recipient only. Keep the matching identity offline.
+          RECIPIENT: age14a6uykqttwdc2280vz9c0wdw8833pl5zc6hte04gg9alcx99894q68c48p
         run: |
-          TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
-          mkdir -p backups
-          pg_dump "$DATABASE_URL" --no-owner --no-privileges --format=plain | gzip -9 > "backups/eventku-backup-${TIMESTAMP}.sql.gz"
-          ls -lh backups/
-
-      - name: Upload compressed backup artifact (30-day retention)
-        if: steps.check_secret.outputs.configured == 'true'
-        uses: actions/upload-artifact@v4
+          set -euo pipefail
+          : "${DATABASE_URL:?Set DATABASE_URL in Actions secrets}"
+          [[ "$RECIPIENT" =~ ^age1[a-z0-9]{58}$ ]] || exit 1
+          umask 077
+          mkdir backups
+          file="backups/eventku-$(date -u +%Y%m%dT%H%M%SZ).dump.age"
+          docker run --rm -e DATABASE_URL postgres:18-alpine \
+            sh -ec 'exec pg_dump --no-owner --no-privileges --format=custom "$DATABASE_URL"' \
+            | age -r "$RECIPIENT" -o "$file"
+          test -s "$file"
+          sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload encrypted backup
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: eventku-db-backup-${{ github.run_id }}
-          path: backups/*.sql.gz
+          name: eventku-db-backup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backups/*.dump.age
+          if-no-files-found: error
           retention-days: 30
