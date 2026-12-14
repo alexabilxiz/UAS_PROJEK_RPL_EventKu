@@ -5,7 +5,7 @@ import * as registrationsRepo from '../repositories/registrations.js';
 import { conflict, notFound, uuidOr404, wrap } from '../lib/errors.js';
 import { iso } from '../lib/serializers.js';
 import { pageParams } from '../lib/pagination.js';
-import { notifyStudent } from '../lib/notify.js';
+import { events as domainEvents } from '../domainEvents.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 
 const router = Router();
@@ -40,7 +40,7 @@ export async function registerForEvent(eventId, user) {
       registrationId = randomUUID();
       await registrationsRepo.insert(q, registrationId, eventId, user.id, now);
     }
-    await notifyStudent(q, user.id, event, 'rsvp');
+    await domainEvents.registered(q, { userId: user.id, event });
     return { registrationId, status: 'aktif' };
   });
 }
