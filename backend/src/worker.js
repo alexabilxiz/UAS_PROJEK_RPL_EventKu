@@ -1,3 +1,4 @@
+import { connect } from 'cloudflare:sockets';
 import { httpServerHandler } from 'cloudflare:node';
 import { Pool, neonConfig, types } from '@neondatabase/serverless';
 import { createApp } from './app.js';
@@ -93,7 +94,7 @@ export default {
     const databaseUrl = env?.DATABASE_URL || '';
     if (!databaseUrl) return;
     const pool = new Pool({ connectionString: databaseUrl });
-    const work = runWithPool(pool, () => runScheduledJobs(new Date(), env))
+    const work = runWithPool(pool, () => runScheduledJobs(new Date(), { ...env, smtpConnect: connect }))
       .catch((error) => console.error('Scheduler Worker gagal:', error?.message || error))
       .finally(() => pool.end().catch(() => {}));
     ctx.waitUntil(work);

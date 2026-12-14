@@ -1,4 +1,5 @@
-import { deliverOne } from '../repositories/mail.js';
+import { gmailSubmit } from './gmail.js';
+import { deliverOne, prepareGmail, claimGmail, markGmailSent, beginGmailData } from '../repositories/mail.js';
 
 const labels = {
   event_baru: 'Kegiatan baru', pengingat: 'Pengingat kegiatan', rsvp: 'Pendaftaran berhasil',
@@ -7,6 +8,27 @@ const labels = {
 
 // Delivery is opt-in. Never replay the demo archive or retry outside the deduplication window.
 export async function deliverPending(env, now = new Date(), transport = fetch) {
+  if (env.EVENTKU_GMAIL_USER) {
+    if (!env.GMAIL_APP_PASSWORD || !env.smtpConnect) return 0;
+    if (!/^[a-zA-Z0-9]{16}$/.test(env.GMAIL_APP_PASSWORD.replace(/ /g, '')))
+      throw Error('Sandi aplikasi Gmail tidak valid.');
+    await prepareGmail();
+    let accepted = 0;
+    for (let i = 0; i < 5; i++) {
+      const item = await claimGmail(now);
+      if (!item) break;
+      try {
+        await gmailSubmit(env.smtpConnect, env.EVENTKU_GMAIL_USER, env.GMAIL_APP_PASSWORD,
+          item, labels[item.type] || 'Pemberitahuan kegiatan', () => beginGmailData(item.id));
+        await markGmailSent(item.id);
+        accepted++;
+      } catch {
+        console.error('Periksa status pengiriman Gmail untuk ID', item.id);
+        break;
+      }
+    }
+    return accepted;
+  }
   const { RESEND_API_KEY: key, EVENTKU_MAIL_FROM: from, EVENTKU_MAIL_AFTER: start } = env;
   if (!key || !from || !start) return 0;
   const cutoff = Date.parse(start);
