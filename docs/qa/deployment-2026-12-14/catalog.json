@@ -1,0 +1,438 @@
+{
+  "scope": "Public GET only, 1 VU, 2 s delay, includes first request, duration in ms",
+  "endpoint": "/api/v1/events?page=1&limit=20",
+  "summary": {
+    "vercel": {
+      "base": "https://eventku-ukwms.vercel.app",
+      "http_ms": {
+        "max": 1200.6281,
+        "count": 20,
+        "min": 287.9539,
+        "med": 359.94585,
+        "p(95)": 1050.1841050000003
+      },
+      "failures": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 20
+      }
+    },
+    "worker": {
+      "base": "https://uas-projek-rpl-eventku.yuhugelo4.workers.dev",
+      "http_ms": {
+        "max": 1122.8139,
+        "count": 20,
+        "min": 283.1325,
+        "med": 329.4871,
+        "p(95)": 799.3848800000003
+      },
+      "failures": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 20
+      }
+    }
+  },
+  "requests": [
+    {
+      "host": "vercel",
+      "iteration": 1,
+      "at": "2026-12-14T08:38:52.774Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 1200.6281,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 1,
+      "at": "2026-12-14T08:38:55.988Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 1122.8139,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 2,
+      "at": "2026-12-14T08:38:58.772Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 782.3623,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 2,
+      "at": "2026-12-14T08:39:01.603Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 830.6263,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 3,
+      "at": "2026-12-14T08:39:04.646Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 1042.266,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 3,
+      "at": "2026-12-14T08:39:07.427Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 780.4929,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 4,
+      "at": "2026-12-14T08:39:09.744Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 316.3736,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 4,
+      "at": "2026-12-14T08:39:12.067Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 322.2885,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 5,
+      "at": "2026-12-14T08:39:14.408Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 339.8415,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 5,
+      "at": "2026-12-14T08:39:16.785Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 376.8152,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 6,
+      "at": "2026-12-14T08:39:19.118Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 332.1008,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 6,
+      "at": "2026-12-14T08:39:21.463Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 344.5897,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 7,
+      "at": "2026-12-14T08:39:24.385Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 921.753,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 7,
+      "at": "2026-12-14T08:39:26.722Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 336.7333,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 8,
+      "at": "2026-12-14T08:39:29.088Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 365.604,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 8,
+      "at": "2026-12-14T08:39:31.453Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 364.5462,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 9,
+      "at": "2026-12-14T08:39:34.329Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 876.0653,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 9,
+      "at": "2026-12-14T08:39:36.665Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 335.4153,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 10,
+      "at": "2026-12-14T08:39:38.961Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 294.9489,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 10,
+      "at": "2026-12-14T08:39:41.276Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 314.5936,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 11,
+      "at": "2026-12-14T08:39:43.663Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 386.8527,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 11,
+      "at": "2026-12-14T08:39:46.001Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 336.8718,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 12,
+      "at": "2026-12-14T08:39:48.320Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 318.85,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 12,
+      "at": "2026-12-14T08:39:50.687Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 365.7311,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 13,
+      "at": "2026-12-14T08:39:53.514Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 826.3973,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 13,
+      "at": "2026-12-14T08:39:55.858Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 343.8944,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 14,
+      "at": "2026-12-14T08:39:58.187Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 326.8734,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 14,
+      "at": "2026-12-14T08:40:00.578Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 390.1855,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 15,
+      "at": "2026-12-14T08:40:02.866Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 287.9539,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 15,
+      "at": "2026-12-14T08:40:05.159Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 292.7268,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 16,
+      "at": "2026-12-14T08:40:07.450Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 289.4556,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 16,
+      "at": "2026-12-14T08:40:09.782Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 331.726,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 17,
+      "at": "2026-12-14T08:40:12.138Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 355.3455,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 17,
+      "at": "2026-12-14T08:40:14.460Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 320.6254,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 18,
+      "at": "2026-12-14T08:40:16.782Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 321.2057,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 18,
+      "at": "2026-12-14T08:40:19.086Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 303.7272,
+      "cache": "MISS"
+    },
+    {
+      "host": "vercel",
+      "iteration": 19,
+      "at": "2026-12-14T08:40:21.422Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 335.5354,
+      "cache": "MISS"
+    },
+    {
+      "host": "worker",
+      "iteration": 19,
+      "at": "2026-12-14T08:40:23.706Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 283.1325,
+      "cache": null
+    },
+    {
+      "host": "worker",
+      "iteration": 20,
+      "at": "2026-12-14T08:40:25.999Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 292.952,
+      "cache": null
+    },
+    {
+      "host": "vercel",
+      "iteration": 20,
+      "at": "2026-12-14T08:40:28.331Z",
+      "status": 200,
+      "valid": true,
+      "total": 0,
+      "ms": 331.8333,
+      "cache": "MISS"
+    }
+  ]
+}

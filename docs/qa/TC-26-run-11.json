@@ -1,0 +1,43 @@
+{
+  "url": "https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/actions/runs/49242549002",
+  "number": 11,
+  "event": "workflow_dispatch",
+  "commit": "1c588446dd809bb052932ec5474e86bfffc38854",
+  "created_at": "2026-12-14T08:16:21Z",
+  "conclusion": "success",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success",
+      "completed_at": "2026-12-14T08:16:29Z"
+    },
+    {
+      "name": "Install age",
+      "conclusion": "success",
+      "completed_at": "2026-12-14T08:16:53Z"
+    },
+    {
+      "name": "Encrypt PostgreSQL backup",
+      "conclusion": "success",
+      "completed_at": "2026-12-14T08:17:05Z"
+    },
+    {
+      "name": "Upload encrypted backup",
+      "conclusion": "success",
+      "completed_at": "2026-12-14T08:17:10Z"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success",
+      "completed_at": "2026-12-14T08:17:10Z"
+    }
+  ],
+  "artifact": {
+    "name": "eventku-db-backup-49242549002-1",
+    "size_in_bytes": 9141355,
+    "digest": "sha256:127c557ad85624c7b73b3f1be63cb46e5030f54cbabd45c2f71fd1d623878a47",
+    "created_at": "2026-12-14T08:17:10Z",
+    "expires_at": "2027-01-13T08:17:07Z"
+  },
+  "scope": "Metadata GitHub Actions. Cadangan manual ini belum diuji pemulihannya."
+}

@@ -1,0 +1,23 @@
+{
+  "version": "3c01ccd",
+  "start": "2026-12-14T18:37:12+07:00",
+  "end": "2026-12-14T18:37:44+07:00",
+  "profile": "catalog",
+  "scope": "loopback, synthetic",
+  "events": 4241,
+  "users": 82,
+  "registrations": 4119,
+  "metrics": {
+    "latency": {
+      "count": 1500,
+      "avg": 6.219910066666675,
+      "p(95)": 15.948899999999961,
+      "p(99)": 117.274565
+    },
+    "errors": {
+      "fails": 1500,
+      "rate": 0,
+      "passes": 0
+    }
+  }
+}

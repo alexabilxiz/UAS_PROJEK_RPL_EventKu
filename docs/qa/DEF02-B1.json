@@ -1,0 +1,23 @@
+{
+  "version": "workspace",
+  "start": "2026-12-14T18:37:50+07:00",
+  "end": "2026-12-14T18:38:22+07:00",
+  "profile": "catalog",
+  "scope": "loopback, synthetic",
+  "events": 4241,
+  "users": 82,
+  "registrations": 4119,
+  "metrics": {
+    "latency": {
+      "count": 1500,
+      "avg": 5.094309399999998,
+      "p(95)": 3.6169099999999994,
+      "p(99)": 107.75525599999999
+    },
+    "errors": {
+      "fails": 1500,
+      "rate": 0,
+      "passes": 0
+    }
+  }
+}

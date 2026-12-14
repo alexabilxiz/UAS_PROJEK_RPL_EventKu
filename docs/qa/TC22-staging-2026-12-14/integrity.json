@@ -1,0 +1,12 @@
+{
+  "database_name": "eventku_tc22",
+  "pg_version": "18.7 (1a43115)",
+  "users": 82,
+  "published": 258,
+  "submitted": 1368,
+  "drafts_created": 1368,
+  "registrations_created": 1592,
+  "over_quota": 0,
+  "seat_mismatches": 0,
+  "duplicate_pairs": 0
+}

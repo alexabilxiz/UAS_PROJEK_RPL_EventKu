@@ -1,0 +1,83 @@
+{
+  "start": "2026-12-14T15:22:45+07:00",
+  "end": "2026-12-14T15:27:00+07:00",
+  "scope": "loopback, synthetic",
+  "events": 4241,
+  "users": 82,
+  "registrations": 4119,
+  "metrics": {
+    "catalog": {
+      "latency": {
+        "p(95)": 2.9996,
+        "p(99)": 3.3655759999999995,
+        "count": 4528,
+        "avg": 2.111134143109543
+      },
+      "failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 4528
+      }
+    },
+    "participants": {
+      "latency": {
+        "count": 1500,
+        "avg": 14.523627200000007,
+        "p(95)": 49.6208,
+        "p(99)": 127.997686
+      },
+      "failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 1500
+      }
+    },
+    "submit": {
+      "latency": {
+        "avg": 16.169114933333336,
+        "p(95)": 29.687825,
+        "p(99)": 41.206904999999985,
+        "count": 750
+      },
+      "failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 750
+      }
+    },
+    "proposal": {
+      "latency": {
+        "count": 750,
+        "avg": 38.670952533333384,
+        "p(95)": 59.283,
+        "p(99)": 152.183922
+      },
+      "failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 750
+      }
+    },
+    "rsvp": {
+      "latency": {
+        "count": 750,
+        "avg": 15.61088186666667,
+        "p(95)": 61.55769999999991,
+        "p(99)": 134.0786209999999
+      },
+      "failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 750
+      }
+    }
+  },
+  "profile": "staged",
+  "versions": {
+    "node": "22.16.0",
+    "postgresql": "18.1",
+    "k6": "1.7.1"
+  },
+  "github_backend_ref": "1c588446dd809bb052932ec5474e86bfffc38854",
+  "rate_limit_enabled": false
+}

@@ -25,7 +25,7 @@ Postgres lokal tanpa SSL: isi `DATABASE_SSL=false`. Buat `JWT_SECRET` dengan
 npm test
 ```
 
-45 test (Jest + Supertest) berjalan pada PostgreSQL in-memory (`pg-mem`), tanpa perlu database sungguhan.
+Tes backend (Jest + Supertest) berjalan pada PostgreSQL in-memory (`pg-mem`), tanpa perlu database sungguhan.
 
 - `frontend-contract.test.js` menjalankan **service frontend asli** (`authService`, `eventService`, `registrationService`, `workspaceService`, dst.) terhadap server ini, sehingga bentuk respons yang dipakai UI ikut teruji.
 - `api-security.test.js`: token palsu/kedaluwarsa/dicabut, pembatasan peran dan kepemilikan, ID bukan UUID, SQL injection, JSON rusak, CORS, reset sandi, scheduler.
@@ -39,10 +39,18 @@ Batasan `pg-mem`: tidak menjalankan `ROLLBACK`, tidak mensimulasikan transaksi p
 db/            schema.sql, migrate.js, seed.js
 src/app.js     rangkaian middleware dan routing
 src/routes/    auth, events, registrations, organizer, admin, notifications, student, assets, categories
+src/repositories/ kueri SQL aplikasi per domain dan proyeksi bersama di selects.js
+src/db.js      pool per permintaan dan pengelolaan transaksi
 src/lib/       validators (sama dengan util frontend), serializers, notify, scheduler, csv, paginasi
 src/middleware auth (JWT + sesi di DB), errorHandler
 tests/
 ```
+
+## Akses data
+
+Rute memeriksa akses dan masukan, memanggil repository, lalu menyusun respons HTTP. Contohnya, `routes/events.js` memanggil `repositories/events.js#listPublished` untuk menerapkan filter yang sama pada isi halaman dan total katalog. Repository tidak menerima objek Express.
+
+Untuk operasi yang melibatkan beberapa repository, gunakan satu `transaction(async (q) => ...)` dan teruskan `q` ke setiap operasi dalam transaksi. Contohnya, reservasi kursi, pencatatan peserta, dan notifikasi harus berhasil atau dibatalkan bersama. Jangan membuka koneksi baru di tengah transaksi. Skema dan data awal tetap berada di `db/`.
 
 ## Endpoint (awalan `/api/v1`)
 

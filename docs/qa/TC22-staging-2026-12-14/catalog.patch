@@ -1,0 +1,34 @@
+diff --git a/backend/src/routes/events.js b/backend/src/routes/events.js
+index 00afea8..bf176c7 100644
+--- a/backend/src/routes/events.js
++++ b/backend/src/routes/events.js
+@@ -42,9 +42,12 @@ router.get('/', wrap(async (req, res) => {
+   if (to) add('e.start_at < ?', new Date(to));
+ 
+   const clause = where.join(' AND ');
+-  const { rows } = await query(
+-    `WITH page_events AS (
+-       SELECT e.* FROM events e WHERE ${clause}
++  // Ambil hanya kolom publik yang dipakai serializeEvent.
++  const fields = `e.id, e.title, e.description, e.category_id, e.organization_id,
++    e.start_at, e.end_at, e.location_or_link, e.poster_url, e.registration_mode,
++    e.audience, e.registration_url, e.quota, e.reserved_seats, e.status`;
++  const sql = `WITH page_events AS (
++       SELECT ${fields} FROM events e WHERE ${clause}
+        ORDER BY e.start_at ASC, e.id ASC LIMIT ${limit} OFFSET ${offset}
+      ), totals AS (
+        SELECT COUNT(*) AS total FROM events e WHERE ${clause}
+@@ -54,9 +57,10 @@ router.get('/', wrap(async (req, res) => {
+      LEFT JOIN page_events e ON TRUE
+      LEFT JOIN categories c ON c.id = e.category_id
+      LEFT JOIN organizations o ON o.id = e.organization_id
+-     ORDER BY e.start_at ASC, e.id ASC`, params,
+-  );
+-  // Totals still yields one row when the requested page has no events.
++     ORDER BY e.start_at ASC, e.id ASC`;
++  const started = performance.now();
++  const { rows } = await query(sql, params);
++  res.set('Server-Timing', `db;dur=${(performance.now() - started).toFixed(1)}`);
+   const data = rows[0].id == null ? [] : rows.map((row) => serializeEvent(row));
+   res.json({ data, total: Number(rows[0].total), page });
+ }));

@@ -1,4 +1,5 @@
-import { query } from '../db.js';
+import * as categoriesRepo from '../repositories/categories.js';
+import * as assetsRepo from '../repositories/assets.js';
 import { invalid } from './errors.js';
 import { isEventPosterReference, isEventTimestamp, isUploadPoster, safeHttpsUrl, text } from './validators.js';
 
@@ -25,7 +26,7 @@ export async function parseEventInput(body, { organizationId, current } = {}) {
 
   let categoryId = null;
   if (typeof input.categoryId === 'string') {
-    const { rows } = await query(`SELECT id, is_active FROM categories WHERE id = $1`, [input.categoryId]).catch(() => ({ rows: [] }));
+    const { rows } = await categoriesRepo.findById(input.categoryId).catch(() => ({ rows: [] }));
     if (rows.length && (rows[0].is_active || rows[0].id === current?.category_id)) categoryId = rows[0].id;
   }
   if (!categoryId) errors.categoryId = 'Pilih kategori yang aktif.';
@@ -39,7 +40,7 @@ export async function parseEventInput(body, { organizationId, current } = {}) {
   if (!isEventPosterReference(posterUrl)) errors.posterUrl = 'Poster harus berupa unggahan atau URL HTTPS.';
   else if (isUploadPoster(posterUrl)) {
     const posterId = posterUrl.split('/').at(-1);
-    const { rows } = await query(`SELECT organization_id FROM posters WHERE id = $1`, [posterId]);
+    const { rows } = await assetsRepo.findPosterOwner(posterId);
     if (!rows.length || rows[0].organization_id !== organizationId) errors.posterUrl = 'Poster unggahan tidak ditemukan.';
   }
 

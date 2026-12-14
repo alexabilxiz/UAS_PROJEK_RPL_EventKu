@@ -3,11 +3,11 @@ import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { config } from '../config.js';
-import { query, transaction } from '../db.js';
+import * as authRepo from '../repositories/auth.js';
 import { conflict, forbidden, invalid, isUuid, unauthorized, wrap } from '../lib/errors.js';
 import { dummyPasswordHash, hashPassword, verifyPassword } from '../lib/password.js';
 import { EMAIL_PATTERN, safeHttpsUrl, text } from '../lib/validators.js';
-import { USER_SELECT, serializeUser } from '../lib/serializers.js';
+import { serializeUser } from '../lib/serializers.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
@@ -55,8 +55,7 @@ async function issueToken(userId) {
   }
   const jti = randomUUID();
   const expiresAt = new Date(Date.now() + config.jwtExpiresInSeconds * 1000);
-  await query(`DELETE FROM sessions WHERE user_id = $1 AND expires_at <= $2`, [userId, new Date()]);
-  await query(`INSERT INTO sessions (jti, user_id, expires_at) VALUES ($1, $2, $3)`, [jti, userId, expiresAt]);
+  await authRepo.createSession(userId, jti, expiresAt);
   return jwt.sign({}, config.jwtSecret, {
     algorithm: 'HS256', subject: userId, jwtid: jti, expiresIn: config.jwtExpiresInSeconds,
   });
@@ -78,26 +77,21 @@ router.post('/register', authLimiter, wrap(async (req, res) => {
     const candidate = text(String(body.organizationId ?? ''));
     if (!isUuid(candidate)) fieldErrors.organizationId = 'ID organisasi tidak valid.';
     else {
-      const { rows } = await query(`SELECT id, status FROM organizations WHERE id = $1`, [candidate.toLowerCase()]);
+      const { rows } = await authRepo.findOrganization(candidate.toLowerCase());
       if (!rows.length || rows[0].status === 'suspended') fieldErrors.organizationId = 'Organisasi tidak ditemukan atau ditangguhkan.';
       else organizationId = rows[0].id;
     }
   }
   if (Object.keys(fieldErrors).length) throw invalid('Periksa kembali data pendaftaran Anda.', fieldErrors);
 
-  const existing = await query(`SELECT 1 FROM users WHERE email = $1`, [email]);
-  if (existing.rows.length) throw conflict('Email sudah terdaftar.');
+  if (await authRepo.emailExists(email)) throw conflict('Email sudah terdaftar.');
 
   const domain = email.split('@')[1];
   const ukwmsVerified = role === 'mahasiswa' && config.ukwmsEmailDomains.includes(domain);
   const status = role === 'penyelenggara' ? 'pending' : 'active';
   const userId = randomUUID();
   const passwordHash = await hashPassword(body.password);
-  await query(
-    `INSERT INTO users (id, name, email, password_hash, role, status, ukwms_verified, organization_id)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-    [userId, name, email, passwordHash, role, status, ukwmsVerified, organizationId],
-  );
+  await authRepo.createUser({ userId, name, email, passwordHash, role, status, ukwmsVerified, organizationId });
   res.status(201).json({ userId, role, status, organizationId });
 }));
 
@@ -105,7 +99,7 @@ router.post('/login', authLimiter, wrap(async (req, res) => {
   const email = text(req.body?.email).toLowerCase();
   const password = req.body?.password;
   if (!email || typeof password !== 'string' || password.length > 128) throw unauthorized('Email atau kata sandi salah.');
-  const { rows } = await query(`${USER_SELECT} WHERE u.email = $1`, [email]);
+  const { rows } = await authRepo.findByEmail(email);
   const user = rows[0];
   const matches = await verifyPassword(password, user?.password_hash ?? dummyPasswordHash());
   if (!user || !matches) throw unauthorized('Email atau kata sandi salah.');
@@ -116,7 +110,7 @@ router.post('/login', authLimiter, wrap(async (req, res) => {
 }));
 
 router.post('/logout', requireAuth, wrap(async (req, res) => {
-  await query(`DELETE FROM sessions WHERE jti = $1 AND user_id = $2`, [req.jti, req.user.id]);
+  await authRepo.deleteSession(req.jti, req.user.id);
   res.json({ message: 'Berhasil keluar.' });
 }));
 
@@ -132,8 +126,8 @@ router.patch('/me/profile', requireAuth, wrap(async (req, res) => {
   if (!name || name.length > 100) fieldErrors.name = 'Nama wajib diisi (maksimal 100 karakter).';
   if (rawPhoto && !photoUrl) fieldErrors.photoUrl = 'URL foto harus HTTPS.';
   if (Object.keys(fieldErrors).length) throw invalid('Periksa nama dan URL foto HTTPS.', fieldErrors);
-  await query(`UPDATE users SET name = $1, photo_url = $2 WHERE id = $3`, [name, photoUrl, req.user.id]);
-  const { rows } = await query(`${USER_SELECT} WHERE u.id = $1`, [req.user.id]);
+  await authRepo.updateProfile(name, photoUrl, req.user.id);
+  const { rows } = await authRepo.findUser(req.user.id);
   res.json(serializeUser(rows[0]));
 }));
 
@@ -148,27 +142,17 @@ router.patch('/me/password', requireAuth, wrap(async (req, res) => {
     });
   }
   const passwordHash = await hashPassword(password);
-  await transaction(async (q) => {
-    await q(`UPDATE users SET password_hash = $1 WHERE id = $2`, [passwordHash, req.user.id]);
-    // Perangkat lain harus login ulang; sesi yang sedang dipakai tetap hidup.
-    await q(`DELETE FROM sessions WHERE user_id = $1 AND jti <> $2`, [req.user.id, req.jti]);
-  });
+  await authRepo.changePassword(req.user.id, passwordHash, req.jti);
   res.json({ message: 'Kata sandi berhasil diubah.' });
 }));
 
 router.post('/forgot-password', authLimiter, wrap(async (req, res) => {
   const email = text(req.body?.email).toLowerCase();
   if (!EMAIL_PATTERN.test(email)) throw invalid('Masukkan email yang valid.', { email: 'Email tidak valid.' });
-  const { rows } = await query(`SELECT id FROM users WHERE email = $1 AND status = 'active'`, [email]);
+  const { rows } = await authRepo.findActiveUser(email);
   if (rows.length) {
     const token = randomBytes(32).toString('hex');
-    await transaction(async (q) => {
-      await q(`DELETE FROM password_resets WHERE user_id = $1`, [rows[0].id]);
-      await q(
-        `INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES ($1, $2, $3)`,
-        [sha256(token), rows[0].id, new Date(Date.now() + 15 * 60 * 1000)],
-      );
-    });
+    await authRepo.replaceResetToken(rows[0].id, sha256(token), new Date(Date.now() + 15 * 60 * 1000));
     // Belum ada layanan email. Tautan hanya dicetak di log selama pengembangan.
     if (!config.isProduction && !config.isTest) {
       console.log(`[reset-password] ${email}: ${config.frontendUrl}/atur-ulang-kata-sandi?token=${token}`);
@@ -183,16 +167,10 @@ router.post('/reset-password', authLimiter, wrap(async (req, res) => {
   if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token) || !validPassword(password)) {
     throw invalid('Tautan pemulihan atau kata sandi tidak valid.');
   }
-  const { rows } = await query(
-    `SELECT user_id FROM password_resets WHERE token_hash = $1 AND expires_at > $2`, [sha256(token), new Date()],
-  );
+  const { rows } = await authRepo.findResetToken(sha256(token), new Date());
   if (!rows.length) throw invalid('Tautan pemulihan atau kata sandi tidak valid.');
   const passwordHash = await hashPassword(password);
-  await transaction(async (q) => {
-    await q(`UPDATE users SET password_hash = $1 WHERE id = $2 AND status = 'active'`, [passwordHash, rows[0].user_id]);
-    await q(`DELETE FROM password_resets WHERE user_id = $1`, [rows[0].user_id]);
-    await q(`DELETE FROM sessions WHERE user_id = $1`, [rows[0].user_id]);
-  });
+  await authRepo.resetPassword(rows[0].user_id, passwordHash);
   res.json({ message: 'Kata sandi berhasil diatur ulang.' });
 }));
 

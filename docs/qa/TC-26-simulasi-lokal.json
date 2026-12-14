@@ -1,0 +1,100 @@
+{
+  "scope": "Simulasi lokal dengan data sintetis dalam satu sesi. Syarat tiga hari produksi belum terpenuhi.",
+  "postgres": "pg_dump (PostgreSQL) 18.1",
+  "age": "v1.4.0",
+  "recipient": "age14a6uykqttwdc2280vz9c0wdw8833pl5zc6hte04gg9alcx99894q68c48p",
+  "schema_sha256": "d5dca2a8513860d0ddb9bf42d1842a5a4354edf9f48ae3b1a4a12a47efcdcdc9",
+  "cycles": [
+    {
+      "cycle": 1,
+      "time": "2026-12-14T15:02:14+07:00",
+      "tables": 17,
+      "foreign_keys": 23,
+      "registrations": 1,
+      "encrypted_bytes": 32996,
+      "sha256": "7260fe7f8142c37423ddfa8a5a82e4f01f89558948e75e83b437802a581ecd9a",
+      "data_hash": "9d35d126f7d77db3ce8f01a46a1982ac242f268079d68f8b927baecb05a3b39b",
+      "wrong_key_rejected": true,
+      "corruption_rejected": true,
+      "restore": "PASS"
+    },
+    {
+      "cycle": 2,
+      "time": "2026-12-14T15:02:16+07:00",
+      "tables": 17,
+      "foreign_keys": 23,
+      "registrations": 2,
+      "encrypted_bytes": 33091,
+      "sha256": "5569933e424259d8f96c0e145b0b2794c34530492983ae57832c720b044802d4",
+      "data_hash": "6fb6de7e5d9a068d6cad663b49995a083335ab0c8fb6ff939ff2b1a057156956",
+      "wrong_key_rejected": true,
+      "corruption_rejected": true,
+      "restore": "PASS"
+    },
+    {
+      "cycle": 3,
+      "time": "2026-12-14T15:02:18+07:00",
+      "tables": 17,
+      "foreign_keys": 23,
+      "registrations": 3,
+      "encrypted_bytes": 33176,
+      "sha256": "33f448487a4374f359b4085df3b60d4b98bd5eae96bd76e251fc090cd6b5bf6e",
+      "data_hash": "a8caecd97749c3b041e73314a6b105235c6b356cadfa4d84e76b96ee93f1ad16",
+      "wrong_key_rejected": true,
+      "corruption_rejected": true,
+      "restore": "PASS"
+    },
+    {
+      "cycle": 4,
+      "time": "2026-12-14T15:02:19+07:00",
+      "tables": 17,
+      "foreign_keys": 23,
+      "registrations": 4,
+      "encrypted_bytes": 33263,
+      "sha256": "3ba154f5c51085a2af34050c06cfd2be171f6c5dc99e93084f8dcf6e26cf2f8d",
+      "data_hash": "d2f305e7b0481490b385e8ddbd49edc181f5a0893bc1c6332948a08017f69af7",
+      "wrong_key_rejected": true,
+      "corruption_rejected": true,
+      "restore": "PASS"
+    },
+    {
+      "cycle": 5,
+      "time": "2026-12-14T15:02:21+07:00",
+      "tables": 17,
+      "foreign_keys": 23,
+      "registrations": 5,
+      "encrypted_bytes": 33347,
+      "sha256": "a9bce20ce406c832833ab66189af3d541e45a094e5a964ea669ab8ea34eaf667",
+      "data_hash": "20fcb61f47a1c250a15551c823270465e6645c46bdfcd6ea3dc8f8bb159514ae",
+      "wrong_key_rejected": true,
+      "corruption_rejected": true,
+      "restore": "PASS"
+    },
+    {
+      "cycle": 6,
+      "time": "2026-12-14T15:02:22+07:00",
+      "tables": 17,
+      "foreign_keys": 23,
+      "registrations": 6,
+      "encrypted_bytes": 33433,
+      "sha256": "5893a3e694cf54b790d94eff240f9cad69bbb4b72c02f3f13c5d945f12dac2cb",
+      "data_hash": "8bbb11595135e1454ce439fe45f7480ef4dabe0aab9c98a33687d2279d478375",
+      "wrong_key_rejected": true,
+      "corruption_rejected": true,
+      "restore": "PASS"
+    },
+    {
+      "cycle": 7,
+      "time": "2026-12-14T15:02:24+07:00",
+      "tables": 17,
+      "foreign_keys": 23,
+      "registrations": 7,
+      "encrypted_bytes": 33518,
+      "sha256": "ac90426429e9a1d5bde9fdd6b9836badaac1d9db0dc53c08be8dead29eff383d",
+      "data_hash": "558447675d8bbe885a473a96c17cc7538e19cc472eecd52fa63cf71493fd5bf8",
+      "wrong_key_rejected": true,
+      "corruption_rejected": true,
+      "restore": "PASS"
+    }
+  ]
+}

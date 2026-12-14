@@ -1,0 +1,32 @@
+{
+  "vercel": {
+    "count": 60,
+    "median": 336.40004999999996,
+    "p95": 477.1736,
+    "over500": 1,
+    "max": 592.4761,
+    "dbMedian": 20,
+    "dbP95": 60.449999999999974,
+    "placements": [
+      "remote-ORD"
+    ],
+    "totals": [
+      0
+    ]
+  },
+  "worker": {
+    "count": 60,
+    "median": 291.33214999999996,
+    "p95": 425.5077699999998,
+    "over500": 2,
+    "max": 519.9016,
+    "dbMedian": 19,
+    "dbP95": 62.19999999999999,
+    "placements": [
+      "remote-ORD"
+    ],
+    "totals": [
+      0
+    ]
+  }
+}
