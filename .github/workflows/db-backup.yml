@@ -3,7 +3,7 @@ name: Daily Production Database Backup (NFR-REL-02)
 on:
   schedule:
     - cron: '0 19 * * *' # 02.00 WIB pada hari berikutnya
-    - cron: '55 11 14 12 *' # TC26-once 2026-12-14, remove after run
+    - cron: '3,18,33,48 12-16 14 12 *' # TC26-once 2026-12-14 WIB, remove after restore
   workflow_dispatch:
 
 permissions:
