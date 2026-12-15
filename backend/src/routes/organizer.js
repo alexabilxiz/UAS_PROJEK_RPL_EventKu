@@ -6,7 +6,7 @@ import { conflict, invalid, notFound, uuidOr404, wrap } from '../lib/errors.js';
 import { iso, serializeEvent } from '../lib/serializers.js';
 import { pageParams } from '../lib/pagination.js';
 import { parseEventInput } from '../lib/eventInput.js';
-import { notifyRegistrants } from '../lib/notify.js';
+import { events as domainEvents } from '../domainEvents.js';
 import { participantsCsv } from '../lib/csv.js';
 import { requireAuth, requireRole, requireVerifiedOrganization } from '../middleware/auth.js';
 
@@ -62,7 +62,7 @@ router.patch('/events/:eventId', wrap(async (req, res) => {
     await transaction(async (q) => {
       const done = await organizerRepo.cancelEvent(q, current);
       if (!done.rowCount) throw conflict('Event sudah berubah. Muat ulang halaman lalu coba lagi.');
-      await notifyRegistrants(q, current, 'event_dibatalkan');
+      await domainEvents.cancelled(q, current);
     });
   } else {
     const fields = await parseEventInput(req.body.event, { organizationId: req.user.organization_id, current });
@@ -72,12 +72,12 @@ router.patch('/events/:eventId', wrap(async (req, res) => {
     const scheduleChanged = fields.startAt.getTime() !== current.start_at.getTime()
       || fields.endAt.getTime() !== current.end_at.getTime()
       || fields.locationOrLink !== current.location_or_link;
-    const republish = current.status === 'disetujui' && scheduleChanged; // perubahan jadwal event tayang → moderasi ulang
+    const republish = current.status === 'disetujui' && scheduleChanged; // perubahan jadwal event tayang â†’ moderasi ulang
     const nextStatus = republish ? 'menunggu_moderasi' : current.status === 'ditolak' ? 'draft' : current.status;
     await transaction(async (q) => {
       const done = await organizerRepo.updateEvent(q, current, fields, nextStatus, republish);
       if (!done.rowCount) throw conflict('Event sudah berubah. Muat ulang halaman lalu coba lagi.');
-      if (republish) await notifyRegistrants(q, current, 'jadwal_berubah');
+      if (republish) await domainEvents.rescheduled(q, current);
     });
   }
   const { rows } = await eventsRepo.findById(current.id);

@@ -123,3 +123,28 @@ test('Sprint 2 regression: RSVP on page two is shown as already registered', asy
   await expect(page.getByText('Anda sudah terdaftar di event ini.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Daftar Event', exact: true })).toHaveCount(0);
 });
+
+test('US-26 US-27 filter category and highlight only active registrations', async ({page})=>{
+  const other={...event,eventId:'second',title:'Seminar Kampus',categoryName:'Seminar'};
+  await page.addInitScript(()=>sessionStorage.setItem('eventku.auth.token','test-calendar-token'));
+  await page.route('**/api/v1/**',async route=>{
+    const url=new URL(route.request().url());
+    const reply=json=>route.fulfill({json});
+    if(url.pathname.endsWith('/auth/me'))return reply({userId:'student-01',name:'Mahasiswa Uji',email:'student@example.test',role:'mahasiswa',status:'active',organization:null});
+    if(url.pathname.endsWith('/categories'))return reply({data:[{categoryId:'one',name:'Workshop'},{categoryId:'two',name:'Seminar'}]});
+    if(url.pathname.endsWith('/registrations/me'))return reply({data:[{registrationId:'r1',eventId:event.eventId,status:'aktif'},{registrationId:'r2',eventId:'second',status:'dibatalkan'}],page:1,total:2});
+    if(url.pathname.endsWith('/events')){
+      const data=url.searchParams.get('category')==='two'?[other]:[event,other];
+      return reply({data,page:1,total:data.length});
+    }
+    return route.fulfill({status:404,json:{}});
+  });
+  await page.goto('/events/calendar?month=2035-11');
+  await expect(page.getByText('Terdaftar',{exact:true})).toHaveCount(1);
+  await expect(page.locator('.calendar-registered-dot')).toHaveCount(1);
+  await page.locator('#calendar-category').selectOption('two');
+  await expect(page.getByRole('link',{name:event.title})).toHaveCount(0);
+  await expect(page.getByRole('link',{name:other.title})).toBeVisible();
+  await expect(page.locator('.calendar-registered-dot')).toHaveCount(0);
+  await expect(page.getByText('Terdaftar',{exact:true})).toHaveCount(0);
+});

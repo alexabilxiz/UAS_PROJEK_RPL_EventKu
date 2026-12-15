@@ -10,3 +10,11 @@ frontend/test-results/
 .env.*
 !.env.example
 *.local
+
+# Local database exports and age identities
+*.dump
+*.dump.age
+*.sql.gz
+*.key
+eventku-db-backup-*.zip
+eventku-db-backup-*.7z

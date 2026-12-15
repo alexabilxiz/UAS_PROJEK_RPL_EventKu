@@ -1,0 +1,50 @@
+import {createApp} from './src/app.js';
+import {query,closePool} from './src/db.js';
+import request from 'supertest';
+import bcrypt from 'bcryptjs';
+import {randomUUID,randomBytes} from 'node:crypto';
+import {writeFileSync} from 'node:fs';
+if(!/^postgresql:\/\/eventku_test:[^@]+@127\.0\.0\.1:\d+\/retest$/.test(process.env.DATABASE_URL))throw Error('isolated db required');
+const app=createApp(),base='/api/v1',org=randomUUID(),cat=randomUUID(),secret=randomBytes(15).toString('hex'),hash=await bcrypt.hash(secret,4);
+const http=(m,path,t,body)=>{let r=request(app)[m](base+path);if(t)r.set('Authorization','Bearer '+t);return body?r.send(body):r};
+const login=(email,password=secret)=>http('post','/auth/login',null,{email,password});
+async function user(role,i){
+ const email='test'+i+'@student.ukwms.ac.id';
+ await query('INSERT INTO users(id,name,email,password_hash,role,status,ukwms_verified,organization_id) VALUES ($1,$2,$3,$4,$5,$6,true,$7)',[randomUUID(),'Test',email,hash,role,'active',role==='penyelenggara'?org:null]);
+ const token=(await login(email)).body.accessToken;
+ if(!token)throw Error('test fixture login');
+ return {token,email};
+}
+const result={started:new Date().toISOString(),environment:'Local Express API, synthetic accounts, disposable PostgreSQL',postgres:(await query('SHOW server_version')).rows[0].server_version};
+try{
+ await query("INSERT INTO organizations(id,name,status) VALUES ($1,'Test','verified')",[org]);
+ await query("INSERT INTO categories(id,name) VALUES ($1,'Test')",[cat]);
+ const u=await user('mahasiswa',0);
+ const a=[(await login(u.email,'wrongpassword')).status,(await login(u.email)).status,(await http('get','/auth/me',u.token)).status,(await http('post','/auth/logout',u.token)).status,(await http('get','/auth/me',u.token)).status];
+ result['TC-03']={wrong_login:a[0],valid_login:a[1],me:a[2],logout:a[3],me_after_logout:a[4],pass:a.join()==='401,200,200,200,401'};
+ const owner=await user('penyelenggara',10),admin=await user('admin',11);
+ const draft=()=>http('post','/events',owner.token,{title:'Uji kuota',description:'Data sintetis',categoryId:cat,startAt:new Date(Date.now()+86400000*3).toISOString(),endAt:new Date(Date.now()+86400000*4).toISOString(),locationOrLink:'Aula',posterUrl:'https://example.org/test.png',quota:1});
+ const pre=await draft(),id=pre.body.eventId;
+ if(!id)throw Error('draft '+pre.status);
+ const submit=()=>http('patch','/events/'+id+'/submit',owner.token);
+ const setAccount=status=>query('UPDATE users SET status=$1 WHERE email=$2',[status,owner.email]);
+ const setOrg=status=>query('UPDATE organizations SET status=$1 WHERE id=$2',[status,org]);
+ await setAccount('pending');
+ const pending=[(await login(owner.email)).status,(await draft()).status,(await submit()).status];
+ await setAccount('active');await setOrg('pending');
+ const unverified=[(await draft()).status,(await submit()).status];
+ await setOrg('verified');
+ const active=[(await draft()).status,(await submit()).status];
+ const state=(await query('SELECT status FROM events WHERE id=$1',[id])).rows[0].status;
+ result['TC-05']={pending_login_draft_submit:pending,unverified_org_draft_submit:unverified,verified_draft_submit:active,state,pass:pending[0]===403&&pending.slice(1).every(x=>[401,403].includes(x))&&unverified.join()==='403,403'&&active.join()==='201,200'&&state==='menunggu_moderasi'};
+ const mod=await http('patch','/admin/events/moderation/'+id,admin.token,{status:'disetujui'});
+ if(mod.status!==200)throw Error('approve '+mod.status);
+ const students=await Promise.all(Array.from({length:8},(_,i)=>user('mahasiswa',i+1)));
+ const seats=async()=> (await query('SELECT quota,reserved_seats,quota-reserved_seats AS remaining,(SELECT count(*) FROM registrations WHERE event_id=$1) AS registrations FROM events WHERE id=$1',[id])).rows[0];
+ const before=await seats();
+ const replies=await Promise.all(students.map(s=>http('post','/events/'+id+'/registrations',s.token)));
+ const after=await seats(),codes=replies.map(r=>r.status);
+ result['TC-16']={before,codes,after,pass:before.remaining===1&&before.registrations===0&&codes.filter(c=>c===201).length===1&&codes.filter(c=>c===409).length===7&&after.registrations===1&&after.remaining===0};
+ result.finished=new Date().toISOString();
+ writeFileSync(process.argv[2],JSON.stringify(result,null,2),{flag:'wx'});console.log(JSON.stringify(result));
+}finally{await closePool()}

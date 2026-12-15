@@ -18,7 +18,7 @@
     "crons": ["*/5 * * * *"]
   },
   "placement": {
-    "mode": "smart"
+    "region": "aws:us-east-2"
   },
   "observability": {
     "enabled": true

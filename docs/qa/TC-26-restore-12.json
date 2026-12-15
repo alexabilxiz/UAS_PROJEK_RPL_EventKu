@@ -1,0 +1,23 @@
+{
+  "trigger": "Windows Task Scheduler",
+  "task": "EventKu-TC26-20261214",
+  "source": "https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/actions/runs/49288694829",
+  "event": "workflow_dispatch",
+  "date_wib": "2026-12-14",
+  "commit": "ec922909ed1dc1ebcab3b1c47876110b042628ef",
+  "created_at": "2026-12-14T12:42:05Z",
+  "artifact_bytes": 9141355,
+  "github_digest": "sha256:e58891cdff3f9a7fe5a6ac8f65b24ed26c0f655db737b4f0dccdeb26b0d3671e",
+  "encrypt_upload": "success",
+  "checked_at": "2026-12-14T12:42:56.637Z",
+  "archive": "eventku-20261214T124217Z.dump.age",
+  "sha256_encrypted": "ac2fd1aad7ec3955c7354046b5b6b19fd19c13d18503f0d1b62f379dd62d93ec",
+  "postgres": "18.1",
+  "decrypted": true,
+  "restore": "PASS",
+  "public_tables": 17,
+  "expected_tables_read": 17,
+  "validated_fk": 23,
+  "invalid_indexes": 0,
+  "temporary_cluster_removed": true
+}

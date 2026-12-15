@@ -5,7 +5,7 @@ import * as adminRepo from '../repositories/admin.js';
 import { conflict, forbidden, invalid, notFound, uuidOr404, wrap } from '../lib/errors.js';
 import { iso, serializeEvent } from '../lib/serializers.js';
 import { pageParams } from '../lib/pagination.js';
-import { notifyInterested, notifyRegistrants } from '../lib/notify.js';
+import { events as domainEvents } from '../domainEvents.js';
 import { text } from '../lib/validators.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 
@@ -142,8 +142,8 @@ router.patch('/events/moderation/:eventId', wrap(async (req, res) => {
     const updated = await adminRepo.moderateEvent(q, status, finalReason, id, expected);
     if (!updated.rowCount) throw conflict('Status event sudah berubah.');
     await adminRepo.recordDecision(q, event, req.user.name, status, finalReason);
-    if (status === 'disetujui') await notifyInterested(q, event);
-    if (status === 'dibatalkan') await notifyRegistrants(q, event, 'event_dibatalkan');
+    if (status === 'disetujui') await domainEvents.published(q, event);
+    if (status === 'dibatalkan') await domainEvents.cancelled(q, event);
   });
   res.json({ eventId: id, status });
 }));

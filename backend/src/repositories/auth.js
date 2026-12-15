@@ -24,11 +24,18 @@ export async function replaceResetToken(userId, tokenHash, expiresAt) {
   });
 }
 
-export async function resetPassword(userId, passwordHash) {
-  await transaction(async (q) => {
-    await q(`UPDATE users SET password_hash = $1 WHERE id = $2 AND status = 'active'`, [passwordHash, userId]);
-    await q(`DELETE FROM password_resets WHERE user_id = $1`, [userId]);
-    await q(`DELETE FROM sessions WHERE user_id = $1`, [userId]);
+export async function resetPassword(userId, passwordHash, tokenHash) {
+  return transaction(async (q) => {
+    const consumed = await q(
+      'DELETE FROM password_resets WHERE user_id = $1 AND token_hash = $2 AND expires_at > $3 RETURNING user_id',
+      [userId, tokenHash, new Date()],
+    );
+    if (!consumed.rowCount) return false;
+    const updated = await q(`UPDATE users SET password_hash = $1 WHERE id = $2 AND status = 'active'`, [passwordHash, userId]);
+    if (!updated.rowCount) return false;
+    await q('DELETE FROM password_resets WHERE user_id = $1', [userId]);
+    await q('DELETE FROM sessions WHERE user_id = $1', [userId]);
+    return true;
   });
 }
 

@@ -1,6 +1,6 @@
 import * as categoriesRepo from '../repositories/categories.js';
 import * as assetsRepo from '../repositories/assets.js';
-import { invalid } from './errors.js';
+import { invalid, isUuid } from './errors.js';
 import { isEventPosterReference, isEventTimestamp, isUploadPoster, safeHttpsUrl, text } from './validators.js';
 
 const MAX_QUOTA = 100_000;
@@ -25,8 +25,8 @@ export async function parseEventInput(body, { organizationId, current } = {}) {
   if (!locationOrLink || locationOrLink.length > 500) errors.locationOrLink = 'Lokasi atau tautan wajib diisi (maksimal 500 karakter).';
 
   let categoryId = null;
-  if (typeof input.categoryId === 'string') {
-    const { rows } = await categoriesRepo.findById(input.categoryId).catch(() => ({ rows: [] }));
+  if (isUuid(input.categoryId)) {
+    const { rows } = await categoriesRepo.findById(input.categoryId);
     if (rows.length && (rows[0].is_active || rows[0].id === current?.category_id)) categoryId = rows[0].id;
   }
   if (!categoryId) errors.categoryId = 'Pilih kategori yang aktif.';

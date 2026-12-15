@@ -1,0 +1,14 @@
+{
+  "site": "https://eventku-ukwms.vercel.app",
+  "start": "2026-12-15T16:53:01.770Z",
+  "end": "2026-12-15T17:03:01.770Z",
+  "n": 120,
+  "interval": 5000,
+  "timeout": 4500,
+  "paths": [
+    "/events",
+    "/health",
+    "/api/v1/categories"
+  ],
+  "target": 99
+}
