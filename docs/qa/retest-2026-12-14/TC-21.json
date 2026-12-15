@@ -1,0 +1,137 @@
+{
+  "base": "https://eventku-ukwms.vercel.app",
+  "started": "2026-12-14T12:57:03.482Z",
+  "browser": "156.0.8078.4",
+  "width": 360,
+  "height": 800,
+  "cache": "new context, disabled cache, no service worker",
+  "mbps": 4,
+  "rtt_ms": 170,
+  "threshold_ms": 3000,
+  "samples": [
+    {
+      "path": "/",
+      "n": 1,
+      "at": "2026-12-14T12:57:03.859Z",
+      "status": 200,
+      "load_ms": 3573,
+      "dom_ms": 3573,
+      "width": 360,
+      "heading": "Pengalaman baru,\ndimulai dari sini.",
+      "heading_ms": 3691,
+      "valid": true,
+      "errors": [],
+      "api": []
+    },
+    {
+      "path": "/events",
+      "n": 1,
+      "at": "2026-12-14T12:57:08.296Z",
+      "status": 200,
+      "load_ms": 749,
+      "dom_ms": 749,
+      "width": 360,
+      "heading": "Event UKWMS",
+      "heading_ms": 848,
+      "valid": true,
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/events",
+          200
+        ],
+        [
+          "/api/v1/categories",
+          200
+        ]
+      ]
+    },
+    {
+      "path": "/",
+      "n": 2,
+      "at": "2026-12-14T12:57:10.350Z",
+      "status": 200,
+      "load_ms": 783,
+      "dom_ms": 783,
+      "width": 360,
+      "heading": "Pengalaman baru,\ndimulai dari sini.",
+      "heading_ms": 843,
+      "valid": true,
+      "errors": [],
+      "api": []
+    },
+    {
+      "path": "/events",
+      "n": 2,
+      "at": "2026-12-14T12:57:11.975Z",
+      "status": 200,
+      "load_ms": 761,
+      "dom_ms": 761,
+      "width": 360,
+      "heading": "Event UKWMS",
+      "heading_ms": 831,
+      "valid": true,
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/events",
+          200
+        ],
+        [
+          "/api/v1/categories",
+          200
+        ]
+      ]
+    },
+    {
+      "path": "/",
+      "n": 3,
+      "at": "2026-12-14T12:57:14.190Z",
+      "status": 200,
+      "load_ms": 763,
+      "dom_ms": 763,
+      "width": 360,
+      "heading": "Pengalaman baru,\ndimulai dari sini.",
+      "heading_ms": 821,
+      "valid": true,
+      "errors": [],
+      "api": []
+    },
+    {
+      "path": "/events",
+      "n": 3,
+      "at": "2026-12-14T12:57:15.845Z",
+      "status": 200,
+      "load_ms": 762,
+      "dom_ms": 762,
+      "width": 360,
+      "heading": "Event UKWMS",
+      "heading_ms": 844,
+      "valid": true,
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/events",
+          200
+        ],
+        [
+          "/api/v1/categories",
+          200
+        ]
+      ]
+    }
+  ],
+  "means": [
+    {
+      "path": "/",
+      "load_ms": 1706.3333333333333,
+      "heading_ms": 1785
+    },
+    {
+      "path": "/events",
+      "load_ms": 757.3333333333334,
+      "heading_ms": 841
+    }
+  ],
+  "pass": true
+}

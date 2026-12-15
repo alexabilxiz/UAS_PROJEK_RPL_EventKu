@@ -1,5 +1,11 @@
 # EventKu
 
+**UAS · 13 Desember 2026** — [Laporan tujuh bab](docs/reports/EventKu_UAS_2026.pdf) · [Slide v2](docs/presentations/EventKu_UAS_Kelompok_IV_v2.pptx) · [Panduan demo](docs/implementation/bambang/week16/README.md)
+
+Di Windows, klik dua kali **Demo-EventKu.cmd** setelah mengekstrak proyek. Node.js 22.12+ dan npm diperlukan. Instalasi pertama memerlukan internet. Mode ini menyediakan sepuluh kegiatan simulasi dan dua pengajuan moderasi. Tutup server dengan Ctrl+C lalu jalankan kembali untuk mengulang. Di sistem lain jalankan `npm ci` lalu `npm run dev:demo` di folder frontend. Untuk menguji alur demo gunakan `npx playwright test -c playwright.demo.config.js` setelah instalasi Chromium Playwright.
+
+[Petunjuk cadangan terenkripsi](docs/qa/backup.md) menjelaskan konfigurasi yang dibutuhkan pemilik repositori.
+
 **Website Kumpulan dan Pendaftaran Event Kampus** — Proyek UAS Mata Kuliah **INF300 Rekayasa Perangkat Lunak**, Kelompok IV, S1 Informatika, Fakultas Teknik UKWMS.
 
 ## Tautan Cepat
@@ -13,7 +19,7 @@
 | **Dokumentasi QA Alexa** | [QA Test Suite di Fern](https://alexa-bix-s-team.docs.buildwithfern.com/) · [Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e) |
 | **Spesifikasi OpenAPI & Koleksi Postman** | [OpenAPI](docs/openapi.yaml) · [Postman API Lengkap](docs/postman/EventKu_Production_API_postman_collection.json) · [Smoke Test Vercel](docs/postman/EventKu_Production_Smoke_postman_collection.json) · [QA Lokal](docs/postman/EventKu_API_QA_postman_collection.json) |
 | **Dokumentasi Arsitektur & Frontend** | [`DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md`](docs/implementation/bambang/week15/DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md) · [Lucidchart As-Built (Arsitektur & ERD 17 Tabel)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120) · [Figma Layar Tambahan (As-Built UAS)](https://www.figma.com/design/MFsGfDpgd9SYjqdvOXsIQ3) |
-| **Laporan Akhir, BAST, & Slide UAS** | [`EventKu_Laporan_Akhir_Kelompok_IV.pdf`](docs/reports/EventKu_Laporan_Akhir_Kelompok_IV.pdf) · [`BAST_dan_Retrospective_EventKu.md`](docs/reports/BAST_dan_Retrospective_EventKu.md) · [`EventKu_UAS_Kelompok_IV.pptx`](docs/presentations/EventKu_UAS_Kelompok_IV.pptx) |
+| **Laporan Akhir, BAST, & Slide UAS** | [`EventKu_Laporan_Akhir_Kelompok_IV.pdf`](docs/reports/EventKu_Laporan_Akhir_Kelompok_IV.pdf) · [`BAST_dan_Retrospective_EventKu.md`](docs/reports/BAST_dan_Retrospective_EventKu.md) · [`EventKu_UAS_Kelompok_IV_v2.pptx`](docs/presentations/EventKu_UAS_Kelompok_IV_v2.pptx) |
 
 ## Tim Pengembang (Kelompok IV)
 
@@ -72,7 +78,7 @@ Arahkan `API_PROXY_TARGET` pada `frontend/.env.local` ke server backend (`http:/
 ### 3. Pengujian Otomatis
 
 ```powershell
-cd backend; npm test                        # 64 tes Jest (unit, keamanan, kontrak, UAT API, Swagger)
+cd backend; npm test                        # 122 tes Jest (unit, keamanan, kontrak, UAT API, Swagger)
 cd frontend; npm test                       # 73 tes unit Vitest
 cd frontend; npx playwright test --workers=2 # 36 tes regresi browser Chromium
 ```
@@ -92,7 +98,7 @@ cd frontend; npx playwright test --workers=2 # 36 tes regresi browser Chromium
 
 **Arsitektur Produksi Final:**
 - **Frontend Utama & Reverse Proxy (Vercel):** https://eventku-ukwms.vercel.app — menyajikan frontend SPA Vite (`frontend/dist`) dan meneruskan `/api/*` serta `/health` secara *same-origin* melalui [`vercel.json`](vercel.json) agar dapat diakses seluruh jaringan termasuk data seluler Indonesia (XL/Telkomsel/Indosat) tanpa terdampak blokir DNS `*.workers.dev`.
-- **Backend API, Cron Trigger, Swagger UI & URL Cadangan (Cloudflare Workers):** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev (`uas-projek-rpl-eventku`) — menjalankan Express API Worker (`backend/src/worker.js` via `cloudflare:node` `httpServerHandler`), Smart Placement, Cron Trigger tiap 5 menit (`*/5 * * * *`), dan Swagger UI self-hosted ([`/api-docs/`](https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/)).
+- **Backend API, Cron Trigger, Swagger UI & URL Cadangan (Cloudflare Workers):** https://uas-projek-rpl-eventku.yuhugelo4.workers.dev (`uas-projek-rpl-eventku`) — menjalankan Express API Worker (`backend/src/worker.js` via `cloudflare:node` `httpServerHandler`), Placement Hint `aws:us-east-2` mengikuti region Neon, Cron Trigger tiap 5 menit (`*/5 * * * *`), dan Swagger UI self-hosted ([`/api-docs/`](https://uas-projek-rpl-eventku.yuhugelo4.workers.dev/api-docs/)).
 - **Database:** **Neon PostgreSQL** melalui `@neondatabase/serverless` (`poolQueryViaFetch: true` untuk query tunggal + WebSocket interaktif untuk transaksi RSVP atomik).
 - **Build & Deploy dari root repositori** *(dengan secrets `DATABASE_URL` dan `JWT_SECRET` di Cloudflare Workers)*:
 

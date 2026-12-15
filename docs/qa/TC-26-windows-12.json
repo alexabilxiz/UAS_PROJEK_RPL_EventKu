@@ -1,0 +1,33 @@
+{
+  "task": "EventKu-TC26-20261214",
+  "trigger": "MSFT_TaskTimeTrigger",
+  "start": "2026-12-14T19:42:00+07:00",
+  "end": "2026-12-14T23:49:00",
+  "interval": "PT15M",
+  "last_run": "2026-12-14T19:42:00+07:00",
+  "next_planned": "2026-12-14T19:57:00+07:00",
+  "log": [
+    {
+      "time": "2026-12-14T12:42:00.644Z",
+      "task": "EventKu-TC26-20261214",
+      "status": "timer"
+    },
+    {
+      "time": "2026-12-14T12:42:05.78Z",
+      "task": "EventKu-TC26-20261214",
+      "status": "dispatched",
+      "id": "49288694829"
+    },
+    {
+      "time": "2026-12-14T12:42:57.96Z",
+      "task": "EventKu-TC26-20261214",
+      "status": "restore_pass",
+      "id": "49288694829"
+    }
+  ],
+  "github_url": "https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/actions/runs/49288694829",
+  "github_event": "workflow_dispatch",
+  "github_created": "2026-12-14T12:42:05Z",
+  "github_commit": "ec922909ed1dc1ebcab3b1c47876110b042628ef",
+  "final_state": "Disabled"
+}

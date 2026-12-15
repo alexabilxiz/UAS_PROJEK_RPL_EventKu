@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-14T12:00:39.562Z",
+  "archive": "eventku-20261214T081653Z.dump.age",
+  "sha256_encrypted": "0395a601d0296a7f2a3e4bf566548e9271b0b32e6028355de319e214c5c69ce6",
+  "postgres": "18.1",
+  "decrypted": true,
+  "restore": "PASS",
+  "public_tables": 17,
+  "expected_tables_read": 17,
+  "validated_fk": 23,
+  "invalid_indexes": 0,
+  "source": "https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/actions/runs/49242549002",
+  "event": "workflow_dispatch",
+  "temporary_cluster_removed": true
+}

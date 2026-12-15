@@ -1,0 +1,56 @@
+{
+  "started": "2026-12-14T12:58:20.033Z",
+  "environment": "Local Express API, synthetic accounts, disposable PostgreSQL",
+  "postgres": "18.1",
+  "TC-03": {
+    "wrong_login": 401,
+    "valid_login": 200,
+    "me": 200,
+    "logout": 200,
+    "me_after_logout": 401,
+    "pass": true
+  },
+  "TC-05": {
+    "pending_login_draft_submit": [
+      403,
+      401,
+      401
+    ],
+    "unverified_org_draft_submit": [
+      403,
+      403
+    ],
+    "verified_draft_submit": [
+      201,
+      200
+    ],
+    "state": "menunggu_moderasi",
+    "pass": true
+  },
+  "TC-16": {
+    "before": {
+      "quota": 1,
+      "reserved_seats": 0,
+      "remaining": 1,
+      "registrations": 0
+    },
+    "codes": [
+      201,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409
+    ],
+    "after": {
+      "quota": 1,
+      "reserved_seats": 1,
+      "remaining": 0,
+      "registrations": 1
+    },
+    "pass": true
+  },
+  "finished": "2026-12-14T12:58:20.452Z"
+}
