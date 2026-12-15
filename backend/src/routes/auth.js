@@ -153,10 +153,8 @@ router.post('/forgot-password', authLimiter, wrap(async (req, res) => {
   if (rows.length) {
     const token = randomBytes(32).toString('hex');
     await authRepo.replaceResetToken(rows[0].id, sha256(token), new Date(Date.now() + 15 * 60 * 1000));
-    // Belum ada layanan email. Tautan hanya dicetak di log selama pengembangan.
-    if (!config.isProduction && !config.isTest) {
-      console.log(`[reset-password] ${email}: ${config.frontendUrl}/atur-ulang-kata-sandi?token=${token}`);
-    }
+      // Password recovery is independent of the optional event email preference.
+      req.sendPasswordReset?.(email, token);
   }
   // Jawaban sama untuk email terdaftar maupun tidak (mencegah enumerasi akun).
   res.json({ message: 'Jika akun tersedia, tautan pemulihan akan dikirim.' });
@@ -170,7 +168,8 @@ router.post('/reset-password', authLimiter, wrap(async (req, res) => {
   const { rows } = await authRepo.findResetToken(sha256(token), new Date());
   if (!rows.length) throw invalid('Tautan pemulihan atau kata sandi tidak valid.');
   const passwordHash = await hashPassword(password);
-  await authRepo.resetPassword(rows[0].user_id, passwordHash);
+    const changed = await authRepo.resetPassword(rows[0].user_id, passwordHash, sha256(token));
+    if (!changed) throw invalid('Tautan pemulihan atau kata sandi tidak valid.');
   res.json({ message: 'Kata sandi berhasil diatur ulang.' });
 }));
 

@@ -44,7 +44,7 @@ export async function gmailSubmit(connect, user, password, item, subject, before
     await command('MAIL FROM:<' + user + '>', 250);
     await command('RCPT TO:<' + item.to_email + '>', 250);
     await command('DATA', 354);
-    const text = subject + ' untuk kegiatan ' + item.title + '.\r\nLihat rincian di https://eventku-ukwms.vercel.app/';
+    const text = item.bodyText ?? (subject + ' untuk kegiatan ' + item.title + '.\r\nLihat rincian di https://eventku-ukwms.vercel.app/');
     const message = [
       'From: EventKu <' + user + '>', 'To: <' + item.to_email + '>',
       'Date: ' + new Date().toUTCString(), 'Message-ID: <' + item.id + '@eventku-ukwms.vercel.app>',
