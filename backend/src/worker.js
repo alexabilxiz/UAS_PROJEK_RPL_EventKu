@@ -5,6 +5,7 @@ import { createApp } from './app.js';
 import { refreshConfig } from './config.js';
 import { runWithPool } from './db.js';
 import { runScheduledJobs } from './lib/scheduler.js';
+import { sendPasswordReset } from './lib/resetMail.js';
 
 // COUNT/SUM dari PostgreSQL berupa bigint (string); ubah ke number.
 types.setTypeParser(20, (value) => Number(value));
@@ -45,6 +46,12 @@ function getHandler() {
     createRequestPool(req) {
       const reqId = req.headers['x-eventku-req-id'];
       const ctxInfo = typeof reqId === 'string' ? requestContexts.get(reqId) : null;
+      if (ctxInfo) {
+        req.sendPasswordReset = (email, token) => {
+          const delivery = sendPasswordReset(ctxInfo.env, connect, email, token);
+          ctxInfo.ctx.waitUntil(delivery.catch(() => console.error('Pengiriman surel pemulihan gagal.')));
+        };
+      }
       const databaseUrl = ctxInfo?.env?.DATABASE_URL || process.env.DATABASE_URL || '';
       const pool = createLazyNeonPool(databaseUrl);
       return {
@@ -95,7 +102,7 @@ export default {
     if (!databaseUrl) return;
     const pool = new Pool({ connectionString: databaseUrl });
     const work = runWithPool(pool, () => runScheduledJobs(new Date(), { ...env, smtpConnect: connect }))
-      .catch((error) => console.error('Scheduler Worker gagal:', error?.message || error))
+      .catch(() => console.error('Scheduler Worker gagal.', new Date().toISOString()))
       .finally(() => pool.end().catch(() => {}));
     ctx.waitUntil(work);
   },

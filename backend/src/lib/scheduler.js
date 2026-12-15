@@ -34,10 +34,9 @@ export async function runScheduledJobs(now = new Date(), mail = process.env) {
 }
 
 export function startScheduler(intervalMs) {
-  const timer = setInterval(() => {
-    runScheduledJobs().catch((error) => console.error('Scheduler gagal:', error.message));
-  }, intervalMs);
+  const run = () => runScheduledJobs().catch(() => console.error('Scheduler gagal.', new Date().toISOString()));
+  const timer = setInterval(run, intervalMs);
   timer.unref();
-  runScheduledJobs().catch((error) => console.error('Scheduler gagal:', error.message));
+  run();
   return () => clearInterval(timer);
 }
