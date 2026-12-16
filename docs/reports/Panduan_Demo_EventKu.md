@@ -27,7 +27,7 @@ Dustin membuka selama 2 menit. Audrey mendapat 2 menit, Bambang 3 menit dan Alex
 
 ### Kesepakatan tim
 
-Semua anggota perlu mengetahui letak bukti. Sebelum mulai, periksa proyektor, tutup notifikasi, dan siapkan PDF slide serta laporan di halaman 204. Gunakan katalog lokal untuk demonstrasi agar tidak membuat kegiatan fiktif di produksi.
+Semua anggota perlu mengetahui letak bukti. Sebelum mulai, periksa proyektor, tutup notifikasi, dan siapkan PDF slide serta laporan di halaman cetak 133, 165 dan 167. Gunakan katalog lokal untuk demonstrasi agar tidak membuat kegiatan fiktif di produksi.
 
 ## Masalah dan keputusan teknis
 
@@ -79,7 +79,7 @@ Tiga gambar ini berasal dari pengujian produksi terdahulu di layar 360 piksel. A
 
 ### 10–11   Alexa   /   Kontrak dan pengujian
 
-Kontrak API membantu kami menyamakan respons yang dibutuhkan antarmuka. Tim menguji ulang temuan setelah perbaikan. Sebanyak 28 kasus uji lulus sesuai ruang lingkup masing-masing. Cadangan nomor 12 diuji pulih dan nomor 13 membuktikan penjadwalan otomatis.
+Kontrak API membantu kami menyamakan respons yang dibutuhkan antarmuka. Tim menguji ulang temuan setelah perbaikan. Sebanyak 28 kasus uji lulus sesuai ruang lingkup masing-masing. Uji TC-12 di katalog lokal menghasilkan satu kecocokan dan tiga hasil kosong sesuai harapan. Cadangan nomor 12 diuji pulih dan nomor 13 dan 14 berjalan otomatis.
 
 ### 12–13   Alexa   /   UAT dan kinerja
 
@@ -87,7 +87,7 @@ Lima skenario UAT lulus. Untuk kinerja, kami membedakan uji satu pengguna pada k
 
 ### 14–15   Alexa   /   Keandalan dan Git
 
-Selama sepuluh menit, 120 putaran berhasil. Hasil itu terbatas pada jendela pengamatan. GitHub mencatat dua persetujuan dari satu akun sebelum PR #7 digabung. Keduanya dapat dibuka dari slide ini.
+Selama sepuluh menit, 120 putaran berhasil. Hasil itu terbatas pada jendela pengamatan. GitHub mencatat dua persetujuan dari satu akun sebelum PR #7 digabung. PR #8 juga disetujui sebelum merge. Versi v1.0.2 menunjuk ke commit 38c1081. Bukti ada di halaman 133 dan 165.
 
 ### 16   Dustin   /   Penutup
 
@@ -103,7 +103,7 @@ Aturan moderasi dan kuota memerlukan umpan balik saat beberapa peran mulai terhu
 
 ### Apa bedanya kebutuhan fungsional dan nonfungsional?
 
-FR-RSV-03 menyatakan apa yang terjadi saat pendaftaran dibatalkan. NFR-REL-01 menetapkan target ketersediaan layanan. Satu diuji lewat perubahan kursi, yang lain melalui catatan pemantauan. Lihat Lampiran K dan Q.
+FR-RSV-03 menyatakan apa yang terjadi saat pendaftaran dibatalkan. NFR-REL-01 menetapkan target ketersediaan layanan. Satu diuji lewat perubahan kursi, yang lain melalui catatan pemantauan. Lihat Lampiran B.1 dan F.6.
 
 ### Bagaimana kebutuhan menjadi rancangan?
 
@@ -123,7 +123,7 @@ Basis data memeriksa reserved_seats < quota pada saat UPDATE. Hanya transaksi ya
 
 ### Apa contoh clean code di EventKu?
 
-Validasi input, akses data, pengendalian rute dan penanganan galat dipisahkan. Tes katalog memeriksa respons halaman kosong dan penanganan kesalahan tanpa koneksi basis data nyata. Pemeriksaan lint mencakup 103 berkas dengan aturan yang tercatat di Lampiran Q.
+Validasi input, akses data, pengendalian rute dan penanganan galat dipisahkan. Tes katalog memeriksa respons halaman kosong dan penanganan kesalahan tanpa koneksi basis data nyata. Pemeriksaan lint mencakup 103 berkas dengan aturan yang tercatat di Lampiran F.6.
 
 ## Pertanyaan tentang bukti
 
@@ -139,7 +139,7 @@ Uji campuran 50 pengguna virtual berlangsung di lingkungan terpisah. Di produksi
 
 ### Apakah uptime 99% terbukti selama UAT?
 
-Hanya sampel sepuluh menit yang mencapai 100 persen. Tiap lima detik kami memeriksa halaman acara, kesehatan layanan dan API kategori. Tidak ada log berkelanjutan yang mencakup UAT-03 pada 4 Desember. Lihat Lampiran Q, hlm. 203.
+Hanya sampel sepuluh menit yang mencapai 100 persen. Tiap lima detik kami memeriksa halaman acara, kesehatan layanan dan API kategori. Tidak ada log berkelanjutan yang mencakup UAT-03 pada 4 Desember. Lihat Lampiran F.6, hlm. 164.
 
 ### Bagaimana membuktikan pencadangan dapat dipakai?
 
@@ -147,7 +147,7 @@ Cadangan nomor 12 berhasil dipulihkan dengan 17 tabel dan 23 relasi. Eksekusi no
 
 ### Apakah ada dua reviewer untuk PR #7?
 
-Satu akun, academicbambang, memberi dua persetujuan untuk commit 38cb756. Bambang-code menggabungkannya ke main. Riwayat ini tidak membuktikan persetujuan sebelum penggabungan PR #2, #4 dan #5. Lihat Lampiran Q, hlm. 204.
+Satu akun, academicbambang, memberi dua persetujuan untuk commit 38cb756. Bambang-code menggabungkannya ke main. Riwayat ini tidak membuktikan persetujuan sebelum penggabungan PR #2, #4 dan #5. Lihat Lampiran F.6, hlm. 165. Bukti persetujuan PR #8 dan rilis v1.0.2 ada di Lampiran E.1, hlm. 133.
 
 ### Bagaimana jika dosen meminta bukti per anggota?
 
@@ -155,4 +155,33 @@ Tunjukkan Lampiran H. Pilih satu tiket Jira untuk anggota tersebut, lalu tunjukk
 
 ### Apa arti implementasi 100 persen?
 
-Angka tersebut menggunakan 46 story sebagai penyebut. Tim juga melaporkan 28 kasus uji dan lima skenario UAT. Persentase itu tidak berarti setiap target nonfungsional telah teramati dalam semua kondisi. Gunakan Lampiran K untuk membahas keterbatasannya.
+Angka tersebut menggunakan 46 story sebagai penyebut. Tim juga melaporkan 28 kasus uji dan lima skenario UAT. Persentase itu tidak berarti setiap target nonfungsional telah teramati dalam semua kondisi. Gunakan Lampiran B.1 untuk membahas keterbatasannya.
+
+
+## Bukti yang ditunjukkan saat ditanya
+
+VERIFIKASI  /  16 DESEMBER 2026
+
+### Cara membaca nomor halaman
+
+Nomor berikut mengikuti halaman cetak laporan. Tambahkan sembilan untuk nomor halaman pada penampil PDF. Misalnya, halaman cetak 167 berada di halaman PDF 176.
+
+### Apakah ketiga filter berfungsi bersamaan?
+
+Buka Gambar F.32 pada hlm. 167. Jalankan demo dengan data baru, cari Seminar Karier Teknologi, lalu gunakan tanggal yang tampil pada kegiatan itu sebagai awal dan akhir rentang. Pilih Seminar dan masukkan demo-ukwms sebagai ID penyelenggara. Satu kegiatan harus tampil. Ganti kategori dengan Workshop untuk memperlihatkan hasil kosong.
+
+### Berapa tes yang lulus pada versi yang dipakai?
+
+Uji ulang 16 Desember mencatat 161/161 tes backend, 73/73 tes frontend dan 16/16 skenario Chromium. Hasil filter melengkapi TC-12. Jumlah kasus formal tetap 28. Buka hlm. 168 untuk membedakan kelompok tes ini dari hasil RC1 dan RC2.
+
+### Apa yang belum dapat disimpulkan dari pengujian?
+
+Jangan menyamakan 120 putaran yang berhasil dengan uptime sepanjang UAT. Tiga klik diperiksa pada akun yang sudah masuk. Pengamatan mahasiswa baru tanpa bantuan masih diperlukan. Validasi masukan yang diuji juga belum mencakup semua jalur aplikasi.
+
+### Bagaimana memeriksa rilis dan kontribusi?
+
+Buka hlm. 133 untuk persetujuan PR #8 dan tag v1.0.2 pada commit 38c1081. Buka hlm. 165 untuk riwayat PR #7. Hubungkan tugas tiap anggota dengan bukti implementasi pada hlm. 170–208 dan pembelajaran pada hlm. 209. Revisi dokumen sesudah v1.0.2 disimpan terpisah dari tag tersebut.
+
+### Jika tautan memerlukan izin
+
+Gunakan gambar luring pada hlm. 94–130 untuk diagram dan rancangan antarmuka, hlm. 131 untuk Jira, serta hlm. 134–168 untuk bukti pengujian. Jangan membuka data akun pribadi saat presentasi.
