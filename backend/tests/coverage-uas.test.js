@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
 import { setupDatabase, api, createUser, createOrganization, createCategory, bearer, eventBody } from './helpers.js';
 import { createSubject } from '../src/lib/subject.js';
 
@@ -103,4 +103,59 @@ test('FR-MOD-01 FR-MOD-04 FR-NTF-01 FR-NTF-04: publish once, notify and mark rea
   expect((await find())[0].isRead).toBe(true);
   const inbox = await api().get(url+'/notifications/me').set(bearer(organizer)).expect(200);
   expect(inbox.body.data.some(n=>n.eventId===eventId)).toBe(true);
+});
+
+describe('TC-12 FR-SRC-03: combined filter category + date range + organizer', () => {
+  let targetId, otherCategory, otherOrgId, targetOrgId;
+  const from = '2098-06-10T00:00:00.000Z';
+  const to = '2098-06-12T00:00:00.000Z';
+  const outsideFrom = '2098-06-15T00:00:00.000Z';
+  const outsideTo = '2098-06-16T00:00:00.000Z';
+
+  beforeAll(async () => {
+    otherCategory = await createCategory(pool, 'Kategori Pembanding TC12');
+    otherOrgId = await createOrganization(pool, 'Organisasi Pembanding TC12');
+    const orgRow = await pool.query('SELECT organization_id FROM users WHERE email = $1', ['qa-org@example.test']);
+    targetOrgId = orgRow.rows[0].organization_id;
+
+    const { body } = await api().post(url+'/events').set(bearer(organizer)).send(eventBody(category, {
+      title: 'Seminar Gabungan TC12',
+      startAt: '2098-06-11T03:00:00.000Z',
+      endAt: '2098-06-11T05:00:00.000Z',
+    })).expect(201);
+    targetId = body.eventId;
+    await pool.query("UPDATE events SET status='disetujui' WHERE id=$1", [targetId]);
+  });
+
+  test('returns matching approved event when category, date range, and organizer all match', async () => {
+    const { body } = await api().get(url+'/events').query({
+      category, from, to, organizer: targetOrgId,
+    }).expect(200);
+    expect(body.total).toBe(1);
+    expect(body.data.map((e) => e.eventId)).toEqual([targetId]);
+  });
+
+  test('returns empty list when category is changed while date range and organizer match', async () => {
+    const { body } = await api().get(url+'/events').query({
+      category: otherCategory, from, to, organizer: targetOrgId,
+    }).expect(200);
+    expect(body.total).toBe(0);
+    expect(body.data).toEqual([]);
+  });
+
+  test('returns empty list when date range is changed while category and organizer match', async () => {
+    const { body } = await api().get(url+'/events').query({
+      category, from: outsideFrom, to: outsideTo, organizer: targetOrgId,
+    }).expect(200);
+    expect(body.total).toBe(0);
+    expect(body.data).toEqual([]);
+  });
+
+  test('returns empty list when organizer is changed while category and date range match', async () => {
+    const { body } = await api().get(url+'/events').query({
+      category, from, to, organizer: otherOrgId,
+    }).expect(200);
+    expect(body.total).toBe(0);
+    expect(body.data).toEqual([]);
+  });
 });

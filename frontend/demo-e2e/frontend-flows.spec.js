@@ -352,3 +352,38 @@ test('admin can disable accounts, unpublish events and inspect statistics', asyn
   await organizer.getByRole('link', { name: 'Statistik organisasi' }).click();
   await expect(organizer.getByRole('heading', { name: 'Tren pendaftaran aktif (WIB)' })).toBeVisible();
 });
+
+test('TC-12 combined filter: category, date range, and organizer together and negative variations', async ({ page, request }) => {
+  const { event } = await (await request.get('/api/v1/events/demo-event-2')).json();
+  const targetDay = new Date(Date.parse(event.startAt) + 7 * 3_600_000).toISOString().slice(0, 10);
+  const wrongDay = new Date(Date.parse(event.startAt) + 7 * 3_600_000 + 30 * 86_400_000).toISOString().slice(0, 10);
+
+  await page.goto('/events');
+  await page.getByLabel('Gunakan rentang tanggal').check();
+  await page.getByLabel('Kategori').selectOption('seminar');
+  await page.getByLabel('ID penyelenggara').fill('demo-ukwms');
+  await page.getByLabel('Dari tanggal').fill(targetDay);
+  await page.getByLabel('Sampai tanggal').fill(targetDay);
+  await page.getByRole('button', { name: 'Cari Event', exact: true }).click();
+  await expect(page.getByText('1 event tersedia')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Seminar Karier Teknologi' })).toBeVisible();
+
+  // Ubah kategori saja -> hasil kosong
+  await page.getByLabel('Kategori').selectOption('kompetisi');
+  await page.getByRole('button', { name: 'Cari Event', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Event tidak ditemukan' })).toBeVisible();
+
+  // Kembalikan kategori, ubah rentang tanggal saja -> hasil kosong
+  await page.getByLabel('Kategori').selectOption('seminar');
+  await page.getByLabel('Dari tanggal').fill(wrongDay);
+  await page.getByLabel('Sampai tanggal').fill(wrongDay);
+  await page.getByRole('button', { name: 'Cari Event', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Event tidak ditemukan' })).toBeVisible();
+
+  // Kembalikan tanggal, ubah penyelenggara saja -> hasil kosong
+  await page.getByLabel('Dari tanggal').fill(targetDay);
+  await page.getByLabel('Sampai tanggal').fill(targetDay);
+  await page.getByLabel('ID penyelenggara').fill('demo-organisasi-baru');
+  await page.getByRole('button', { name: 'Cari Event', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Event tidak ditemukan' })).toBeVisible();
+});
