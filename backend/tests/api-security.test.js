@@ -1,6 +1,8 @@
 import { beforeAll, describe, expect, test } from '@jest/globals';
 import jwt from 'jsonwebtoken';
 import { createHash, randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { api, bearer, createCategory, createOrganization, createUser, eventBody, setupDatabase } from './helpers.js';
 import { completeFinishedEvents, sendReminders } from '../src/lib/scheduler.js';
 
@@ -206,5 +208,94 @@ describe('Scheduler', () => {
     expect(await sendReminders()).toBe(0);
     const rows = (await pool.query(`SELECT event_id FROM student_notifications WHERE user_id = $1 AND type = 'pengingat'`, [student.id])).rows;
     expect(rows).toEqual([{ event_id: soon }]);
+  });
+});
+
+describe('NFR-SEC-04: validasi, sanitasi lintas endpoint tulis & audit SQL berparameter', () => {
+  const sqli = "'; DROP TABLE events; --";
+  const xss = '<script>alert("xss")</script>';
+
+  test('SQL injection pada endpoint tulis utama tidak merusak tabel dan tidak menyebabkan 500', async () => {
+    const beforeEvents = Number((await pool.query('SELECT COUNT(*) AS n FROM events')).rows[0].n);
+
+    // 1. Auth login & register
+    expect((await api().post(`${V1}/auth/login`).send({ email: sqli, password: sqli })).status).toBe(401);
+    expect((await api().post(`${V1}/auth/register`).send({ name: sqli, email: sqli, password: 'password123', role: 'mahasiswa' })).status).toBe(422);
+
+    // 2. Admin category & organization create
+    const cat = await api().post(`${V1}/admin/categories`).set(bearer(admin)).send({ name: `Kategori ${sqli}` });
+    expect(cat.status).toBe(201);
+    const org = await api().post(`${V1}/admin/organizations`).set(bearer(admin)).send({ name: `Org ${sqli}` });
+    expect(org.status).toBe(201);
+
+    // 3. Organizer create event with SQLi string in title & description
+    const ev = await api().post(`${V1}/events`).set(bearer(organizer)).send(eventBody(categoryId, {
+      title: `Seminar ${sqli}`,
+      description: `Deskripsi ${sqli}`,
+      locationOrLink: `Ruang ${sqli}`,
+    }));
+    expect(ev.status).toBe(201);
+
+    // 4. Profile update with SQLi string
+    const prof = await api().patch(`${V1}/auth/me/profile`).set(bearer(organizer)).send({ name: `Nama ${sqli}` });
+    expect(prof.status).toBe(200);
+
+    // 5. Verify events table intact and increased by exactly 1
+    const afterEvents = Number((await pool.query('SELECT COUNT(*) AS n FROM events')).rows[0].n);
+    expect(afterEvents).toBe(beforeEvents + 1);
+  });
+
+  test('skema URL berbahaya (javascript:, data:) ditolak pada registrationUrl & posterUrl; respons JSON selalu nosniff', async () => {
+    for (const badUrl of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'vbscript:msgbox(1)']) {
+      const ext = await api().post(`${V1}/events`).set(bearer(organizer)).send(eventBody(categoryId, {
+        registrationMode: 'external',
+        registrationUrl: badUrl,
+      }));
+      expect([badUrl, ext.status]).toEqual([badUrl, 422]);
+    }
+
+    // Payload XSS pada kolom teks dikembalikan sebagai JSON (application/json + nosniff), bukan text/html
+    const ev = await api().post(`${V1}/events`).set(bearer(organizer)).send(eventBody(categoryId, {
+      title: `Judul ${xss}`,
+      description: `Isi ${xss}`,
+    }));
+    expect(ev.status).toBe(201);
+    const detail = await api().get(`${V1}/events/${ev.body.eventId}`).set(bearer(organizer)).expect(200);
+    expect(detail.headers['content-type']).toMatch(/application\/json/);
+    expect(detail.headers['x-content-type-options']).toBe('nosniff');
+    expect(detail.body.event.title).toContain(xss);
+  });
+
+  test('audit statis: seluruh file sumber backend/src memakai SQL berparameter tanpa interpolasi input pengguna', () => {
+    const srcRoot = path.resolve(process.cwd(), 'src');
+    const files = [];
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.js')) files.push(full);
+      }
+    };
+    walk(srcRoot);
+    expect(files.length).toBeGreaterThan(20);
+
+    const unsafeInterpolations = [];
+    const allowedClauses = new Set(['where', 'clauses.join(\' AND \')', 'conditions.join(\' AND \')', 'fields.join(\', \')', 'updates.join(\', \')', 'params.length', 'idx', 'i + 1', 'orderBy', 'filter']);
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(srcRoot, file).replace(/\\/g, '/');
+      const queryMatches = content.matchAll(/\.query\s*\(\s*`([\s\S]*?)`/g);
+      for (const match of queryMatches) {
+        const sql = match[1];
+        for (const exprMatch of sql.matchAll(/\$\{([^}]+)\}/g)) {
+          const expr = exprMatch[1].trim();
+          const isSafePlaceholder = /^\$?\d+$/.test(expr) || /params\.length|idx|clause|where|set|column|filter|order/i.test(expr) || allowedClauses.has(expr);
+          if (!isSafePlaceholder) {
+            unsafeInterpolations.push({ file: rel, expr });
+          }
+        }
+      }
+    }
+    expect(unsafeInterpolations).toEqual([]);
   });
 });
