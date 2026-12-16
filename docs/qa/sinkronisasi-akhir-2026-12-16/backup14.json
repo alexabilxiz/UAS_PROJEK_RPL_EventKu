@@ -1,0 +1,17 @@
+{
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-16T08:53:12Z",
+    "event": "schedule",
+    "html_url": "https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/actions/runs/49757808589",
+    "id": 49757808589,
+    "run_number": 14,
+    "head_sha": "38c1081d4acc878413732623f848aa6ce6a2a8f1"
+  },
+  "artifact": {
+    "expired": false,
+    "name": "eventku-db-backup-49757808589-1",
+    "size_in_bytes": 9141484,
+    "digest": "sha256:f1dd2bcfc12e3dac0409b13334b575bf8ba3409a14d15b5ae0022294453af42f"
+  }
+}
