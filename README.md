@@ -1,10 +1,28 @@
 # EventKu
 
-**UAS · 13 Desember 2026** — [Laporan tujuh bab](docs/reports/EventKu_UAS_2026.pdf) · [Slide v2](docs/presentations/EventKu_UAS_Kelompok_IV_v2.pptx) · [Panduan demo](docs/implementation/bambang/week16/README.md)
+## UAS INF300 · Kelompok IV
 
-Di Windows, klik dua kali **Demo-EventKu.cmd** setelah mengekstrak proyek. Node.js 22.12+ dan npm diperlukan. Instalasi pertama memerlukan internet. Mode ini menyediakan sepuluh kegiatan simulasi dan dua pengajuan moderasi. Tutup server dengan Ctrl+C lalu jalankan kembali untuk mengulang. Di sistem lain jalankan `npm ci` lalu `npm run dev:demo` di folder frontend. Untuk menguji alur demo gunakan `npx playwright test -c playwright.demo.config.js` setelah instalasi Chromium Playwright.
+[Laporan PDF](docs/reports/Laporan_EventKu_INF300.pdf) · [PowerPoint](docs/presentations/Presentasi_EventKu_INF300.pptx) · [Slide PDF](docs/presentations/Presentasi_EventKu_INF300.pdf) · [Panduan presentasi](docs/reports/Panduan_Demo.pdf) · [Video demo 60 detik](docs/presentations/Demo_EventKu.mp4)
 
-[Petunjuk cadangan terenkripsi](docs/qa/backup.md) menjelaskan konfigurasi yang dibutuhkan pemilik repositori.
+## Demo lokal
+
+Di Windows, ekstrak proyek dan jalankan [Demo-EventKu.cmd](Demo-EventKu.cmd). Gunakan Node.js 22.12 atau lebih baru dengan npm. Instalasi pertama memerlukan internet. Untuk menjalankannya dari terminal, mulai dari direktori utama proyek.
+
+```sh
+cd frontend
+npm ci
+npm run dev:demo
+```
+
+Buka [katalog lokal](http://127.0.0.1:5174/events). Sepuluh kegiatan dan dua pengajuan tersedia di server simulasi. Pilih akun pada halaman masuk lalu klik **Masuk**. Gunakan profil browser terpisah untuk setiap peran atau keluar saat berpindah akun. Hentikan server dengan Ctrl+C lalu mulai lagi untuk mengatur ulang data.
+
+1. **Mahasiswa** mendaftar di Workshop Desain Produk. Muat ulang detail dan periksa delapan dari delapan tempat terisi.
+2. **Penyelenggara** melihat peserta dan mengekspor CSV. Setelah mahasiswa membatalkan, muat ulang daftar dan pastikan tujuh peserta tersisa.
+3. **Admin** menyetujui Workshop Presentasi Efektif. Katalog tanpa filter kini menampilkan sebelas kegiatan.
+
+[Catatan pembicara dan latihan tanya jawab](docs/reports/Panduan_Demo_EventKu.md) mengikuti urutan 16 slide. Video tanpa suara merangkai tangkapan layar dari [tes tiga peran](frontend/demo-e2e/film.spec.js). Data demo tidak ditulis ke layanan produksi.
+
+[Workflow cadangan terenkripsi](.github/workflows/db-backup.yml) memakai konfigurasi GitHub Actions. Jangan menyertakan kredensial atau isi cadangan dalam paket demo.
 
 **Website Kumpulan dan Pendaftaran Event Kampus** — Proyek UAS Mata Kuliah **INF300 Rekayasa Perangkat Lunak**, Kelompok IV, S1 Informatika, Fakultas Teknik UKWMS.
 
@@ -19,7 +37,7 @@ Di Windows, klik dua kali **Demo-EventKu.cmd** setelah mengekstrak proyek. Node.
 | **Dokumentasi QA Alexa** | [QA Test Suite di Fern](https://alexa-bix-s-team.docs.buildwithfern.com/) · [Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e) |
 | **Spesifikasi OpenAPI & Koleksi Postman** | [OpenAPI](docs/openapi.yaml) · [Postman API Lengkap](docs/postman/EventKu_Production_API_postman_collection.json) · [Smoke Test Vercel](docs/postman/EventKu_Production_Smoke_postman_collection.json) · [QA Lokal](docs/postman/EventKu_API_QA_postman_collection.json) |
 | **Dokumentasi Arsitektur & Frontend** | [`DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md`](docs/implementation/bambang/week15/DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md) · [Lucidchart As-Built (Arsitektur & ERD 17 Tabel)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120) · [Figma Layar Tambahan (As-Built UAS)](https://www.figma.com/design/MFsGfDpgd9SYjqdvOXsIQ3) |
-| **Laporan Akhir, BAST, & Slide UAS** | [`EventKu_Laporan_Akhir_Kelompok_IV.pdf`](docs/reports/EventKu_Laporan_Akhir_Kelompok_IV.pdf) · [`BAST_dan_Retrospective_EventKu.md`](docs/reports/BAST_dan_Retrospective_EventKu.md) · [`EventKu_UAS_Kelompok_IV_v2.pptx`](docs/presentations/EventKu_UAS_Kelompok_IV_v2.pptx) |
+| **Laporan akhir dan berita acara** | [Laporan INF300](docs/reports/Laporan_EventKu_INF300.pdf) · [BAST dan retrospektif](docs/reports/BAST_dan_Retrospective_EventKu.md) · [Bukti persetujuan PR #7](https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/pull/7) |
 
 ## Tim Pengembang (Kelompok IV)
 
@@ -54,7 +72,8 @@ Detail konfigurasi `.env`, migrasi, dan seed database tersedia di [`backend/READ
 ```powershell
 cd backend
 npm ci
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+# Atur .env untuk PostgreSQL lokal khusus pengembangan sebelum migrasi.
 npm run db:migrate
 npm run db:seed
 npm run dev
@@ -69,19 +88,25 @@ Folder [`frontend`](frontend/README.md) berisi implementasi React, Tailwind CSS,
 ```powershell
 cd frontend
 npm ci
-Copy-Item .env.example .env.local
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
 ```
 
 Arahkan `API_PROXY_TARGET` pada `frontend/.env.local` ke server backend (`http://127.0.0.1:3000`) untuk menjalankan alur dengan data nyata, atau jalankan `npm run dev:demo` di folder `frontend` untuk mencoba alur UI menggunakan data dummy.
 
-### 3. Pengujian Otomatis
+### 3. Pengujian otomatis
 
-```powershell
-cd backend; npm test                        # 122 tes Jest (unit, keamanan, kontrak, UAT API, Swagger)
-cd frontend; npm test                       # 73 tes unit Vitest
-cd frontend; npx playwright test --workers=2 # 36 tes regresi browser Chromium
+Jalankan dari direktori utama setelah instalasi dependensi. Perintah berikut menjalankan tes unit backend, tes frontend, serta demo Chromium tanpa kredensial produksi.
+
+```sh
+npm --prefix backend test -- --runInBand tests/unit
+cd frontend
+npm test -- --run
+npx playwright install chromium
+npx playwright test -c playwright.demo.config.js
 ```
+
+Tes demo menggunakan port 4191. Untuk pengujian yang membutuhkan PostgreSQL, ikuti [panduan backend](backend/README.md) dengan basis data uji terpisah. Lihat [panduan tinjauan kode](docs/qa/review-ulang-inf300.md) untuk batas pengujian unit.
 
 ## Implementasi & Bukti Mingguan (Frontend & Arsitektur)
 
