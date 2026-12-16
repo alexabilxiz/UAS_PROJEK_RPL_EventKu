@@ -20,6 +20,11 @@
   "placement": {
     "region": "aws:us-east-2"
   },
+  "previews": {
+    "placement": {
+      "region": "aws:us-east-2"
+    }
+  },
   "observability": {
     "enabled": true
   }
