@@ -2,7 +2,7 @@
 
 ## UAS INF300 · Kelompok IV
 
-[Laporan PDF](docs/reports/Laporan_EventKu_INF300.pdf) · [PowerPoint](docs/presentations/Presentasi_EventKu_INF300.pptx) · [Slide PDF](docs/presentations/Presentasi_EventKu_INF300.pdf) · [Panduan presentasi](docs/reports/Panduan_Demo.pdf) · [Video demo 60 detik](docs/presentations/Demo_EventKu.mp4) · [21 Layar Wireframe & Low-Fi](docs/design/Wireframe_dan_LowFi_21_Layar_EventKu.pdf) · [Audit Desain Fase 1C](docs/design-audit/Design_Traceability_Audit_EventKu.pdf)
+[Laporan PDF v36](docs/reports/Laporan_EventKu_INF300.pdf) · [PowerPoint](docs/presentations/Presentasi_EventKu_INF300.pptx) · [Slide PDF](docs/presentations/Presentasi_EventKu_INF300.pdf) · [Panduan presentasi](docs/reports/Panduan_Demo.pdf) · [Video demo 60 detik](docs/presentations/Demo_EventKu.mp4) · [21 Layar Wireframe & Low-Fi](docs/design/Wireframe_dan_LowFi_21_Layar_EventKu.pdf) · [Audit Desain Fase 1C](docs/design-audit/Design_Traceability_Audit_EventKu.pdf)
 
 ## Demo lokal
 
@@ -20,7 +20,7 @@ Buka [katalog lokal](http://127.0.0.1:5174/events). Sepuluh kegiatan dan dua pen
 2. **Penyelenggara** melihat peserta dan mengekspor CSV. Setelah mahasiswa membatalkan, muat ulang daftar dan pastikan tujuh peserta tersisa.
 3. **Admin** menyetujui Workshop Presentasi Efektif. Katalog tanpa filter kini menampilkan sebelas kegiatan.
 
-[Catatan pembicara dan latihan tanya jawab](docs/reports/Panduan_Demo_EventKu.md) mengikuti urutan 16 slide. Video tanpa suara merangkai tangkapan layar dari [tes tiga peran](frontend/demo-e2e/film.spec.js). Data demo tidak ditulis ke layanan produksi.
+Buka [catatan pembicara dan latihan tanya jawab](docs/reports/Panduan_Demo_EventKu.md) untuk persiapan demo. Video tanpa suara merangkai tangkapan layar dari [tes tiga peran](frontend/demo-e2e/film.spec.js). Data demo tidak ditulis ke layanan produksi.
 
 [Workflow cadangan terenkripsi](.github/workflows/db-backup.yml) memakai konfigurasi GitHub Actions. Jangan menyertakan kredensial atau isi cadangan dalam paket demo.
 
@@ -37,7 +37,7 @@ Buka [katalog lokal](http://127.0.0.1:5174/events). Sepuluh kegiatan dan dua pen
 | **Dokumentasi QA Alexa** | [QA Test Suite di Fern](https://alexa-bix-s-team.docs.buildwithfern.com/) · [Postman Workspace](https://alexabixz1212-9078706.postman.co/workspace/Alexa-bix's-Workspace~26e0924a-878a-4e04-894f-0c8fc1ba6f47/documentation/54162513-9b1e6c7e-79b3-4c8b-a207-7c5a89e0f17e) |
 | **Spesifikasi OpenAPI & Koleksi Postman** | [OpenAPI](docs/openapi.yaml) · [Postman API Lengkap](docs/postman/EventKu_Production_API_postman_collection.json) · [Smoke Test Vercel](docs/postman/EventKu_Production_Smoke_postman_collection.json) · [QA Lokal](docs/postman/EventKu_API_QA_postman_collection.json) |
 | **Dokumentasi Arsitektur & Frontend** | [`DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md`](docs/implementation/bambang/week15/DOKUMENTASI_TEKNIS_ARSITEKTUR_FRONTEND.md) · [Lucidchart As-Built (Arsitektur & ERD 17 Tabel)](https://lucid.app/lucidchart/1e49cea3-1463-4e91-8273-05b652e5e93a/edit?invitationId=inv_abe0894b-1d2e-4a6b-aab0-2bc4c06a2120) · [Figma Layar Tambahan (As-Built UAS)](https://www.figma.com/design/MFsGfDpgd9SYjqdvOXsIQ3) |
-| **Laporan akhir, audit & berita acara** | [Laporan INF300 (245 hlm)](docs/reports/Laporan_EventKu_INF300.pdf) · [21 Layar Wireframe & Low-Fi](docs/design/Wireframe_dan_LowFi_21_Layar_EventKu.pdf) · [Audit Desain](docs/design-audit/Design_Traceability_Audit_EventKu.pdf) · [Lembar Persetujuan](docs/planning/Lembar_Persetujuan_Charter_dan_Desain_EventKu.md) · [BAST & Retrospektif](docs/reports/BAST_dan_Retrospective_EventKu.md) · [PR #1–#15](https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/pulls?q=is%3Apr) |
+| **Laporan akhir, audit & berita acara** | [Laporan INF300 v36 (251 hlm)](docs/reports/Laporan_EventKu_INF300.pdf) · [21 Layar Wireframe & Low-Fi](docs/design/Wireframe_dan_LowFi_21_Layar_EventKu.pdf) · [Audit Desain](docs/design-audit/Design_Traceability_Audit_EventKu.pdf) · [Lembar Persetujuan](docs/planning/Lembar_Persetujuan_Charter_dan_Desain_EventKu.md) · [BAST & Retrospektif](docs/reports/BAST_dan_Retrospective_EventKu.md) · [Riwayat pull request](https://github.com/alexabilxiz/UAS_PROJEK_RPL_EventKu/pulls?q=is%3Apr) |
 
 ## Tim Pengembang (Kelompok IV)
 
