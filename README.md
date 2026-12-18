@@ -34,7 +34,7 @@ Buka [katalog lokal](http://127.0.0.1:5174/events). Mode demo menyediakan 10 keg
 
 Untuk mengulang demo, hentikan server dengan Ctrl+C lalu jalankan kembali. Data demo tersimpan di server simulasi lokal.
 
-Buka [catatan pembicara dan latihan tanya jawab](docs/reports/Panduan_Demo_EventKu.md) untuk berlatih. Video demo merangkai tangkapan layar dari [tes tiga peran](frontend/demo-e2e/film.spec.js).
+Video demo merangkai tangkapan layar dari [tes tiga peran](frontend/demo-e2e/film.spec.js).
 
 ![Tangkapan layar beranda EventKu dengan pilihan untuk mahasiswa, penyelenggara, dan admin](docs/qa/deployment-2026-12-14/beranda-1440.png)
 
